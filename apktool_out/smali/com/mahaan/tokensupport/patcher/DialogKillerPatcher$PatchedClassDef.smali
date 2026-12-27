@@ -57,19 +57,19 @@
         }
     .end annotation
 
-    .line 385
+    .line 420
     invoke-direct {p0}, Lcom/android/tools/smali/dexlib2/base/reference/BaseTypeReference;-><init>()V
 
-    .line 386
+    .line 421
     iput-object p1, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
-    .line 387
+    .line 422
     iput-object p2, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->direct:Ljava/util/List;
 
-    .line 388
+    .line 423
     iput-object p3, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->virtual:Ljava/util/List;
 
-    .line 389
+    .line 424
     return-void
 .end method
 
@@ -78,7 +78,7 @@
 .method public getAccessFlags()I
     .registers 2
 
-    .line 391
+    .line 426
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
     invoke-interface {v0}, Lcom/android/tools/smali/dexlib2/iface/ClassDef;->getAccessFlags()I
@@ -100,7 +100,7 @@
         }
     .end annotation
 
-    .line 392
+    .line 427
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
     invoke-interface {v0}, Lcom/android/tools/smali/dexlib2/iface/ClassDef;->getAnnotations()Ljava/util/Set;
@@ -122,7 +122,7 @@
         }
     .end annotation
 
-    .line 393
+    .line 428
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->direct:Ljava/util/List;
 
     return-object v0
@@ -140,7 +140,7 @@
         }
     .end annotation
 
-    .line 394
+    .line 429
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
     invoke-interface {v0}, Lcom/android/tools/smali/dexlib2/iface/ClassDef;->getFields()Ljava/lang/Iterable;
@@ -162,7 +162,7 @@
         }
     .end annotation
 
-    .line 395
+    .line 430
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
     invoke-interface {v0}, Lcom/android/tools/smali/dexlib2/iface/ClassDef;->getInstanceFields()Ljava/lang/Iterable;
@@ -183,7 +183,7 @@
         }
     .end annotation
 
-    .line 396
+    .line 431
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
     invoke-interface {v0}, Lcom/android/tools/smali/dexlib2/iface/ClassDef;->getInterfaces()Ljava/util/List;
@@ -205,7 +205,7 @@
         }
     .end annotation
 
-    .line 398
+    .line 433
     new-instance v0, Ljava/util/ArrayList;
 
     iget-object v1, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->direct:Ljava/util/List;
@@ -224,24 +224,24 @@
 
     invoke-direct {v0, v1}, Ljava/util/ArrayList;-><init>(I)V
 
-    .line 399
+    .line 434
     iget-object v1, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->direct:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 400
+    .line 435
     iget-object v1, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->virtual:Ljava/util/List;
 
     invoke-interface {v0, v1}, Ljava/util/List;->addAll(Ljava/util/Collection;)Z
 
-    .line 401
+    .line 436
     return-object v0
 .end method
 
 .method public getSourceFile()Ljava/lang/String;
     .registers 2
 
-    .line 403
+    .line 438
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
     invoke-interface {v0}, Lcom/android/tools/smali/dexlib2/iface/ClassDef;->getSourceFile()Ljava/lang/String;
@@ -263,7 +263,7 @@
         }
     .end annotation
 
-    .line 404
+    .line 439
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
     invoke-interface {v0}, Lcom/android/tools/smali/dexlib2/iface/ClassDef;->getStaticFields()Ljava/lang/Iterable;
@@ -276,7 +276,7 @@
 .method public getSuperclass()Ljava/lang/String;
     .registers 2
 
-    .line 405
+    .line 440
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
     invoke-interface {v0}, Lcom/android/tools/smali/dexlib2/iface/ClassDef;->getSuperclass()Ljava/lang/String;
@@ -289,7 +289,7 @@
 .method public getType()Ljava/lang/String;
     .registers 2
 
-    .line 406
+    .line 441
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->orig:Lcom/android/tools/smali/dexlib2/iface/ClassDef;
 
     invoke-interface {v0}, Lcom/android/tools/smali/dexlib2/iface/ClassDef;->getType()Ljava/lang/String;
@@ -311,7 +311,7 @@
         }
     .end annotation
 
-    .line 407
+    .line 442
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$PatchedClassDef;->virtual:Ljava/util/List;
 
     return-object v0

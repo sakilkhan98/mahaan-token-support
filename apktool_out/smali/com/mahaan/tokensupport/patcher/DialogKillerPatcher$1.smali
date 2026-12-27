@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 134
+    .line 136
     iput-object p1, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$1;->val$finalClasses:Ljava/util/Set;
 
     iput-object p2, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$1;->val$opcodes:Lcom/android/tools/smali/dexlib2/Opcodes;
@@ -56,7 +56,7 @@
         }
     .end annotation
 
-    .line 137
+    .line 139
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$1;->val$finalClasses:Ljava/util/Set;
 
     return-object v0
@@ -65,7 +65,7 @@
 .method public getOpcodes()Lcom/android/tools/smali/dexlib2/Opcodes;
     .registers 2
 
-    .line 142
+    .line 144
     iget-object v0, p0, Lcom/mahaan/tokensupport/patcher/DialogKillerPatcher$1;->val$opcodes:Lcom/android/tools/smali/dexlib2/Opcodes;
 
     return-object v0

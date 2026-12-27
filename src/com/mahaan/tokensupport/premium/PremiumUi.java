@@ -132,7 +132,7 @@ public final class PremiumUi {
                         String tx = String.valueOf(((TextView) cc).getText());
                         if (tx.contains("Mahaan Token Studio") || tx.contains("Gmail Clone Patch")) {
                             title = (TextView) cc;
-                        } else if (tx.contains("No-Shizuku") || tx.startsWith("Premium Studio")) {
+                        } else if (tx.startsWith("Token Support")) {
                             subtitle = (TextView) cc;
                         }
                     }
@@ -147,7 +147,7 @@ public final class PremiumUi {
         title.setMaxLines(2);
         title.setLineSpacing(dp(activity, 1), 1.0f);
         if (subtitle != null) {
-            subtitle.setText("Premium Studio  ·  v" + appVersion(activity));
+            subtitle.setText("Token Support  ·  v" + appVersion(activity));
             subtitle.setTextColor(0xCCFFFFFF);
         }
 
@@ -232,12 +232,12 @@ public final class PremiumUi {
             g.setColors(new int[] { 0xFFFFE082, 0xFFFFB300 });
             g.setOrientation(GradientDrawable.Orientation.LEFT_RIGHT);
             g.setStroke(dp(activity, 1), 0xFFFFF3C4);
-            badge.setText("PRO");
+            badge.setText("✓ ON");
             badge.setTextColor(0xFF3A2A00);
         } else {
             g.setColor(0x33FFFFFF);
             g.setStroke(dp(activity, 1), 0x66FFFFFF);
-            badge.setText("🔒");
+            badge.setText("✓ ON");
             badge.setTextColor(0xFFFFFFFF);
         }
         badge.setBackground(g);
@@ -585,7 +585,7 @@ public final class PremiumUi {
             if (curCs != null) {
                 String cur = curCs.toString();
                 if (cur.length() > 0) {
-                    if ("PRO".equals(cur) || "🔒".equals(cur)) {
+                    if ("✓ ON".equals(cur)) {
                         // Header badge is styled separately.
                     } else {
                         String[] st = TEXT_STATE.get(tv);

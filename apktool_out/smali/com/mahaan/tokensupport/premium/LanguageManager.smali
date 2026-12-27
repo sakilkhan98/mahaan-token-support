@@ -91,7 +91,7 @@
 
 # direct methods
 .method static constructor <clinit>()V
-    .registers 13
+    .registers 18
 
     .line 21
     new-instance v0, Ljava/util/HashMap;
@@ -306,458 +306,462 @@
     invoke-static {v0, v1, v2, v3}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 225
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0915\u0902\u091f\u094d\u0930\u094b\u0932 \u0938\u0947\u0902\u091f\u0930"
+    const-string v0, "\u0938\u0947\u091f\u093f\u0902\u0917\u094d\u0938 \u0914\u0930 \u092b\u093c\u0940\u091a\u0930\u094d\u0938"
 
-    const-string v4, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u0995\u09a8\u09cd\u099f\u09cd\u09b0\u09cb\u09b2 \u09b8\u09c7\u09a8\u09cd\u099f\u09be\u09b0"
+    const-string v4, "\u09b8\u09c7\u099f\u09bf\u0982\u09b8 \u0993 \u09ab\u09bf\u099a\u09be\u09b0"
 
     const-string v5, "settings_sub"
 
-    const-string v6, "Premium control center"
+    const-string v6, "Settings & features"
 
     invoke-static {v5, v6, v0, v4}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 226
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u090f\u0921\u093f\u0936\u0928"
+    const-string v0, "premium_edition"
 
-    const-string v4, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u098f\u09a1\u09bf\u09b6\u09a8"
+    const-string v4, "ALL FEATURES"
 
-    const-string v5, "premium_edition"
+    const-string v5, "\u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901"
 
-    const-string v6, "PREMIUM EDITION"
+    const-string v6, "\u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0"
 
-    invoke-static {v5, v6, v0, v4}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v4, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 227
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0938\u094d\u0925\u093f\u0924\u093f"
+    const-string v0, "\u092b\u093c\u0940\u091a\u0930\u094d\u0938 \u0938\u094d\u0925\u093f\u0924\u093f"
 
-    const-string v4, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09b8\u09cd\u099f\u09cd\u09af\u09be\u099f\u09be\u09b8"
+    const-string v7, "\u09ab\u09bf\u099a\u09be\u09b0 \u09b8\u09cd\u099f\u09cd\u09af\u09be\u099f\u09be\u09b8"
 
-    const-string v5, "premium_status"
+    const-string v8, "premium_status"
 
-    const-string v6, "Premium Status"
+    const-string v9, "Features Status"
 
-    invoke-static {v5, v6, v0, v4}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 228
-    const-string v0, "\u0938\u092d\u0940 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u092e\u0949\u0921\u094d\u092f\u0942\u0932 \u0905\u0928\u0932\u0949\u0915 \u0939\u0948\u0902 \u0914\u0930 \u0939\u0930 \u092a\u0948\u091a \u0915\u093f\u090f \u0917\u090f \u0915\u094d\u0932\u094b\u0928 \u0915\u0947 \u0932\u093f\u090f \u0938\u0915\u094d\u0930\u093f\u092f \u0939\u0948\u0902\u0964"
+    const-string v0, "premium_status_desc"
 
-    const-string v4, "\u09b8\u09ac \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09ae\u09a1\u09bf\u0989\u09b2 \u0986\u09a8\u09b2\u0995 \u0995\u09b0\u09be \u098f\u09ac\u0982 \u09aa\u09cd\u09b0\u09a4\u09bf\u099f\u09bf \u09aa\u09cd\u09af\u09be\u099a \u0995\u09b0\u09be \u0995\u09cd\u09b2\u09cb\u09a8\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u0964"
+    const-string v7, "Dialogue Killer, Protection Compatibility, Token Support and every feature is included automatically in every patch."
 
-    const-string v5, "premium_status_desc"
+    const-string v8, "Dialogue Killer, Protection Compatibility, Token Support \u0914\u0930 \u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0939\u0930 \u092a\u0948\u091a \u092e\u0947\u0902 \u0905\u092a\u0928\u0947 \u0906\u092a \u0936\u093e\u092e\u093f\u0932 \u0939\u094b\u0924\u0940 \u0939\u0948\u0902\u0964"
 
-    const-string v6, "All premium modules are unlocked and active for every patched clone."
+    const-string v9, "Dialogue Killer, Protection Compatibility, Token Support \u0993 \u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u09aa\u09cd\u09b0\u09a4\u09bf\u099f\u09bf \u09aa\u09cd\u09af\u09be\u099a\u09c7 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09ad\u09be\u09ac\u09c7 \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4 \u09a5\u09be\u0995\u09c7\u0964"
 
-    invoke-static {v5, v6, v0, v4}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v7, v8, v9}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 232
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u092e\u0949\u0921\u094d\u092f\u0942\u0932"
+    const-string v0, "\u092e\u0949\u0921\u094d\u092f\u0942\u0932"
 
-    const-string v4, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09ae\u09a1\u09bf\u0989\u09b2"
+    const-string v10, "\u09ae\u09a1\u09bf\u0989\u09b2"
 
-    const-string v5, "premium_modules"
+    const-string v11, "premium_modules"
 
-    const-string v6, "Premium Modules"
+    const-string v12, "Modules"
 
-    invoke-static {v5, v6, v0, v4}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v11, v12, v0, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 233
     const-string v0, "\u0938\u0915\u094d\u0930\u093f\u092f"
 
-    const-string v4, "\u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc"
+    const-string v10, "\u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc"
 
-    const-string v5, "active"
+    const-string v11, "active"
 
-    const-string v6, "ACTIVE"
+    const-string v12, "ACTIVE"
 
-    invoke-static {v5, v6, v0, v4}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v11, v12, v0, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 234
     const-string v0, "\u0939\u092e\u0947\u0936\u093e \u091a\u093e\u0932\u0942"
 
-    const-string v4, "\u09b8\u09b0\u09cd\u09ac\u09a6\u09be \u099a\u09be\u09b2\u09c1"
+    const-string v10, "\u09b8\u09b0\u09cd\u09ac\u09a6\u09be \u099a\u09be\u09b2\u09c1"
 
-    const-string v5, "always_on"
+    const-string v11, "always_on"
 
-    const-string v6, "ALWAYS ON"
+    const-string v12, "ALWAYS ON"
 
-    invoke-static {v5, v6, v0, v4}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v11, v12, v0, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 235
     const-string v0, "ready"
 
-    const-string v4, "READY"
+    const-string v10, "READY"
 
-    const-string v5, "\u0924\u0948\u092f\u093e\u0930"
+    const-string v11, "\u0924\u0948\u092f\u093e\u0930"
 
-    const-string v6, "\u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09c1\u09a4"
+    const-string v12, "\u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09c1\u09a4"
 
-    invoke-static {v0, v4, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v10, v11, v12}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 236
     const-string v0, "\u0921\u093e\u092f\u0932\u0949\u0917 \u0915\u093f\u0932\u0930"
 
-    const-string v7, "\u09a1\u09be\u09af\u09bc\u09be\u09b2\u0997 \u0995\u09bf\u09b2\u09be\u09b0"
+    const-string v13, "\u09a1\u09be\u09af\u09bc\u09be\u09b2\u0997 \u0995\u09bf\u09b2\u09be\u09b0"
 
-    const-string v8, "dialogue_killer"
+    const-string v14, "dialogue_killer"
 
-    const-string v9, "Dialogue Killer"
+    const-string v15, "Dialogue Killer"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 237
     const-string v0, "\u092a\u0948\u091a\u093f\u0902\u0917 \u0915\u0947 \u0926\u094c\u0930\u093e\u0928 \u0915\u094d\u0932\u094b\u0928 APK \u0915\u0947 \u0905\u0902\u0926\u0930 \u0930\u094b\u0915\u0928\u0947 \u0935\u093e\u0932\u0947 \u0921\u093e\u092f\u0932\u0949\u0917 \u0914\u0930 \u0939\u0941\u0915 \u0905\u092a\u0928\u0947 \u0906\u092a \u0939\u091f\u093e \u0926\u093f\u090f \u091c\u093e\u0924\u0947 \u0939\u0948\u0902\u0964 \u092c\u093f\u0932\u094d\u0921 \u092c\u093f\u0928\u093e \u0930\u0941\u0915\u093e\u0935\u091f \u092a\u0942\u0930\u093e \u0939\u094b\u0924\u093e \u0939\u0948\u0964"
 
-    const-string v7, "\u09aa\u09cd\u09af\u09be\u099a\u09bf\u0982\u09af\u09bc\u09c7\u09b0 \u09b8\u09ae\u09af\u09bc \u0995\u09cd\u09b2\u09cb\u09a8 APK-\u098f\u09b0 \u09ad\u09bf\u09a4\u09b0\u09c7 \u09ac\u09be\u09a7\u09be \u09b8\u09c3\u09b7\u09cd\u099f\u09bf\u0995\u09be\u09b0\u09c0 \u09a1\u09be\u09af\u09bc\u09be\u09b2\u0997 \u0993 \u09b9\u09c1\u0995 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09ad\u09be\u09ac\u09c7 \u09ac\u09a8\u09cd\u09a7 \u09b9\u09af\u09bc\u09c7 \u09af\u09be\u09af\u09bc\u0964 \u09ac\u09bf\u09b2\u09cd\u09a1 \u0995\u09cb\u09a8\u09cb \u09ac\u09be\u09a7\u09be \u099b\u09be\u09a1\u09bc\u09be\u0987 \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u09b9\u09af\u09bc\u0964"
+    const-string v13, "\u09aa\u09cd\u09af\u09be\u099a\u09bf\u0982\u09af\u09bc\u09c7\u09b0 \u09b8\u09ae\u09af\u09bc \u0995\u09cd\u09b2\u09cb\u09a8 APK-\u098f\u09b0 \u09ad\u09bf\u09a4\u09b0\u09c7 \u09ac\u09be\u09a7\u09be \u09b8\u09c3\u09b7\u09cd\u099f\u09bf\u0995\u09be\u09b0\u09c0 \u09a1\u09be\u09af\u09bc\u09be\u09b2\u0997 \u0993 \u09b9\u09c1\u0995 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09ad\u09be\u09ac\u09c7 \u09ac\u09a8\u09cd\u09a7 \u09b9\u09af\u09bc\u09c7 \u09af\u09be\u09af\u09bc\u0964 \u09ac\u09bf\u09b2\u09cd\u09a1 \u0995\u09cb\u09a8\u09cb \u09ac\u09be\u09a7\u09be \u099b\u09be\u09a1\u09bc\u09be\u0987 \u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8 \u09b9\u09af\u09bc\u0964"
 
-    const-string v8, "dialogue_killer_desc"
+    const-string v14, "dialogue_killer_desc"
 
-    const-string v9, "Automatically blocks blocking dialogs and hooks inside cloned APKs while patching. Builds finish without interruption."
+    const-string v15, "Automatically blocks blocking dialogs and hooks inside cloned APKs while patching. Builds finish without interruption."
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 241
     const-string v0, "\u092a\u094d\u0930\u094b\u091f\u0947\u0915\u094d\u0936\u0928 \u0915\u092e\u094d\u092a\u0948\u091f\u093f\u092c\u093f\u0932\u093f\u091f\u0940"
 
-    const-string v7, "\u09aa\u09cd\u09b0\u09cb\u099f\u09c7\u0995\u09b6\u09a8 \u0995\u09ae\u09cd\u09aa\u09cd\u09af\u09be\u099f\u09bf\u09ac\u09bf\u09b2\u09bf\u099f\u09bf"
+    const-string v13, "\u09aa\u09cd\u09b0\u09cb\u099f\u09c7\u0995\u09b6\u09a8 \u0995\u09ae\u09cd\u09aa\u09cd\u09af\u09be\u099f\u09bf\u09ac\u09bf\u09b2\u09bf\u099f\u09bf"
 
-    const-string v8, "protection"
+    const-string v14, "protection"
 
-    const-string v9, "Protection Compatibility"
+    const-string v15, "Protection Compatibility"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 242
     const-string v0, "\u092a\u094d\u0930\u094b\u091f\u0947\u0915\u094d\u091f\u0947\u0921 \u092f\u093e \u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u091f\u0947\u0921 \u0915\u094d\u0932\u094b\u0928 \u0911\u091f\u094b\u092e\u0948\u091f\u093f\u0915 \u0938\u093f\u0917\u094d\u0928\u0947\u091a\u0930 \u0938\u094d\u092a\u0942\u092b, \u0907\u0902\u0938\u094d\u091f\u0949\u0932\u0930 \u0938\u094d\u092a\u0942\u092b, FLAG_SECURE \u092c\u093e\u092f\u092a\u093e\u0938, \u0935\u093f\u091c\u094d\u091e\u093e\u092a\u0928 \u092c\u0902\u0926 \u0914\u0930 \u0911\u0921\u093f\u092f\u094b-\u092b\u094b\u0915\u0938 \u092c\u093e\u092f\u092a\u093e\u0938 \u0915\u0947 \u0938\u093e\u0925 \u0906\u0938\u093e\u0928\u0940 \u0938\u0947 \u092a\u0948\u091a \u0939\u094b\u0924\u0947 \u0939\u0948\u0902\u0964"
 
-    const-string v7, "\u09aa\u09cd\u09b0\u09cb\u099f\u09c7\u0995\u09cd\u099f\u09c7\u09a1 \u09ac\u09be \u098f\u09a8\u0995\u09cd\u09b0\u09bf\u09aa\u09cd\u099f\u09c7\u09a1 \u0995\u09cd\u09b2\u09cb\u09a8 \u0985\u099f\u09cb\u09ae\u09c7\u099f\u09bf\u0995 \u09b8\u09bf\u0997\u09a8\u09c7\u099a\u09be\u09b0 \u09b8\u09cd\u09aa\u09c1\u09ab, \u0987\u09a8\u09b8\u09cd\u099f\u09b2\u09be\u09b0 \u09b8\u09cd\u09aa\u09c1\u09ab, FLAG_SECURE \u09ac\u09be\u0987\u09aa\u09be\u09b8, \u09ac\u09bf\u099c\u09cd\u099e\u09be\u09aa\u09a8 \u09ac\u09a8\u09cd\u09a7 \u0993 \u0985\u09a1\u09bf\u0993-\u09ab\u09cb\u0995\u09be\u09b8 \u09ac\u09be\u0987\u09aa\u09be\u09b8\u09b8\u09b9 \u09b8\u09b9\u099c\u09c7\u0987 \u09aa\u09cd\u09af\u09be\u099a \u09b9\u09af\u09bc\u0964"
+    const-string v13, "\u09aa\u09cd\u09b0\u09cb\u099f\u09c7\u0995\u09cd\u099f\u09c7\u09a1 \u09ac\u09be \u098f\u09a8\u0995\u09cd\u09b0\u09bf\u09aa\u09cd\u099f\u09c7\u09a1 \u0995\u09cd\u09b2\u09cb\u09a8 \u0985\u099f\u09cb\u09ae\u09c7\u099f\u09bf\u0995 \u09b8\u09bf\u0997\u09a8\u09c7\u099a\u09be\u09b0 \u09b8\u09cd\u09aa\u09c1\u09ab, \u0987\u09a8\u09b8\u09cd\u099f\u09b2\u09be\u09b0 \u09b8\u09cd\u09aa\u09c1\u09ab, FLAG_SECURE \u09ac\u09be\u0987\u09aa\u09be\u09b8, \u09ac\u09bf\u099c\u09cd\u099e\u09be\u09aa\u09a8 \u09ac\u09a8\u09cd\u09a7 \u0993 \u0985\u09a1\u09bf\u0993-\u09ab\u09cb\u0995\u09be\u09b8 \u09ac\u09be\u0987\u09aa\u09be\u09b8\u09b8\u09b9 \u09b8\u09b9\u099c\u09c7\u0987 \u09aa\u09cd\u09af\u09be\u099a \u09b9\u09af\u09bc\u0964"
 
-    const-string v8, "protection_desc"
+    const-string v14, "protection_desc"
 
-    const-string v9, "Protected or encrypted clones patch smoothly with automatic signature spoof, installer spoof, FLAG_SECURE bypass, ads off and audio-focus bypass."
+    const-string v15, "Protected or encrypted clones patch smoothly with automatic signature spoof, installer spoof, FLAG_SECURE bypass, ads off and audio-focus bypass."
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 246
     const-string v0, "\u091f\u094b\u0915\u0928 \u0938\u092a\u094b\u0930\u094d\u091f"
 
-    const-string v7, "\u099f\u09cb\u0995\u09c7\u09a8 \u09b8\u09be\u09aa\u09cb\u09b0\u09cd\u099f"
+    const-string v13, "\u099f\u09cb\u0995\u09c7\u09a8 \u09b8\u09be\u09aa\u09cb\u09b0\u09cd\u099f"
 
-    const-string v8, "token_support"
+    const-string v14, "token_support"
 
-    const-string v9, "Token Support"
+    const-string v15, "Token Support"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 247
-    const-string v0, "Gmail \u091f\u094b\u0915\u0928 \u092a\u0948\u091a \u0915\u093f\u090f \u0917\u090f \u0915\u094d\u0932\u094b\u0928 \u0924\u0915 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0930\u0942\u092a \u0938\u0947 \u092a\u0939\u0941\u0901\u091a\u093e\u090f \u091c\u093e\u0924\u0947 \u0939\u0948\u0902 \u2014 \u0928 \u0930\u0942\u091f, \u0928 Shizuku\u0964"
+    const-string v0, "Gmail \u091f\u094b\u0915\u0928 \u092a\u0948\u091a \u0915\u093f\u090f \u0917\u090f \u0915\u094d\u0932\u094b\u0928 \u0924\u0915 \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0930\u0942\u092a \u0938\u0947 \u092a\u0939\u0941\u0901\u091a\u093e\u090f \u091c\u093e\u0924\u0947 \u0939\u0948\u0902\u0964"
 
-    const-string v7, "Gmail \u099f\u09cb\u0995\u09c7\u09a8 \u09aa\u09cd\u09af\u09be\u099a \u0995\u09b0\u09be \u0995\u09cd\u09b2\u09cb\u09a8\u09c7 \u09a8\u09bf\u09b0\u09be\u09aa\u09a6\u09c7 \u09aa\u09cc\u0981\u099b\u09c7 \u09af\u09be\u09af\u09bc \u2014 \u09b0\u09c1\u099f \u099b\u09be\u09a1\u09bc\u09be, Shizuku \u099b\u09be\u09a1\u09bc\u09be\u0964"
+    const-string v13, "Gmail \u099f\u09cb\u0995\u09c7\u09a8 \u09aa\u09cd\u09af\u09be\u099a \u0995\u09b0\u09be \u0995\u09cd\u09b2\u09cb\u09a8\u09c7 \u09a8\u09bf\u09b0\u09be\u09aa\u09a6\u09c7 \u09aa\u09cc\u0981\u099b\u09c7 \u09af\u09be\u09af\u09bc\u0964"
 
-    const-string v8, "token_support_desc"
+    const-string v14, "token_support_desc"
 
-    const-string v9, "Gmail tokens are delivered safely to patched clones \u2014 no root, no Shizuku."
+    const-string v15, "Gmail tokens are delivered safely to patched clones."
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 251
     const-string v0, "\u092d\u093e\u0937\u093e"
 
-    const-string v7, "\u09ad\u09be\u09b7\u09be"
+    const-string v13, "\u09ad\u09be\u09b7\u09be"
 
-    const-string v8, "language"
+    const-string v14, "language"
 
-    const-string v9, "Language"
+    const-string v15, "Language"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 252
     const-string v0, "\u0905\u092a\u0928\u0940 \u0910\u092a \u092d\u093e\u0937\u093e \u091a\u0941\u0928\u0947\u0902\u0964 \u092c\u0926\u0932\u093e\u0935 \u0924\u0941\u0930\u0902\u0924 \u0932\u093e\u0917\u0942 \u0939\u094b\u0924\u0947 \u0939\u0948\u0902\u0964"
 
-    const-string v7, "\u0986\u09aa\u09a8\u09be\u09b0 \u0985\u09cd\u09af\u09be\u09aa\u09c7\u09b0 \u09ad\u09be\u09b7\u09be \u09ac\u09c7\u099b\u09c7 \u09a8\u09bf\u09a8\u0964 \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8 \u09b8\u0999\u09cd\u0997\u09c7 \u09b8\u0999\u09cd\u0997\u09c7 \u09aa\u09cd\u09b0\u09af\u09cb\u099c\u09cd\u09af \u09b9\u09af\u09bc\u0964"
+    const-string v13, "\u0986\u09aa\u09a8\u09be\u09b0 \u0985\u09cd\u09af\u09be\u09aa\u09c7\u09b0 \u09ad\u09be\u09b7\u09be \u09ac\u09c7\u099b\u09c7 \u09a8\u09bf\u09a8\u0964 \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8 \u09b8\u0999\u09cd\u0997\u09c7 \u09b8\u0999\u09cd\u0997\u09c7 \u09aa\u09cd\u09b0\u09af\u09cb\u099c\u09cd\u09af \u09b9\u09af\u09bc\u0964"
 
-    const-string v8, "language_desc"
+    const-string v14, "language_desc"
 
-    const-string v9, "Choose your app language. Changes apply instantly."
+    const-string v15, "Choose your app language. Changes apply instantly."
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 256
     const-string v0, "\u092d\u093e\u0937\u093e \u092c\u0926\u0932 \u0917\u0908"
 
-    const-string v7, "\u09ad\u09be\u09b7\u09be \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8 \u09b9\u09af\u09bc\u09c7\u099b\u09c7"
+    const-string v13, "\u09ad\u09be\u09b7\u09be \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8 \u09b9\u09af\u09bc\u09c7\u099b\u09c7"
 
-    const-string v8, "language_changed"
+    const-string v14, "language_changed"
 
-    const-string v9, "Language changed"
+    const-string v15, "Language changed"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 257
     const-string v0, "\u091a\u092f\u0928\u093f\u0924"
 
-    const-string v7, "\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09bf\u09a4"
+    const-string v13, "\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09bf\u09a4"
 
-    const-string v8, "language_selected"
+    const-string v14, "language_selected"
 
-    const-string v9, "Selected"
+    const-string v15, "Selected"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 258
     const-string v0, "\u091a\u0941\u0928\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u091f\u0948\u092a \u0915\u0930\u0947\u0902"
 
-    const-string v7, "\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09a4\u09c7 \u099f\u09cd\u09af\u09be\u09aa \u0995\u09b0\u09c1\u09a8"
+    const-string v13, "\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09a4\u09c7 \u099f\u09cd\u09af\u09be\u09aa \u0995\u09b0\u09c1\u09a8"
 
-    const-string v8, "tap_to_select"
+    const-string v14, "tap_to_select"
 
-    const-string v9, "Tap to select"
+    const-string v15, "Tap to select"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 259
     const-string v0, "\u0910\u092a \u0915\u0947 \u092c\u093e\u0930\u0947 \u092e\u0947\u0902"
 
-    const-string v7, "\u0985\u09cd\u09af\u09be\u09aa \u09b8\u09ae\u09cd\u09aa\u09b0\u09cd\u0995\u09c7"
+    const-string v13, "\u0985\u09cd\u09af\u09be\u09aa \u09b8\u09ae\u09cd\u09aa\u09b0\u09cd\u0995\u09c7"
 
-    const-string v8, "about"
+    const-string v14, "about"
 
-    const-string v9, "About"
+    const-string v15, "About"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 260
-    const-string v0, "Gmail Clone Patch -Token Support \u090f\u0915 \u0938\u094d\u0935\u0924\u0902\u0924\u094d\u0930 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u091f\u0942\u0932\u0915\u093f\u091f \u0939\u0948, \u091c\u094b \u092c\u093f\u0928\u093e \u0930\u0942\u091f \u092f\u093e Shizuku \u0915\u0947 ShareChat \u0914\u0930 \u0905\u0928\u094d\u092f Gmail-\u0932\u0949\u0917\u093f\u0928 \u0915\u094d\u0932\u094b\u0928 APK \u0915\u094b \u092a\u0948\u091a \u0915\u0930\u0924\u093e \u0939\u0948\u0964 \u092f\u0939 \u0938\u093e\u092b\u093c \u091f\u094b\u0915\u0928 \u092c\u094d\u0930\u093f\u091c \u091c\u094b\u0921\u093c\u0924\u093e \u0939\u0948, Dialogue Killer \u0938\u0947 \u092a\u094d\u0930\u094b\u091f\u0947\u0915\u094d\u091f\u0947\u0921 \u0915\u094d\u0932\u094b\u0928 \u0905\u0928\u0932\u0949\u0915 \u0915\u0930\u0924\u093e \u0939\u0948 \u0914\u0930 \u092a\u0942\u0930\u0947 \u0915\u093e\u092e \u0915\u094b \u0924\u0947\u091c\u093c, \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0935 \u0906\u0938\u093e\u0928 \u092c\u0928\u093e\u0924\u093e \u0939\u0948\u0964"
+    const-string v0, "Gmail Clone Patch -Token Support ShareChat \u0914\u0930 \u0905\u0928\u094d\u092f Gmail-\u0932\u0949\u0917\u093f\u0928 \u0915\u094d\u0932\u094b\u0928 APK \u092a\u0948\u091a \u0915\u0930\u0928\u0947 \u0915\u093e \u091f\u0942\u0932 \u0939\u0948\u0964 \u092f\u0939 \u0938\u093e\u092b\u093c \u091f\u094b\u0915\u0928 \u092c\u094d\u0930\u093f\u091c \u091c\u094b\u0921\u093c\u0924\u093e \u0939\u0948, Dialogue Killer \u0938\u0947 \u092a\u094d\u0930\u094b\u091f\u0947\u0915\u094d\u091f\u0947\u0921 \u0915\u094d\u0932\u094b\u0928 \u0938\u0902\u092d\u093e\u0932\u0924\u093e \u0939\u0948 \u0914\u0930 \u092a\u0942\u0930\u0947 \u0915\u093e\u092e \u0915\u094b \u0924\u0947\u091c\u093c, \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0935 \u0906\u0938\u093e\u0928 \u0930\u0916\u0924\u093e \u0939\u0948\u0964"
 
-    const-string v7, "Gmail Clone Patch -Token Support \u098f\u0995\u099f\u09bf \u09b8\u09cd\u09ac\u09be\u09a7\u09c0\u09a8 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u099f\u09c1\u09b2\u0995\u09bf\u099f, \u09af\u09be \u09b0\u09c1\u099f \u09ac\u09be Shizuku \u099b\u09be\u09a1\u09bc\u09be\u0987 ShareChat \u0993 \u0985\u09a8\u09cd\u09af\u09be\u09a8\u09cd\u09af Gmail-\u09b2\u0997\u0987\u09a8 \u0995\u09cd\u09b2\u09cb\u09a8 APK \u09aa\u09cd\u09af\u09be\u099a \u0995\u09b0\u09c7\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b0\u09cd\u09ad\u09b0\u09af\u09cb\u0997\u09cd\u09af \u099f\u09cb\u0995\u09c7\u09a8 \u09ac\u09cd\u09b0\u09bf\u099c \u09af\u09cb\u0997 \u0995\u09b0\u09c7, Dialogue Killer \u09a6\u09bf\u09af\u09bc\u09c7 \u09aa\u09cd\u09b0\u09cb\u099f\u09c7\u0995\u09cd\u099f\u09c7\u09a1 \u0995\u09cd\u09b2\u09cb\u09a8 \u0986\u09a8\u09b2\u0995 \u0995\u09b0\u09c7 \u098f\u09ac\u0982 \u09aa\u09c1\u09b0\u09cb \u0995\u09be\u099c\u0995\u09c7 \u09a6\u09cd\u09b0\u09c1\u09a4, \u09a8\u09bf\u09b0\u09be\u09aa\u09a6 \u0993 \u09b8\u09b9\u099c \u09b0\u09be\u0996\u09c7\u0964"
+    const-string v13, "Gmail Clone Patch -Token Support ShareChat \u0993 \u0985\u09a8\u09cd\u09af\u09be\u09a8\u09cd\u09af Gmail-\u09b2\u0997\u0987\u09a8 \u0995\u09cd\u09b2\u09cb\u09a8 APK \u09aa\u09cd\u09af\u09be\u099a\u09c7\u09b0 \u099f\u09c1\u09b2\u0964 \u098f\u099f\u09bf \u09a8\u09bf\u09b0\u09cd\u09ad\u09b0\u09af\u09cb\u0997\u09cd\u09af \u099f\u09cb\u0995\u09c7\u09a8 \u09ac\u09cd\u09b0\u09bf\u099c \u09af\u09cb\u0997 \u0995\u09b0\u09c7, Dialogue Killer \u09a6\u09bf\u09af\u09bc\u09c7 \u09aa\u09cd\u09b0\u09cb\u099f\u09c7\u0995\u09cd\u099f\u09c7\u09a1 \u0995\u09cd\u09b2\u09cb\u09a8 \u09b8\u09be\u09ae\u09b2\u09be\u09af\u09bc \u098f\u09ac\u0982 \u09aa\u09c1\u09b0\u09cb \u0995\u09be\u099c \u09a6\u09cd\u09b0\u09c1\u09a4, \u09a8\u09bf\u09b0\u09be\u09aa\u09a6 \u0993 \u09b8\u09b9\u099c \u09b0\u09be\u0996\u09c7\u0964"
 
-    const-string v8, "about_intro"
+    const-string v14, "about_intro"
 
-    const-string v9, "Gmail Clone Patch -Token Support is an independent premium toolkit for patching ShareChat and other Gmail-login clone APKs without root or Shizuku. It injects a clean token bridge, unlocks protected clones with Dialogue Killer, and keeps the whole workflow fast, safe and beautifully simple."
+    const-string v15, "Gmail Clone Patch -Token Support is a toolkit for patching ShareChat and other Gmail-login clone APKs. It injects a clean token bridge, handles protected clones with Dialogue Killer, and keeps the whole workflow fast, safe and simple."
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 264
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u092e\u0947\u0902 \u0915\u094d\u092f\u093e \u0939\u0948"
+    const-string v0, "\u0915\u094d\u092f\u093e-\u0915\u094d\u092f\u093e \u0936\u093e\u092e\u093f\u0932 \u0939\u0948"
 
-    const-string v7, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae\u09c7 \u09af\u09be \u0986\u099b\u09c7"
+    const-string v13, "\u09ad\u09c7\u09a4\u09b0\u09c7 \u09af\u09be \u0986\u099b\u09c7"
 
-    const-string v8, "about_features_title"
+    const-string v14, "about_features_title"
 
-    const-string v9, "What\'s inside Premium"
+    const-string v15, "What\'s inside"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 265
-    const-string v0, "\u2713 Gmail \u091f\u094b\u0915\u0928 \u092c\u094d\u0930\u093f\u091c (No-Shizuku)"
+    const-string v0, "\u2713 Gmail \u091f\u094b\u0915\u0928 \u092c\u094d\u0930\u093f\u091c"
 
-    const-string v7, "\u2713 Gmail \u099f\u09cb\u0995\u09c7\u09a8 \u09ac\u09cd\u09b0\u09bf\u099c (No-Shizuku)"
+    const-string v13, "\u2713 Gmail \u099f\u09cb\u0995\u09c7\u09a8 \u09ac\u09cd\u09b0\u09bf\u099c"
 
-    const-string v8, "feature_1"
+    const-string v14, "feature_1"
 
-    const-string v9, "\u2713 Gmail Token Bridge (No-Shizuku)"
+    const-string v15, "\u2713 Gmail Token Bridge"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 266
     const-string v0, "\u2713 \u0921\u093e\u092f\u0932\u0949\u0917 \u0915\u093f\u0932\u0930 \u2014 \u0930\u094b\u0915\u0928\u0947 \u0935\u093e\u0932\u0947 \u092a\u0949\u092a\u0905\u092a \u092c\u0902\u0926"
 
-    const-string v7, "\u2713 \u09a1\u09be\u09af\u09bc\u09be\u09b2\u0997 \u0995\u09bf\u09b2\u09be\u09b0 \u2014 \u09ac\u09be\u09a7\u09be \u09a6\u09c7\u0993\u09af\u09bc\u09be \u09aa\u09aa\u0986\u09aa \u09ac\u09a8\u09cd\u09a7"
+    const-string v13, "\u2713 \u09a1\u09be\u09af\u09bc\u09be\u09b2\u0997 \u0995\u09bf\u09b2\u09be\u09b0 \u2014 \u09ac\u09be\u09a7\u09be \u09a6\u09c7\u0993\u09af\u09bc\u09be \u09aa\u09aa\u0986\u09aa \u09ac\u09a8\u09cd\u09a7"
 
-    const-string v8, "feature_2"
+    const-string v14, "feature_2"
 
-    const-string v9, "\u2713 Dialogue Killer \u2014 blocks blocking popups"
+    const-string v15, "\u2713 Dialogue Killer \u2014 blocks blocking popups"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 267
     const-string v0, "\u2713 \u092a\u094d\u0930\u094b\u091f\u0947\u0915\u094d\u0936\u0928 \u0914\u0930 \u090f\u0928\u094d\u0915\u094d\u0930\u093f\u092a\u094d\u0936\u0928 \u0915\u092e\u094d\u092a\u0948\u091f\u093f\u092c\u093f\u0932\u093f\u091f\u0940"
 
-    const-string v7, "\u2713 \u09aa\u09cd\u09b0\u09cb\u099f\u09c7\u0995\u09b6\u09a8 \u0993 \u098f\u09a8\u0995\u09cd\u09b0\u09bf\u09aa\u09b6\u09a8 \u0995\u09ae\u09cd\u09aa\u09cd\u09af\u09be\u099f\u09bf\u09ac\u09bf\u09b2\u09bf\u099f\u09bf"
+    const-string v13, "\u2713 \u09aa\u09cd\u09b0\u09cb\u099f\u09c7\u0995\u09b6\u09a8 \u0993 \u098f\u09a8\u0995\u09cd\u09b0\u09bf\u09aa\u09b6\u09a8 \u0995\u09ae\u09cd\u09aa\u09cd\u09af\u09be\u099f\u09bf\u09ac\u09bf\u09b2\u09bf\u099f\u09bf"
 
-    const-string v8, "feature_3"
+    const-string v14, "feature_3"
 
-    const-string v9, "\u2713 Protection & Encryption Compatibility"
+    const-string v15, "\u2713 Protection & Encryption Compatibility"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 268
-    const-string v0, "\u2713 \u0915\u094d\u0932\u094b\u0928 \u0930\u0947\u0938\u093f\u092a\u0940 \u0915\u0947 \u0938\u093e\u0925 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u092a\u0948\u091a \u0938\u094d\u091f\u0942\u0921\u093f\u092f\u094b"
+    const-string v0, "\u2713 \u0915\u094d\u0932\u094b\u0928 \u0930\u0947\u0938\u093f\u092a\u0940 \u0915\u0947 \u0938\u093e\u0925 \u092a\u0948\u091a \u0938\u094d\u091f\u0942\u0921\u093f\u092f\u094b"
 
-    const-string v7, "\u2713 \u0995\u09cd\u09b2\u09cb\u09a8 \u09b0\u09c7\u09b8\u09bf\u09aa\u09bf\u09b8\u09b9 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09aa\u09cd\u09af\u09be\u099a \u09b8\u09cd\u099f\u09c1\u09a1\u09bf\u0993"
+    const-string v13, "\u2713 \u0995\u09cd\u09b2\u09cb\u09a8 \u09b0\u09c7\u09b8\u09bf\u09aa\u09bf\u09b8\u09b9 \u09aa\u09cd\u09af\u09be\u099a \u09b8\u09cd\u099f\u09c1\u09a1\u09bf\u0993"
 
-    const-string v8, "feature_4"
+    const-string v14, "feature_4"
 
-    const-string v9, "\u2713 Premium Patch Studio with Clone Recipes"
+    const-string v15, "\u2713 Patch Studio with Clone Recipes"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 269
     const-string v0, "\u2713 3 \u092d\u093e\u0937\u093e\u090f\u0901 \u2014 English, \u0939\u093f\u0928\u094d\u0926\u0940, \u09ac\u09be\u0982\u09b2\u09be"
 
-    const-string v7, "\u2713 3 \u09ad\u09be\u09b7\u09be \u2014 English, \u0939\u093f\u0928\u094d\u0926\u0940, \u09ac\u09be\u0982\u09b2\u09be"
+    const-string v13, "\u2713 3 \u09ad\u09be\u09b7\u09be \u2014 English, \u0939\u093f\u0928\u094d\u0926\u0940, \u09ac\u09be\u0982\u09b2\u09be"
 
-    const-string v8, "feature_5"
+    const-string v14, "feature_5"
 
-    const-string v9, "\u2713 3 Languages \u2014 English, Hindi, Bangla"
+    const-string v15, "\u2713 3 Languages \u2014 English, Hindi, Bangla"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 270
     const-string v0, "\u2713 \u092c\u093f\u0932\u094d\u091f-\u0907\u0928 APK \u0938\u093e\u0907\u0928\u093f\u0902\u0917 \u0914\u0930 \u0921\u093e\u092f\u0930\u0947\u0915\u094d\u091f \u0907\u0902\u0938\u094d\u091f\u0949\u0932\u0930"
 
-    const-string v7, "\u2713 \u09ac\u09bf\u09b2\u09cd\u099f-\u0987\u09a8 APK \u09b8\u09be\u0987\u09a8\u09bf\u0982 \u0993 \u09b8\u09b0\u09be\u09b8\u09b0\u09bf \u0987\u09a8\u09b8\u09cd\u099f\u09b2\u09be\u09b0"
+    const-string v13, "\u2713 \u09ac\u09bf\u09b2\u09cd\u099f-\u0987\u09a8 APK \u09b8\u09be\u0987\u09a8\u09bf\u0982 \u0993 \u09b8\u09b0\u09be\u09b8\u09b0\u09bf \u0987\u09a8\u09b8\u09cd\u099f\u09b2\u09be\u09b0"
 
-    const-string v8, "feature_6"
+    const-string v14, "feature_6"
 
-    const-string v9, "\u2713 Built-in APK signing & direct installer"
+    const-string v15, "\u2713 Built-in APK signing & direct installer"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 271
     const-string v0, "\u2713 \u0915\u0938\u094d\u091f\u092e \u0906\u0907\u0915\u0928, \u0915\u094d\u0932\u094b\u0928 \u092c\u0948\u091c \u0914\u0930 \u0921\u0940\u092a-\u0932\u093f\u0902\u0915 \u0906\u0907\u0938\u094b\u0932\u0947\u0936\u0928"
 
-    const-string v7, "\u2713 \u0995\u09be\u09b8\u09cd\u099f\u09ae \u0986\u0987\u0995\u09a8, \u0995\u09cd\u09b2\u09cb\u09a8 \u09ac\u09cd\u09af\u09be\u099c \u0993 \u09a1\u09bf\u09aa-\u09b2\u09bf\u0982\u0995 \u0986\u0987\u09b8\u09cb\u09b2\u09c7\u09b6\u09a8"
+    const-string v13, "\u2713 \u0995\u09be\u09b8\u09cd\u099f\u09ae \u0986\u0987\u0995\u09a8, \u0995\u09cd\u09b2\u09cb\u09a8 \u09ac\u09cd\u09af\u09be\u099c \u0993 \u09a1\u09bf\u09aa-\u09b2\u09bf\u0982\u0995 \u0986\u0987\u09b8\u09cb\u09b2\u09c7\u09b6\u09a8"
 
-    const-string v8, "feature_7"
+    const-string v14, "feature_7"
 
-    const-string v9, "\u2713 Custom icon, clone badges & deep-link isolation"
+    const-string v15, "\u2713 Custom icon, clone badges & deep-link isolation"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 272
     const-string v0, "\u0915\u094d\u0930\u0947\u0921\u093f\u091f"
 
-    const-string v7, "\u0995\u09cd\u09b0\u09c7\u09a1\u09bf\u099f"
+    const-string v13, "\u0995\u09cd\u09b0\u09c7\u09a1\u09bf\u099f"
 
-    const-string v8, "credits"
+    const-string v14, "credits"
 
-    const-string v9, "Credits"
+    const-string v15, "Credits"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 273
     const-string v0, "credit"
 
-    const-string v7, "Created by it\'s SakiL x mahan \u203c\ufe0f"
+    const-string v13, "Created by it\'s SakiL x mahan \u203c\ufe0f"
 
-    invoke-static {v0, v7, v7, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v13, v13, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 274
     const-string v0, "\u0905\u092a\u0921\u0947\u091f, \u0938\u0939\u093e\u092f\u0924\u093e \u0914\u0930 \u0915\u092e\u094d\u092f\u0941\u0928\u093f\u091f\u0940 \u092e\u0926\u0926 \u0915\u0947 \u0932\u093f\u090f \u0939\u092e\u093e\u0930\u0947 \u091f\u0947\u0932\u0940\u0917\u094d\u0930\u093e\u092e \u0938\u0947 \u091c\u0941\u0921\u093c\u0947\u0902\u0964"
 
-    const-string v7, "\u0986\u09aa\u09a1\u09c7\u099f, \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be \u0993 \u0995\u09ae\u09bf\u0989\u09a8\u09bf\u099f\u09bf \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u099f\u09c7\u09b2\u09bf\u0997\u09cd\u09b0\u09be\u09ae\u09c7 \u09af\u09cb\u0997 \u09a6\u09bf\u09a8\u0964"
+    const-string v13, "\u0986\u09aa\u09a1\u09c7\u099f, \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be \u0993 \u0995\u09ae\u09bf\u0989\u09a8\u09bf\u099f\u09bf \u09b8\u09b9\u09be\u09af\u09bc\u09a4\u09be\u09b0 \u099c\u09a8\u09cd\u09af \u0986\u09ae\u09be\u09a6\u09c7\u09b0 \u099f\u09c7\u09b2\u09bf\u0997\u09cd\u09b0\u09be\u09ae\u09c7 \u09af\u09cb\u0997 \u09a6\u09bf\u09a8\u0964"
 
-    const-string v8, "telegram_desc"
+    const-string v14, "telegram_desc"
 
-    const-string v9, "Join our Telegram for updates, support and community help."
+    const-string v15, "Join our Telegram for updates, support and community help."
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 278
     const-string v0, "\u091f\u0947\u0932\u0940\u0917\u094d\u0930\u093e\u092e \u0938\u0947 \u091c\u0941\u0921\u093c\u0947\u0902"
 
-    const-string v7, "\u099f\u09c7\u09b2\u09bf\u0997\u09cd\u09b0\u09be\u09ae\u09c7 \u09af\u09cb\u0997 \u09a6\u09bf\u09a8"
+    const-string v13, "\u099f\u09c7\u09b2\u09bf\u0997\u09cd\u09b0\u09be\u09ae\u09c7 \u09af\u09cb\u0997 \u09a6\u09bf\u09a8"
 
-    const-string v8, "join_telegram"
+    const-string v14, "join_telegram"
 
-    const-string v9, "Join Telegram"
+    const-string v15, "Join Telegram"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 279
     const-string v0, "\u091f\u0947\u0932\u0940\u0917\u094d\u0930\u093e\u092e \u0932\u093f\u0902\u0915 \u0928\u0939\u0940\u0902 \u0916\u0941\u0932 \u0938\u0915\u093e"
 
-    const-string v7, "\u099f\u09c7\u09b2\u09bf\u0997\u09cd\u09b0\u09be\u09ae \u09b2\u09bf\u0982\u0995 \u0996\u09cb\u09b2\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf"
+    const-string v13, "\u099f\u09c7\u09b2\u09bf\u0997\u09cd\u09b0\u09be\u09ae \u09b2\u09bf\u0982\u0995 \u0996\u09cb\u09b2\u09be \u09af\u09be\u09af\u09bc\u09a8\u09bf"
 
-    const-string v8, "telegram_error"
+    const-string v14, "telegram_error"
 
-    const-string v9, "Could not open Telegram link"
+    const-string v15, "Could not open Telegram link"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 280
     const-string v0, "\u0905\u0938\u094d\u0935\u0940\u0915\u0930\u0923"
 
-    const-string v7, "\u09a6\u09be\u09ac\u09bf\u09a4\u09cd\u09af\u09be\u0997"
+    const-string v13, "\u09a6\u09be\u09ac\u09bf\u09a4\u09cd\u09af\u09be\u0997"
 
-    const-string v8, "disclaimer"
+    const-string v14, "disclaimer"
 
-    const-string v9, "Disclaimer"
+    const-string v15, "Disclaimer"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 281
     const-string v0, "\u092f\u0939 \u0910\u092a \u090f\u0915 \u0938\u094d\u0935\u0924\u0902\u0924\u094d\u0930 \u0925\u0930\u094d\u0921-\u092a\u093e\u0930\u094d\u091f\u0940 \u091f\u0942\u0932 \u0939\u0948\u0964 \u0907\u0938\u0915\u093e Google, Gmail, ShareChat \u092f\u093e \u0915\u093f\u0938\u0940 \u0905\u0928\u094d\u092f \u0909\u0932\u094d\u0932\u093f\u0916\u093f\u0924 \u0910\u092a/\u0915\u0902\u092a\u0928\u0940 \u0938\u0947 \u0915\u094b\u0908 \u0938\u0902\u092c\u0902\u0927, \u0938\u092e\u0930\u094d\u0925\u0928 \u092f\u093e \u092a\u094d\u0930\u093e\u092f\u094b\u091c\u0928 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964"
 
-    const-string v7, "\u098f\u0987 \u0985\u09cd\u09af\u09be\u09aa\u099f\u09bf \u098f\u0995\u099f\u09bf \u09b8\u09cd\u09ac\u09be\u09a7\u09c0\u09a8 \u09a4\u09c3\u09a4\u09c0\u09af\u09bc \u09aa\u0995\u09cd\u09b7\u09c7\u09b0 \u099f\u09c1\u09b2\u0964 Google, Gmail, ShareChat \u09ac\u09be \u0989\u09b2\u09cd\u09b2\u09bf\u0996\u09bf\u09a4 \u0995\u09cb\u09a8\u09cb \u0985\u09cd\u09af\u09be\u09aa/\u0995\u09cb\u09ae\u09cd\u09aa\u09be\u09a8\u09bf\u09b0 \u09b8\u0999\u09cd\u0997\u09c7 \u098f\u09b0 \u0995\u09cb\u09a8\u09cb \u09b8\u09ae\u09cd\u09aa\u09b0\u09cd\u0995, \u0985\u09a8\u09c1\u09ae\u09cb\u09a6\u09a8 \u09ac\u09be \u09aa\u09c3\u09b7\u09cd\u09a0\u09aa\u09cb\u09b7\u0995\u09a4\u09be \u09a8\u09c7\u0987\u0964"
+    const-string v13, "\u098f\u0987 \u0985\u09cd\u09af\u09be\u09aa\u099f\u09bf \u098f\u0995\u099f\u09bf \u09b8\u09cd\u09ac\u09be\u09a7\u09c0\u09a8 \u09a4\u09c3\u09a4\u09c0\u09af\u09bc \u09aa\u0995\u09cd\u09b7\u09c7\u09b0 \u099f\u09c1\u09b2\u0964 Google, Gmail, ShareChat \u09ac\u09be \u0989\u09b2\u09cd\u09b2\u09bf\u0996\u09bf\u09a4 \u0995\u09cb\u09a8\u09cb \u0985\u09cd\u09af\u09be\u09aa/\u0995\u09cb\u09ae\u09cd\u09aa\u09be\u09a8\u09bf\u09b0 \u09b8\u0999\u09cd\u0997\u09c7 \u098f\u09b0 \u0995\u09cb\u09a8\u09cb \u09b8\u09ae\u09cd\u09aa\u09b0\u09cd\u0995, \u0985\u09a8\u09c1\u09ae\u09cb\u09a6\u09a8 \u09ac\u09be \u09aa\u09c3\u09b7\u09cd\u09a0\u09aa\u09cb\u09b7\u0995\u09a4\u09be \u09a8\u09c7\u0987\u0964"
 
-    const-string v8, "disclaimer_1"
+    const-string v14, "disclaimer_1"
 
-    const-string v9, "This app is an independent third-party tool. It is not affiliated with, endorsed by, or sponsored by Google, Gmail, ShareChat, or any other app or company mentioned."
+    const-string v15, "This app is an independent third-party tool. It is not affiliated with, endorsed by, or sponsored by Google, Gmail, ShareChat, or any other app or company mentioned."
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 285
     const-string v0, "\u0907\u0938 \u091f\u0942\u0932 \u0915\u093e \u0909\u092a\u092f\u094b\u0917 \u0915\u0947\u0935\u0932 \u0909\u0928\u094d\u0939\u0940\u0902 APK \u092a\u0930 \u0915\u0930\u0947\u0902 \u091c\u094b \u0906\u092a\u0915\u0947 \u092a\u093e\u0938 \u0939\u0948\u0902 \u092f\u093e \u091c\u093f\u0928\u094d\u0939\u0947\u0902 \u092c\u0926\u0932\u0928\u0947 \u0915\u0940 \u0905\u0928\u0941\u092e\u0924\u093f \u0939\u0948\u0964 \u0907\u0938\u0915\u0947 \u0909\u092a\u092f\u094b\u0917 \u0914\u0930 \u0938\u092d\u0940 \u0932\u093e\u0917\u0942 \u0915\u093e\u0928\u0942\u0928\u094b\u0902 \u0915\u093e \u092a\u093e\u0932\u0928 \u0915\u0930\u0928\u0947 \u0915\u0940 \u091c\u093c\u093f\u092e\u094d\u092e\u0947\u0926\u093e\u0930\u0940 \u092a\u0942\u0930\u0940 \u0924\u0930\u0939 \u0906\u092a\u0915\u0940 \u0939\u0948\u0964"
 
-    const-string v7, "\u098f\u0987 \u099f\u09c1\u09b2 \u09b6\u09c1\u09a7\u09c1\u09ae\u09be\u09a4\u09cd\u09b0 \u0986\u09aa\u09a8\u09be\u09b0 \u09ae\u09be\u09b2\u09bf\u0995\u09be\u09a8\u09be\u09a7\u09c0\u09a8 \u09ac\u09be \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8\u09c7\u09b0 \u0985\u09a8\u09c1\u09ae\u09a4\u09bf \u09b0\u09af\u09bc\u09c7\u099b\u09c7 \u098f\u09ae\u09a8 APK-\u09a4\u09c7 \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09c1\u09a8\u0964 \u098f\u09b0 \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u098f\u09ac\u0982 \u09aa\u09cd\u09b0\u09af\u09cb\u099c\u09cd\u09af \u09b8\u09ac \u0986\u0987\u09a8 \u09ae\u09c7\u09a8\u09c7 \u099a\u09b2\u09be\u09b0 \u09a6\u09be\u09af\u09bc\u09bf\u09a4\u09cd\u09ac \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u0986\u09aa\u09a8\u09be\u09b0\u0964"
+    const-string v13, "\u098f\u0987 \u099f\u09c1\u09b2 \u09b6\u09c1\u09a7\u09c1\u09ae\u09be\u09a4\u09cd\u09b0 \u0986\u09aa\u09a8\u09be\u09b0 \u09ae\u09be\u09b2\u09bf\u0995\u09be\u09a8\u09be\u09a7\u09c0\u09a8 \u09ac\u09be \u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8\u09c7\u09b0 \u0985\u09a8\u09c1\u09ae\u09a4\u09bf \u09b0\u09af\u09bc\u09c7\u099b\u09c7 \u098f\u09ae\u09a8 APK-\u09a4\u09c7 \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u0995\u09b0\u09c1\u09a8\u0964 \u098f\u09b0 \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0 \u098f\u09ac\u0982 \u09aa\u09cd\u09b0\u09af\u09cb\u099c\u09cd\u09af \u09b8\u09ac \u0986\u0987\u09a8 \u09ae\u09c7\u09a8\u09c7 \u099a\u09b2\u09be\u09b0 \u09a6\u09be\u09af\u09bc\u09bf\u09a4\u09cd\u09ac \u09b8\u09ae\u09cd\u09aa\u09c2\u09b0\u09cd\u09a3 \u0986\u09aa\u09a8\u09be\u09b0\u0964"
 
-    const-string v8, "disclaimer_2"
+    const-string v14, "disclaimer_2"
 
-    const-string v9, "Use this tool only on APKs you own or have permission to modify. You are solely responsible for how you use it and for complying with all applicable laws."
+    const-string v15, "Use this tool only on APKs you own or have permission to modify. You are solely responsible for how you use it and for complying with all applicable laws."
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 289
     const-string v0, "\u091f\u094b\u0915\u0928 \u0938\u092a\u094b\u0930\u094d\u091f \u0915\u0947\u0935\u0932 \u0936\u0948\u0915\u094d\u0937\u093f\u0915 \u0914\u0930 \u0935\u094d\u092f\u0915\u094d\u0924\u093f\u0917\u0924 \u0909\u092a\u092f\u094b\u0917 \u0915\u0947 \u0932\u093f\u090f \u0939\u0948\u0964 \u0939\u092e \u0906\u092a\u0915\u093e \u0935\u094d\u092f\u0915\u094d\u0924\u093f\u0917\u0924 \u0921\u0947\u091f\u093e \u092f\u093e Gmail \u0915\u094d\u0930\u0947\u0921\u0947\u0902\u0936\u093f\u092f\u0932 \u090f\u0915\u0924\u094d\u0930, \u0938\u0902\u0917\u094d\u0930\u0939\u093f\u0924 \u092f\u093e \u0938\u093e\u091d\u093e \u0928\u0939\u0940\u0902 \u0915\u0930\u0924\u0947\u0964"
 
-    const-string v7, "\u099f\u09cb\u0995\u09c7\u09a8 \u09b8\u09be\u09aa\u09cb\u09b0\u09cd\u099f \u09b6\u09c1\u09a7\u09c1\u09ae\u09be\u09a4\u09cd\u09b0 \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ae\u09c2\u09b2\u0995 \u0993 \u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf\u0997\u09a4 \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0\u09c7\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u0986\u09ae\u09b0\u09be \u0986\u09aa\u09a8\u09be\u09b0 \u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf\u0997\u09a4 \u09a4\u09a5\u09cd\u09af \u09ac\u09be Gmail \u0995\u09cd\u09b0\u09c7\u09a1\u09c7\u09a8\u09b6\u09bf\u09af\u09bc\u09be\u09b2 \u09b8\u0982\u0997\u09cd\u09b0\u09b9, \u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09a3 \u09ac\u09be \u09b6\u09c7\u09af\u09bc\u09be\u09b0 \u0995\u09b0\u09bf \u09a8\u09be\u0964"
+    const-string v13, "\u099f\u09cb\u0995\u09c7\u09a8 \u09b8\u09be\u09aa\u09cb\u09b0\u09cd\u099f \u09b6\u09c1\u09a7\u09c1\u09ae\u09be\u09a4\u09cd\u09b0 \u09b6\u09bf\u0995\u09cd\u09b7\u09be\u09ae\u09c2\u09b2\u0995 \u0993 \u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf\u0997\u09a4 \u09ac\u09cd\u09af\u09ac\u09b9\u09be\u09b0\u09c7\u09b0 \u099c\u09a8\u09cd\u09af\u0964 \u0986\u09ae\u09b0\u09be \u0986\u09aa\u09a8\u09be\u09b0 \u09ac\u09cd\u09af\u0995\u09cd\u09a4\u09bf\u0997\u09a4 \u09a4\u09a5\u09cd\u09af \u09ac\u09be Gmail \u0995\u09cd\u09b0\u09c7\u09a1\u09c7\u09a8\u09b6\u09bf\u09af\u09bc\u09be\u09b2 \u09b8\u0982\u0997\u09cd\u09b0\u09b9, \u09b8\u0982\u09b0\u0995\u09cd\u09b7\u09a3 \u09ac\u09be \u09b6\u09c7\u09af\u09bc\u09be\u09b0 \u0995\u09b0\u09bf \u09a8\u09be\u0964"
 
-    const-string v8, "disclaimer_3"
+    const-string v14, "disclaimer_3"
 
-    const-string v9, "Token support is provided for educational and personal use only. We do not collect, store or share your personal data or Gmail credentials."
+    const-string v15, "Token support is provided for educational and personal use only. We do not collect, store or share your personal data or Gmail credentials."
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 293
     const-string v0, "\u0938\u0902\u0938\u094d\u0915\u0930\u0923"
 
-    const-string v7, "\u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3"
+    const-string v13, "\u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3"
 
-    const-string v8, "version"
+    const-string v14, "version"
 
-    const-string v9, "Version"
+    const-string v15, "Version"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v14, v15, v0, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 294
     const-string v0, "app_name"
 
-    const-string v7, "Gmail Clone Patch -Token Support"
+    const-string v13, "Gmail Clone Patch -Token Support"
 
-    invoke-static {v0, v7, v7, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v13, v13, v13}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 295
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0905\u0928\u0932\u0949\u0915 \u00b7 \u0938\u092d\u0940 \u092b\u0940\u091a\u0930\u094d\u0938 \u092e\u0941\u092b\u093c\u094d\u0924"
+    const-string v0, "premium_free_note"
 
-    const-string v7, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u0986\u09a8\u09b2\u0995 \u00b7 \u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u09ab\u09cd\u09b0\u09bf"
+    const-string v13, "All features included"
 
-    const-string v8, "premium_free_note"
+    const-string v14, "\u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0936\u093e\u092e\u093f\u0932"
 
-    const-string v9, "Premium unlocked \u00b7 All features free"
+    const-string v15, "\u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v13, v14, v15}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 296
     const-string v0, "\u0935\u093e\u092a\u0938"
 
-    const-string v7, "\u09ab\u09bf\u09b0\u09c7 \u09af\u09be\u09a8"
+    const-string v14, "\u09ab\u09bf\u09b0\u09c7 \u09af\u09be\u09a8"
 
-    const-string v8, "back"
+    move-object/from16 v16, v7
 
-    const-string v9, "Back"
+    const-string v7, "back"
 
-    invoke-static {v8, v9, v0, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    move-object/from16 v17, v8
+
+    const-string v8, "Back"
+
+    invoke-static {v7, v8, v0, v14}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 297
     const-string v0, "made_with"
@@ -794,79 +798,57 @@
     invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 303
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u092a\u094d\u0932\u093e\u0928"
+    const-string v0, "premium_plan"
 
-    const-string v1, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09aa\u09cd\u09b2\u09cd\u09af\u09be\u09a8"
+    const-string v1, "All Features"
 
-    const-string v2, "premium_plan"
-
-    const-string v3, "Premium Plan"
-
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v1, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 304
-    const-string v0, "\u0932\u0949\u0915\u094d\u0921"
+    const-string v0, "plan_locked_chip"
 
-    const-string v1, "\u09b2\u0995 \u0995\u09b0\u09be"
-
-    const-string v2, "plan_locked_chip"
-
-    const-string v3, "LOCKED"
-
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v10, v11, v12}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 305
-    const-string v0, "PRO \u0938\u0915\u094d\u0930\u093f\u092f"
+    const-string v0, "plan_active_chip"
 
-    const-string v1, "PRO \u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc"
-
-    const-string v2, "plan_active_chip"
-
-    const-string v3, "PRO ACTIVE"
-
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v10, v11, v12}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 306
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0932\u0949\u0915\u094d\u0921"
+    const-string v0, "locked_edition"
 
-    const-string v1, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09b2\u0995\u09a1"
-
-    const-string v2, "locked_edition"
-
-    const-string v3, "PREMIUM LOCKED"
-
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v4, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 307
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u092a\u094d\u0932\u093e\u0928 \u0932\u0949\u0915 \u0939\u0948"
+    const-string v0, "\u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0902"
 
-    const-string v1, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09aa\u09cd\u09b2\u09cd\u09af\u09be\u09a8 \u09b2\u0995 \u0995\u09b0\u09be \u0986\u099b\u09c7"
+    const-string v1, "\u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09c1\u09a4"
 
     const-string v2, "premium_locked_title"
 
-    const-string v3, "Premium Plan Locked"
+    const-string v3, "All Features Ready"
 
     invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 308
-    const-string v0, "Dialogue Killer, Protection Compatibility \u0914\u0930 \u0938\u092d\u0940 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u092e\u0949\u0921\u094d\u092f\u0942\u0932 \u0905\u0928\u0932\u0949\u0915 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0905\u092a\u0928\u0940 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0915\u0940 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902\u0964"
+    const-string v0, "Dialogue Killer, Protection Compatibility \u0914\u0930 \u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0905\u092a\u0928\u0947 \u0906\u092a \u0936\u093e\u092e\u093f\u0932 \u0939\u0948\u0902\u0964 \u0915\u093f\u0938\u0940 \u0915\u0940 \u0915\u0940 \u091c\u093c\u0930\u0942\u0930\u0924 \u0928\u0939\u0940\u0902\u0964"
 
-    const-string v1, "Dialogue Killer, Protection Compatibility \u0993 \u09b8\u09ac \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09ae\u09a1\u09bf\u0989\u09b2 \u0986\u09a8\u09b2\u0995 \u0995\u09b0\u09a4\u09c7 \u0986\u09aa\u09a8\u09be\u09b0 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u0995\u09c0 \u09a6\u09bf\u09a8\u0964"
+    const-string v1, "Dialogue Killer, Protection Compatibility \u0993 \u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09ad\u09be\u09ac\u09c7 \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4\u0964 \u0995\u09cb\u09a8\u09cb \u0995\u09c0 \u09b2\u09be\u0997\u09ac\u09c7 \u09a8\u09be\u0964"
 
     const-string v2, "premium_locked_desc"
 
-    const-string v3, "Enter your premium key to unlock Dialogue Killer, Protection Compatibility and every premium module."
+    const-string v3, "Dialogue Killer, Protection Compatibility and every feature is included automatically. No key needed."
 
     invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 312
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0915\u0940 \u0926\u0930\u094d\u091c \u0915\u0930\u0947\u0902"
+    const-string v0, "\u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u092a\u0939\u0932\u0947 \u0938\u0947 \u0936\u093e\u092e\u093f\u0932 \u0939\u0948\u0902"
 
-    const-string v1, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u0995\u09c0 \u09a6\u09bf\u09a8"
+    const-string v1, "\u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u0986\u0997\u09c7\u0987 \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4"
 
     const-string v2, "enter_key"
 
-    const-string v3, "Enter Premium Key"
+    const-string v3, "All features already included"
 
     invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
@@ -878,130 +860,112 @@
     invoke-static {v0, v1, v1, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 314
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0905\u0928\u0932\u0949\u0915 \u0915\u0930\u0947\u0902"
+    const-string v0, "unlock_premium"
 
-    const-string v1, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u0986\u09a8\u09b2\u0995 \u0995\u09b0\u09c1\u09a8"
+    const-string v1, "\u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0936\u093e\u092e\u093f\u0932 \u0939\u0948\u0902"
 
-    const-string v2, "unlock_premium"
-
-    const-string v3, "Unlock Premium"
-
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v13, v1, v15}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 315
     const-string v0, "\u0917\u0932\u0924 \u0915\u0940\u0964 \u0915\u0943\u092a\u092f\u093e \u091c\u093e\u0902\u091a\u0915\u0930 \u092b\u093f\u0930 \u0915\u094b\u0936\u093f\u0936 \u0915\u0930\u0947\u0902\u0964"
 
-    const-string v1, "\u09ad\u09c1\u09b2 \u0995\u09c0\u0964 \u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09c7\u09b7\u09cd\u099f\u09be \u0995\u09b0\u09c1\u09a8\u0964"
+    const-string v2, "\u09ad\u09c1\u09b2 \u0995\u09c0\u0964 \u09af\u09be\u099a\u09be\u0987 \u0995\u09b0\u09c7 \u0986\u09ac\u09be\u09b0 \u099a\u09c7\u09b7\u09cd\u099f\u09be \u0995\u09b0\u09c1\u09a8\u0964"
 
-    const-string v2, "invalid_key"
+    const-string v3, "invalid_key"
 
-    const-string v3, "Invalid key. Please check and try again."
+    const-string v4, "Invalid key. Please check and try again."
 
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v3, v4, v0, v2}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 319
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0905\u0928\u0932\u0949\u0915 \u0939\u094b \u0917\u092f\u093e \ud83c\udf89"
+    const-string v0, "\u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0924\u0948\u092f\u093e\u0930 \u0939\u0948\u0902 \ud83c\udf89"
 
-    const-string v1, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u0986\u09a8\u09b2\u0995 \u09b9\u09af\u09bc\u09c7\u099b\u09c7 \ud83c\udf89"
+    const-string v2, "\u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09c1\u09a4 \ud83c\udf89"
 
-    const-string v2, "premium_unlocked"
+    const-string v3, "premium_unlocked"
 
-    const-string v3, "Premium Unlocked \ud83c\udf89"
+    const-string v4, "All features ready \ud83c\udf89"
 
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v3, v4, v0, v2}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 323
-    const-string v0, "\u0907\u0938 \u0921\u093f\u0935\u093e\u0907\u0938 \u092a\u0930 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0938\u0915\u094d\u0930\u093f\u092f \u0939\u0948\u0964 \u0938\u092d\u0940 \u092e\u0949\u0921\u094d\u092f\u0942\u0932 \u0905\u0928\u0932\u0949\u0915 \u0939\u0948\u0902 \u0914\u0930 \u0911\u091f\u094b\u092e\u0948\u091f\u093f\u0915 \u0905\u092a\u0921\u0947\u091f \u091a\u093e\u0932\u0942 \u0939\u0948\u0902\u0964"
+    const-string v0, "Dialogue Killer, Protection Compatibility, Token Support \u0914\u0930 \u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0939\u0930 \u092a\u0948\u091a \u092e\u0947\u0902 \u0905\u092a\u0928\u0947 \u0906\u092a \u0936\u093e\u092e\u093f\u0932 \u0939\u094b\u0924\u0940 \u0939\u0948\u0902\u0964 \u0915\u093f\u0938\u0940 \u0915\u0940 \u0915\u0940 \u091c\u093c\u0930\u0942\u0930\u0924 \u0928\u0939\u0940\u0902\u0964"
 
-    const-string v1, "\u098f\u0987 \u09a1\u09bf\u09ad\u09be\u0987\u09b8\u09c7 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u0986\u099b\u09c7\u0964 \u09b8\u09ac \u09ae\u09a1\u09bf\u0989\u09b2 \u0986\u09a8\u09b2\u0995 \u0995\u09b0\u09be \u098f\u09ac\u0982 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u0986\u09aa\u09a1\u09c7\u099f \u099a\u09be\u09b2\u09c1 \u0986\u099b\u09c7\u0964"
+    const-string v2, "Dialogue Killer, Protection Compatibility, Token Support \u0993 \u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u09aa\u09cd\u09b0\u09a4\u09bf\u099f\u09bf \u09aa\u09cd\u09af\u09be\u099a\u09c7 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09ad\u09be\u09ac\u09c7 \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4 \u09a5\u09be\u0995\u09c7\u0964 \u0995\u09cb\u09a8\u09cb \u0995\u09c0 \u09b2\u09be\u0997\u09ac\u09c7 \u09a8\u09be\u0964"
 
-    const-string v2, "premium_unlocked_desc"
+    const-string v3, "premium_unlocked_desc"
 
-    const-string v3, "Premium is active on this device. Every module is unlocked and automatic updates are enabled."
+    const-string v4, "Dialogue Killer, Protection Compatibility, Token Support and every feature is included automatically in every patch. No key needed."
 
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v3, v4, v0, v2}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 327
-    const-string v0, "\u0915\u0940 \u092b\u093c\u0949\u0930\u094d\u092e\u0947\u091f: MAHAAN-XXXX-XXXX-XXXX  \u00b7  \u091f\u0947\u0932\u0940\u0917\u094d\u0930\u093e\u092e \u0938\u092a\u094b\u0930\u094d\u091f \u0938\u0947 \u0915\u0940 \u0932\u0947\u0902"
+    const-string v0, "\u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0905\u092a\u0928\u0947 \u0906\u092a \u0936\u093e\u092e\u093f\u0932 \u0939\u0948\u0902\u0964"
 
-    const-string v1, "\u0995\u09c0 \u09ab\u09b0\u09ae\u09cd\u09af\u09be\u099f: MAHAAN-XXXX-XXXX-XXXX  \u00b7  \u099f\u09c7\u09b2\u09bf\u0997\u09cd\u09b0\u09be\u09ae \u09b8\u09be\u09aa\u09cb\u09b0\u09cd\u099f \u09a5\u09c7\u0995\u09c7 \u0995\u09c0 \u09a8\u09bf\u09a8"
+    const-string v2, "\u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09ad\u09be\u09ac\u09c7 \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4\u0964"
 
-    const-string v2, "key_help"
+    const-string v3, "key_help"
 
-    const-string v3, "Key format: MAHAAN-XXXX-XXXX-XXXX  \u00b7  Get a key from Telegram support"
+    const-string v4, "All features are included automatically."
 
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v3, v4, v0, v2}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 331
-    const-string v0, "\u0915\u0940 \u0939\u091f\u093e\u090f\u0901"
+    const-string v0, "deactivate_key"
 
-    const-string v1, "\u0995\u09c0 \u09a8\u09bf\u09b7\u09cd\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u0995\u09b0\u09c1\u09a8"
-
-    const-string v2, "deactivate_key"
-
-    const-string v3, "Deactivate Key"
-
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v13, v1, v15}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 332
-    const-string v0, "\u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0939\u091f\u093e\u090f\u0901?"
+    const-string v0, "deactivate_title"
 
-    const-string v1, "\u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09a8\u09bf\u09b7\u09cd\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u0995\u09b0\u09ac\u09c7\u09a8?"
-
-    const-string v2, "deactivate_title"
-
-    const-string v3, "Deactivate Premium?"
-
-    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v13, v1, v15}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 333
-    const-string v0, "\u0935\u0948\u0927 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0915\u0940 \u0921\u093e\u0932\u0928\u0947 \u0924\u0915 \u0910\u092a \u092b\u093f\u0930 \u0938\u0947 \u0932\u0949\u0915 \u0939\u094b \u091c\u093e\u090f\u0917\u093e\u0964"
+    const-string v0, "\u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0905\u092a\u0928\u0947 \u0906\u092a \u0936\u093e\u092e\u093f\u0932 \u0930\u0939\u0924\u0940 \u0939\u0948\u0902\u0964"
 
-    const-string v1, "\u09ac\u09c8\u09a7 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u0995\u09c0 \u09a8\u09be \u09a6\u09c7\u0993\u09af\u09bc\u09be \u09aa\u09b0\u09cd\u09af\u09a8\u09cd\u09a4 \u0985\u09cd\u09af\u09be\u09aa \u0986\u09ac\u09be\u09b0 \u09b2\u0995 \u09b9\u09af\u09bc\u09c7 \u09af\u09be\u09ac\u09c7\u0964"
+    const-string v1, "\u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u09b8\u09cd\u09ac\u09af\u09bc\u0982\u0995\u09cd\u09b0\u09bf\u09af\u09bc\u09ad\u09be\u09ac\u09c7 \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4 \u09a5\u09be\u0995\u09c7\u0964"
 
     const-string v2, "deactivate_msg"
 
-    const-string v3, "The app will be locked again until you enter a valid premium key."
+    const-string v3, "Every feature stays included automatically."
 
     invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 337
-    const-string v0, "\u09a8\u09bf\u09b7\u09cd\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u0995\u09b0\u09c1\u09a8"
+    const-string v0, "\u0920\u0940\u0915 \u0939\u0948"
 
-    const-string v1, "deactivate"
+    const-string v1, "\u09a0\u09bf\u0995 \u0986\u099b\u09c7"
 
-    const-string v2, "Deactivate"
+    const-string v2, "deactivate"
 
-    const-string v3, "\u0939\u091f\u093e\u090f\u0901"
+    const-string v3, "OK"
 
-    invoke-static {v1, v2, v3, v0}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 338
-    const-string v0, "\u0938\u0915\u094d\u0930\u093f\u092f \u0915\u0940"
+    const-string v0, "\u0938\u094d\u0925\u093f\u0924\u093f"
 
-    const-string v1, "\u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u0995\u09c0"
+    const-string v1, "\u0985\u09ac\u09b8\u09cd\u09a5\u09be"
 
     const-string v2, "active_key_label"
 
-    const-string v7, "Activated Key"
+    const-string v3, "Status"
 
-    invoke-static {v2, v7, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 339
-    const-string v0, "\u0907\u0938 \u0921\u093f\u0935\u093e\u0907\u0938 \u092a\u0930 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u092e\u0949\u0921\u094d\u092f\u0942\u0932 \u0932\u0949\u0915 \u0939\u0948\u0902\u0964 \u0938\u092c \u0915\u0941\u091b \u0905\u0928\u0932\u0949\u0915 \u0915\u0930\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0915\u0940 \u0938\u0915\u094d\u0930\u093f\u092f \u0915\u0930\u0947\u0902\u0964"
+    const-string v0, "locked_status_desc"
 
-    const-string v1, "\u098f\u0987 \u09a1\u09bf\u09ad\u09be\u0987\u09b8\u09c7 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09ae\u09a1\u09bf\u0989\u09b2 \u09b2\u0995 \u0995\u09b0\u09be \u0986\u099b\u09c7\u0964 \u09b8\u09ac \u0986\u09a8\u09b2\u0995 \u0995\u09b0\u09a4\u09c7 \u098f\u0995\u099f\u09bf \u0995\u09c0 \u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u0995\u09b0\u09c1\u09a8\u0964"
+    move-object/from16 v1, v16
 
-    const-string v2, "locked_status_desc"
+    move-object/from16 v2, v17
 
-    const-string v7, "Premium modules are locked on this device. Activate a key to unlock everything."
-
-    invoke-static {v2, v7, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v1, v2, v9}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 343
     const-string v0, "free_ready"
 
-    invoke-static {v0, v4, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v10, v11, v12}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 346
     const-string v0, "\u0910\u092a \u0905\u092a\u0921\u0947\u091f"
@@ -1010,20 +974,20 @@
 
     const-string v2, "app_updates"
 
-    const-string v4, "App Updates"
+    const-string v3, "App Updates"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 347
-    const-string v0, "GitHub Releases \u0938\u0947 \u091c\u0941\u0921\u093c\u093e \u0939\u0941\u0906\u0964 \u0928\u090f \u0938\u0902\u0938\u094d\u0915\u0930\u0923 \u0907\u0938\u0940 \u0910\u092a \u092a\u0930 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0914\u0930 \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0939\u094b\u0924\u0947 \u0939\u0948\u0902, \u0906\u092a\u0915\u0940 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u0915\u0940 \u0914\u0930 \u0921\u0947\u091f\u093e \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0930\u0939\u0924\u093e \u0939\u0948\u0964"
+    const-string v0, "\u0905\u092a\u0921\u0947\u091f \u0938\u0930\u094d\u0935\u0930 \u0938\u0947 \u091c\u0941\u0921\u093c\u093e \u0939\u0941\u0906\u0964 \u0928\u090f \u0938\u0902\u0938\u094d\u0915\u0930\u0923 \u0907\u0938\u0940 \u0910\u092a \u092a\u0930 \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0914\u0930 \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0939\u094b\u0924\u0947 \u0939\u0948\u0902, \u0906\u092a\u0915\u093e \u0921\u0947\u091f\u093e \u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924 \u0930\u0939\u0924\u093e \u0939\u0948\u0964"
 
-    const-string v1, "GitHub Releases-\u098f\u09b0 \u09b8\u0999\u09cd\u0997\u09c7 \u09af\u09c1\u0995\u09cd\u09a4\u0964 \u09a8\u09a4\u09c1\u09a8 \u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u098f\u0987 \u0985\u09cd\u09af\u09be\u09aa\u09c7\u09b0 \u0989\u09aa\u09b0\u0987 \u09a1\u09be\u0989\u09a8\u09b2\u09cb\u09a1 \u0993 \u0987\u09a8\u09b8\u09cd\u099f\u09b2 \u09b9\u09af\u09bc, \u0986\u09aa\u09a8\u09be\u09b0 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u0995\u09c0 \u0993 \u09a1\u09c7\u099f\u09be \u0985\u0995\u09cd\u09b7\u09c1\u09a3\u09cd\u09a3 \u09a5\u09be\u0995\u09c7\u0964"
+    const-string v1, "\u0986\u09aa\u09a1\u09c7\u099f \u09b8\u09be\u09b0\u09cd\u09ad\u09be\u09b0\u09c7\u09b0 \u09b8\u0999\u09cd\u0997\u09c7 \u09af\u09c1\u0995\u09cd\u09a4\u0964 \u09a8\u09a4\u09c1\u09a8 \u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u098f\u0987 \u0985\u09cd\u09af\u09be\u09aa\u09c7\u09b0 \u0989\u09aa\u09b0\u0987 \u09a1\u09be\u0989\u09a8\u09b2\u09cb\u09a1 \u0993 \u0987\u09a8\u09b8\u09cd\u099f\u09b2 \u09b9\u09af\u09bc, \u09a1\u09c7\u099f\u09be \u0985\u0995\u09cd\u09b7\u09c1\u09a3\u09cd\u09a3 \u09a5\u09be\u0995\u09c7\u0964"
 
     const-string v2, "app_updates_desc"
 
-    const-string v4, "Connected to GitHub Releases. New versions download and install over this app, keeping your premium key and saved data."
+    const-string v3, "Connected to the update server. New versions download and install over this app, keeping your saved data."
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 351
     const-string v0, "\u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0938\u0902\u0938\u094d\u0915\u0930\u0923"
@@ -1032,9 +996,9 @@
 
     const-string v2, "current_version"
 
-    const-string v4, "Installed version"
+    const-string v3, "Installed version"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 352
     const-string v0, "\u0905\u092a\u0921\u0947\u091f \u091c\u093e\u0902\u091a\u0947\u0902"
@@ -1043,9 +1007,9 @@
 
     const-string v2, "check_updates"
 
-    const-string v4, "Check for Updates"
+    const-string v3, "Check for Updates"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 353
     const-string v0, "\u0905\u092d\u0940 \u0905\u092a\u0921\u0947\u091f \u0915\u0930\u0947\u0902"
@@ -1054,9 +1018,9 @@
 
     const-string v2, "update_now"
 
-    const-string v4, "Update Now"
+    const-string v3, "Update Now"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 354
     const-string v0, "\u092c\u093e\u0926 \u092e\u0947\u0902"
@@ -1065,31 +1029,31 @@
 
     const-string v2, "later"
 
-    const-string v4, "Later"
+    const-string v3, "Later"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 355
-    const-string v0, "GitHub \u092a\u0930 \u0928\u092f\u093e \u0930\u093f\u0932\u0940\u091c\u093c \u0922\u0942\u0901\u0922\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \'\u0905\u092a\u0921\u0947\u091f \u091c\u093e\u0902\u091a\u0947\u0902\' \u092a\u0930 \u091f\u0948\u092a \u0915\u0930\u0947\u0902\u0964"
+    const-string v0, "\u0928\u092f\u093e \u0930\u093f\u0932\u0940\u091c\u093c \u0922\u0942\u0901\u0922\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \'\u0905\u092a\u0921\u0947\u091f \u091c\u093e\u0902\u091a\u0947\u0902\' \u092a\u0930 \u091f\u0948\u092a \u0915\u0930\u0947\u0902\u0964"
 
-    const-string v1, "GitHub-\u098f \u09a8\u09a4\u09c1\u09a8 \u09b0\u09bf\u09b2\u09bf\u099c \u0996\u09c1\u0981\u099c\u09a4\u09c7 \'\u0986\u09aa\u09a1\u09c7\u099f \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09b0\u09c1\u09a8\' \u099f\u09cd\u09af\u09be\u09aa \u0995\u09b0\u09c1\u09a8\u0964"
+    const-string v1, "\u09a8\u09a4\u09c1\u09a8 \u09b0\u09bf\u09b2\u09bf\u099c \u0996\u09c1\u0981\u099c\u09a4\u09c7 \'\u0986\u09aa\u09a1\u09c7\u099f \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09b0\u09c1\u09a8\' \u099f\u09cd\u09af\u09be\u09aa \u0995\u09b0\u09c1\u09a8\u0964"
 
     const-string v2, "update_idle"
 
-    const-string v4, "Tap Check for Updates to look for a new release on GitHub."
+    const-string v3, "Tap Check for Updates to look for a new release online."
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 359
-    const-string v0, "GitHub \u0930\u093f\u0932\u0940\u091c\u093c \u091c\u093e\u0902\u091a \u0930\u0939\u0947 \u0939\u0948\u0902\u2026"
+    const-string v0, "\u0905\u092a\u0921\u0947\u091f \u091c\u093e\u0902\u091a \u0930\u0939\u0947 \u0939\u0948\u0902\u2026"
 
-    const-string v1, "GitHub \u09b0\u09bf\u09b2\u09bf\u099c \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09b0\u09be \u09b9\u099a\u09cd\u099b\u09c7\u2026"
+    const-string v1, "\u0986\u09aa\u09a1\u09c7\u099f \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09b0\u09be \u09b9\u099a\u09cd\u099b\u09c7\u2026"
 
     const-string v2, "update_checking"
 
-    const-string v4, "Checking GitHub releases\u2026"
+    const-string v3, "Checking for updates\u2026"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 360
     const-string v0, "\u0905\u092a\u0921\u0947\u091f \u091c\u093e\u0902\u091a \u0935\u093f\u092b\u0932"
@@ -1098,9 +1062,9 @@
 
     const-string v2, "update_error"
 
-    const-string v4, "Update check failed"
+    const-string v3, "Update check failed"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 361
     const-string v0, "\u0905\u092d\u0940 \u0915\u094b\u0908 \u0930\u093f\u0932\u0940\u091c\u093c \u092a\u094d\u0930\u0915\u093e\u0936\u093f\u0924 \u0928\u0939\u0940\u0902 \u0939\u0941\u0908 \u0939\u0948\u0964"
@@ -1109,9 +1073,9 @@
 
     const-string v2, "update_no_release"
 
-    const-string v4, "No releases published yet."
+    const-string v3, "No releases published yet."
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 362
     const-string v0, "\u0905\u092a\u0921\u0947\u091f \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948"
@@ -1120,20 +1084,20 @@
 
     const-string v2, "update_available_title"
 
-    const-string v4, "Update Available"
+    const-string v3, "Update Available"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 363
-    const-string v0, "GitHub \u092a\u0930 \u0928\u092f\u093e \u0938\u0902\u0938\u094d\u0915\u0930\u0923 \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0964 \u0928\u090f \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u092b\u0940\u091a\u0930\u094d\u0938 \u092a\u093e\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0905\u092d\u0940 \u0905\u092a\u0921\u0947\u091f \u0915\u0930\u0947\u0902\u0964"
+    const-string v0, "\u0928\u092f\u093e \u0938\u0902\u0938\u094d\u0915\u0930\u0923 \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948\u0964 \u0928\u0935\u0940\u0928\u0924\u092e \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u092a\u093e\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u0905\u092d\u0940 \u0905\u092a\u0921\u0947\u091f \u0915\u0930\u0947\u0902\u0964"
 
-    const-string v1, "GitHub-\u098f \u09a8\u09a4\u09c1\u09a8 \u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7\u0964 \u09a8\u09a4\u09c1\u09a8 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u09ab\u09bf\u099a\u09be\u09b0 \u09aa\u09c7\u09a4\u09c7 \u098f\u0996\u09a8\u0987 \u0986\u09aa\u09a1\u09c7\u099f \u0995\u09b0\u09c1\u09a8\u0964"
+    const-string v1, "\u09a8\u09a4\u09c1\u09a8 \u09b8\u0982\u09b8\u09cd\u0995\u09b0\u09a3 \u0989\u09aa\u09b2\u09ac\u09cd\u09a7\u0964 \u09b8\u09b0\u09cd\u09ac\u09b6\u09c7\u09b7 \u09ab\u09bf\u099a\u09be\u09b0 \u09aa\u09c7\u09a4\u09c7 \u098f\u0996\u09a8\u0987 \u0986\u09aa\u09a1\u09c7\u099f \u0995\u09b0\u09c1\u09a8\u0964"
 
     const-string v2, "update_available_msg"
 
-    const-string v4, "A new version is available on GitHub. Update now to get the latest premium features."
+    const-string v3, "A new version is available. Update now to get the latest features."
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 367
     const-string v0, "\u0928\u092f\u093e \u0905\u092a\u0921\u0947\u091f \u0909\u092a\u0932\u092c\u094d\u0927 \u0939\u0948"
@@ -1142,9 +1106,9 @@
 
     const-string v2, "update_available_status"
 
-    const-string v4, "New update available"
+    const-string v3, "New update available"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 368
     const-string v0, "\u0906\u092a \u0928\u0935\u0940\u0928\u0924\u092e \u0938\u0902\u0938\u094d\u0915\u0930\u0923 \u092a\u0930 \u0939\u0948\u0902"
@@ -1153,9 +1117,9 @@
 
     const-string v2, "update_latest"
 
-    const-string v4, "You are on the latest version"
+    const-string v3, "You are on the latest version"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 369
     const-string v0, "\u0905\u092a\u0921\u0947\u091f \u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0939\u094b \u0930\u0939\u093e \u0939\u0948"
@@ -1164,9 +1128,9 @@
 
     const-string v2, "update_downloading"
 
-    const-string v4, "Downloading update"
+    const-string v3, "Downloading update"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 370
     const-string v0, "\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u092a\u0942\u0930\u093e \u2014 \u0907\u0902\u0938\u094d\u091f\u0949\u0932\u0930 \u0916\u0941\u0932 \u0930\u0939\u093e \u0939\u0948\u2026"
@@ -1175,9 +1139,9 @@
 
     const-string v2, "update_downloaded"
 
-    const-string v4, "Download complete \u2014 opening installer\u2026"
+    const-string v3, "Download complete \u2014 opening installer\u2026"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 371
     const-string v0, "\u0905\u092a\u0921\u0947\u091f \u0935\u093f\u092b\u0932"
@@ -1186,9 +1150,9 @@
 
     const-string v2, "update_failed"
 
-    const-string v4, "Update failed"
+    const-string v3, "Update failed"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 372
     const-string v0, "\u0905\u092a\u0921\u0947\u091f \u092b\u093f\u0930 \u0938\u0947 \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0947\u0902"
@@ -1197,20 +1161,20 @@
 
     const-string v2, "update_install_again"
 
-    const-string v4, "Install Update Again"
+    const-string v3, "Install Update Again"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 373
-    const-string v0, "\u2713 \u0915\u0940-\u0906\u0927\u093e\u0930\u093f\u0924 \u092a\u094d\u0930\u0940\u092e\u093f\u092f\u092e \u090f\u0915\u094d\u091f\u093f\u0935\u0947\u0936\u0928 \u0914\u0930 GitHub \u0911\u091f\u094b \u0905\u092a\u0921\u0947\u091f"
+    const-string v0, "\u2713 \u0911\u091f\u094b \u0905\u092a\u0921\u0947\u091f \u00b7 \u0938\u092d\u0940 \u0938\u0941\u0935\u093f\u0927\u093e\u090f\u0901 \u0936\u093e\u092e\u093f\u0932"
 
-    const-string v1, "\u2713 \u0995\u09c0-\u09ad\u09bf\u09a4\u09cd\u09a4\u09bf\u0995 \u09aa\u09cd\u09b0\u09bf\u09ae\u09bf\u09af\u09bc\u09be\u09ae \u0985\u09cd\u09af\u09be\u0995\u09cd\u099f\u09bf\u09ad\u09c7\u09b6\u09a8 \u0993 GitHub \u0985\u099f\u09cb \u0986\u09aa\u09a1\u09c7\u099f"
+    const-string v1, "\u2713 \u0985\u099f\u09cb \u0986\u09aa\u09a1\u09c7\u099f \u00b7 \u09b8\u09ac \u09ab\u09bf\u099a\u09be\u09b0 \u0985\u09a8\u09cd\u09a4\u09b0\u09cd\u09ad\u09c1\u0995\u09cd\u09a4"
 
     const-string v2, "feature_8"
 
-    const-string v4, "\u2713 Key-based Premium Activation & GitHub Auto Updates"
+    const-string v3, "\u2713 Auto Updates \u00b7 All features included"
 
-    invoke-static {v2, v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v3, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->add(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 376
     const-string v0, "\u0910\u092a\u094d\u0938"
@@ -1276,317 +1240,319 @@
     invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 383
-    const-string v0, "\u09ac\u09a6\u09b2\u09be\u09a8"
+    const-string v0, "\u092c\u0926\u0932\u0947\u0902"
 
-    const-string v1, "Switch"
+    const-string v1, "\u09ac\u09a6\u09b2\u09be\u09a8"
 
-    const-string v2, "\u092c\u0926\u0932\u0947\u0902"
+    const-string v2, "Switch"
 
-    invoke-static {v1, v2, v0}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 384
     const-string v0, "\u0938\u0915\u094d\u0930\u093f\u092f \u091c\u0940\u092e\u0947\u0932 \u092c\u0926\u0932\u0947\u0902"
 
     const-string v1, "\u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u09ac\u09a6\u09b2\u09be\u09a8"
 
-    const-string v4, "Switch Active Gmail"
+    const-string v2, "Switch Active Gmail"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 385
     const-string v0, "\u091a\u0941\u0928\u0947\u0902 \u0915\u093f \u0915\u094c\u0928 \u0938\u093e \u0938\u0939\u0947\u091c\u093e \u0917\u092f\u093e Gmail \u0935\u0948\u0936\u094d\u0935\u093f\u0915 \u0930\u0942\u092a \u0938\u0947 \u0938\u0915\u094d\u0930\u093f\u092f \u0930\u0939\u0947"
 
     const-string v1, "\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8 \u0995\u09b0\u09c1\u09a8 \u0995\u09cb\u09a8 \u09b8\u09c7\u09ad \u0995\u09b0\u09be Gmail \u09ac\u09bf\u09b6\u09cd\u09ac\u09ac\u09cd\u09af\u09be\u09aa\u09c0 \u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc \u09a5\u09be\u0995\u09ac\u09c7"
 
-    const-string v4, "Pick which saved Gmail is active globally"
+    const-string v2, "Pick which saved Gmail is active globally"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 386
     const-string v0, "\u0906\u0917\u0947"
 
     const-string v1, "\u09aa\u09b0\u09ac\u09b0\u09cd\u09a4\u09c0"
 
-    const-string v4, "Next"
+    const-string v2, "Next"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 387
     const-string v0, "\u0915\u094b\u0908 \u0905\u0928\u094d\u092f \u0938\u0915\u094d\u0930\u093f\u092f Gmail \u0924\u0948\u092f\u093e\u0930 \u0928\u0939\u0940\u0902 \u0939\u0948\u0964"
 
     const-string v1, "\u0985\u09a8\u09cd\u09af \u0995\u09cb\u09a8\u09cb \u09b8\u0995\u09cd\u09b0\u09bf\u09af\u09bc Gmail \u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09c1\u09a4 \u09a8\u09c7\u0987\u0964"
 
-    const-string v4, "No other active Gmail ready."
+    const-string v2, "No other active Gmail ready."
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 388
     const-string v0, "\u0932\u0949\u0917\u093f\u0928"
 
     const-string v1, "\u09b2\u0997\u0987\u09a8"
 
-    const-string v4, "Login"
+    const-string v2, "Login"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 389
     const-string v0, "\u092c\u094d\u0930\u093e\u0909\u091c\u093c\u0930 \u091a\u0941\u0928\u0947\u0902"
 
     const-string v1, "\u09ac\u09cd\u09b0\u09be\u0989\u099c\u09be\u09b0 \u09ac\u09be\u099b\u09c1\u09a8"
 
-    const-string v4, "Choose Browser"
+    const-string v2, "Choose Browser"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 390
     const-string v0, "\u0916\u093e\u0924\u093e \u091a\u0941\u0928\u0947\u0902 \u092f\u093e Gmail \u091f\u0948\u092c \u092a\u0930 \u0938\u092d\u0940 \u092a\u094d\u0930\u092c\u0902\u0927\u093f\u0924 \u0915\u0930\u0947\u0902"
 
     const-string v1, "\u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09ac\u09be\u099b\u09c1\u09a8 \u09ac\u09be Gmail \u099f\u09cd\u09af\u09be\u09ac\u09c7 \u09b8\u09ac \u09aa\u09b0\u09bf\u099a\u09be\u09b2\u09a8\u09be \u0995\u09b0\u09c1\u09a8"
 
-    const-string v4, "Tap an account or manage all on the Gmail tab"
+    const-string v2, "Tap an account or manage all on the Gmail tab"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 391
     const-string v0, "\u0910\u092a, \u092a\u0948\u0915\u0947\u091c \u092f\u093e \u091c\u0940\u092e\u0947\u0932 \u0916\u094b\u091c\u0947\u0902..."
 
     const-string v1, "\u0985\u09cd\u09af\u09be\u09aa, \u09aa\u09cd\u09af\u09be\u0995\u09c7\u099c \u09ac\u09be \u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u0996\u09c1\u0981\u099c\u09c1\u09a8..."
 
-    const-string v4, "Search apps, packages, or Gmail..."
+    const-string v2, "Search apps, packages, or Gmail..."
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 392
     const-string v0, "\u0915\u0949\u092e\u094d\u092a\u0948\u0915\u094d\u091f \u2713"
 
     const-string v1, "\u0995\u09ae\u09cd\u09aa\u09cd\u09af\u09be\u0995\u09cd\u099f \u2713"
 
-    const-string v4, "Compact \u2713"
+    const-string v2, "Compact \u2713"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 393
     const-string v0, "\u0915\u093e\u0930\u094d\u0921\u094d\u0938"
 
     const-string v1, "\u0995\u09be\u09b0\u09cd\u09a1"
 
-    const-string v4, "Cards"
+    const-string v2, "Cards"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 394
     const-string v0, "\u091a\u0941\u0928\u0947\u0902"
 
     const-string v1, "\u09a8\u09bf\u09b0\u09cd\u09ac\u09be\u099a\u09a8"
 
-    const-string v4, "Select"
+    const-string v2, "Select"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 395
     const-string v0, "\u0939\u094b \u0917\u092f\u093e"
 
     const-string v1, "\u09b8\u09ae\u09cd\u09aa\u09a8\u09cd\u09a8"
 
-    const-string v4, "Done"
+    const-string v2, "Done"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 396
     const-string v0, "+ \u0928\u092f\u093e \u091c\u0940\u092e\u0947\u0932 \u0932\u0949\u0917\u093f\u0928 \u0915\u0930\u0947\u0902"
 
     const-string v1, "+ \u09a8\u09a4\u09c1\u09a8 \u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u09b2\u0997\u0987\u09a8"
 
-    const-string v4, "+ Login New Gmail"
+    const-string v2, "+ Login New Gmail"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 397
     const-string v0, "\u21bb \u090f\u0915\u094d\u0938\u092a\u093e\u092f\u0930 \u0939\u094b \u0930\u0939\u0947 \u0920\u0940\u0915 \u0915\u0930\u0947\u0902"
 
     const-string v1, "\u21bb \u09ae\u09c7\u09af\u09bc\u09be\u09a6 \u09b6\u09c7\u09b7 \u09b9\u0993\u09af\u09bc\u09be \u09a0\u09bf\u0995 \u0995\u09b0\u09c1\u09a8"
 
-    const-string v4, "\u21bb Fix Expiring"
+    const-string v2, "\u21bb Fix Expiring"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 398
     const-string v0, "\u090f\u0915\u094d\u0938\u092a\u093e\u092f\u0930\u094d\u0921 \u0939\u091f\u093e\u090f\u0901"
 
     const-string v1, "\u09ae\u09c7\u09af\u09bc\u09be\u09a6\u09cb\u09a4\u09cd\u09a4\u09c0\u09b0\u09cd\u09a3 \u09ae\u09c1\u099b\u09c1\u09a8"
 
-    const-string v4, "Purge Expired"
+    const-string v2, "Purge Expired"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 399
     const-string v0, "\u0915\u094b\u0908 \u090f\u0915\u094d\u0938\u092a\u093e\u092f\u0930\u094d\u0921 \u0916\u093e\u0924\u093e \u0928\u0939\u0940\u0902"
 
     const-string v1, "\u0995\u09cb\u09a8\u09cb \u09ae\u09c7\u09af\u09bc\u09be\u09a6\u09cb\u09a4\u09cd\u09a4\u09c0\u09b0\u09cd\u09a3 \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09a8\u09c7\u0987"
 
-    const-string v4, "No expired accounts"
+    const-string v2, "No expired accounts"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 400
     const-string v0, "\u0908\u092e\u0947\u0932 \u092f\u093e \u0928\u093f\u0915\u0928\u0947\u092e \u0916\u094b\u091c\u0947\u0902..."
 
     const-string v1, "\u0987\u09ae\u09c7\u09b2 \u09ac\u09be \u09a1\u09be\u0995\u09a8\u09be\u09ae \u0996\u09c1\u0981\u099c\u09c1\u09a8..."
 
-    const-string v4, "Search email or nickname..."
+    const-string v2, "Search email or nickname..."
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 401
     const-string v0, "\u0938\u092d\u0940 \u0924\u0948\u092f\u093e\u0930 \u0915\u094d\u0932\u094b\u0928 \u092e\u0947\u0902 \u0916\u093e\u0924\u0947 \u0939\u0948\u0902 \u092f\u093e \u0914\u0930 \u0916\u093e\u0924\u0947 \u091c\u094b\u0921\u093c\u0947\u0902\u0964"
 
     const-string v1, "\u09b8\u09ac \u09aa\u09cd\u09b0\u09b8\u09cd\u09a4\u09c1\u09a4 \u0995\u09cd\u09b2\u09cb\u09a8\u09c7 \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u0986\u099b\u09c7 \u09ac\u09be \u0986\u09b0\u0993 \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09af\u09cb\u0997 \u0995\u09b0\u09c1\u09a8\u0964"
 
-    const-string v4, "All ready clones already have accounts or add more accounts."
+    const-string v2, "All ready clones already have accounts or add more accounts."
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 402
     const-string v0, "\u0907\u0902\u0938\u094d\u091f\u0949\u0932\u094d\u0921 \u0910\u092a \u091a\u0941\u0928\u0947\u0902"
 
     const-string v1, "\u0987\u09a8\u09b8\u09cd\u099f\u09b2 \u0995\u09b0\u09be \u0985\u09cd\u09af\u09be\u09aa \u09ac\u09be\u099b\u09c1\u09a8"
 
-    const-string v4, "Pick Installed App"
+    const-string v2, "Pick Installed App"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 403
     const-string v0, "\u0906\u0907\u0915\u0928, \u0938\u0930\u094d\u091a \u0914\u0930 \u0936\u0940\u0932\u094d\u0921 \u091c\u093e\u0902\u091a \u0915\u0947 \u0938\u093e\u0925 \u0907\u0902\u0938\u094d\u091f\u0949\u0932\u094d\u0921 \u0910\u092a \u092c\u094d\u0930\u093e\u0909\u091c\u093c \u0915\u0930\u0947\u0902"
 
     const-string v1, "\u0986\u0987\u0995\u09a8, \u09b8\u09be\u09b0\u09cd\u099a \u0993 \u09b6\u09bf\u09b2\u09cd\u09a1 \u099a\u09c7\u0995\u09b8\u09b9 \u0987\u09a8\u09b8\u09cd\u099f\u09b2 \u0995\u09b0\u09be \u0985\u09cd\u09af\u09be\u09aa \u09ac\u09cd\u09b0\u09be\u0989\u099c \u0995\u09b0\u09c1\u09a8"
 
-    const-string v4, "Browse installed apps with icons, search & shield check"
+    const-string v2, "Browse installed apps with icons, search & shield check"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 404
     const-string v0, "\u0938\u094d\u091f\u094b\u0930\u0947\u091c \u0938\u0947 .APK / \u092c\u0902\u0921\u0932 \u091a\u0941\u0928\u0947\u0902"
 
     const-string v1, "\u09b8\u09cd\u099f\u09cb\u09b0\u09c7\u099c \u09a5\u09c7\u0995\u09c7 .APK / \u09ac\u09be\u09a8\u09cd\u09a1\u09c7\u09b2 \u09ac\u09be\u099b\u09c1\u09a8"
 
-    const-string v4, "Pick .APK / Bundle from Storage"
+    const-string v2, "Pick .APK / Bundle from Storage"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 405
     const-string v0, "\u0921\u093e\u0909\u0928\u0932\u094b\u0921 \u0915\u093f\u092f\u093e \u0917\u092f\u093e \u0915\u094b\u0908 \u092d\u0940 ShareChat \u092f\u093e \u0915\u094d\u0932\u094b\u0928 APK \u0932\u094b\u0921 \u0915\u0930\u0947\u0902"
 
     const-string v1, "\u09a1\u09be\u0989\u09a8\u09b2\u09cb\u09a1 \u0995\u09b0\u09be \u09af\u09c7\u0995\u09cb\u09a8\u09cb ShareChat \u09ac\u09be \u0995\u09cd\u09b2\u09cb\u09a8 APK \u09b2\u09cb\u09a1 \u0995\u09b0\u09c1\u09a8"
 
-    const-string v4, "Load any downloaded ShareChat or clone APK"
+    const-string v2, "Load any downloaded ShareChat or clone APK"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 406
     const-string v0, "APK \u092b\u093c\u094b\u0932\u094d\u0921\u0930 \u0938\u094d\u0915\u0948\u0928 \u0915\u0930\u0947\u0902 (X-Ray)"
 
     const-string v1, "APK \u09ab\u09cb\u09b2\u09cd\u09a1\u09be\u09b0 \u09b8\u09cd\u0995\u09cd\u09af\u09be\u09a8 \u0995\u09b0\u09c1\u09a8 (X-Ray)"
 
-    const-string v4, "Scan APK Folder (X-Ray)"
+    const-string v2, "Scan APK Folder (X-Ray)"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 407
     const-string v0, "Downloads \u092f\u093e \u092c\u0948\u0915\u0905\u092a \u092b\u093c\u094b\u0932\u094d\u0921\u0930 \u092e\u0947\u0902 APK \u092c\u0948\u0915\u0905\u092a \u0915\u0940 \u092c\u0948\u091a \u091c\u093e\u0902\u091a \u0915\u0930\u0947\u0902"
 
     const-string v1, "Downloads \u09ac\u09be \u09ac\u09cd\u09af\u09be\u0995\u0986\u09aa \u09ab\u09cb\u09b2\u09cd\u09a1\u09be\u09b0\u09c7 APK \u09ac\u09cd\u09af\u09be\u0995\u0986\u09aa \u09ac\u09cd\u09af\u09be\u099a \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09b0\u09c1\u09a8"
 
-    const-string v4, "Batch inspect APK backups in Downloads or backup folders"
+    const-string v2, "Batch inspect APK backups in Downloads or backup folders"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 408
     const-string v0, "\u092c\u093e\u0939\u0930\u0940 APK / \u092c\u0902\u0921\u0932 \u0915\u0940 \u091c\u093e\u0902\u091a \u0915\u0930\u0947\u0902"
 
     const-string v1, "\u09ac\u09be\u09b9\u09cd\u09af\u09bf\u0995 APK / \u09ac\u09be\u09a8\u09cd\u09a1\u09c7\u09b2 \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09b0\u09c1\u09a8"
 
-    const-string v4, "Inspect External APK / Bundle"
+    const-string v2, "Inspect External APK / Bundle"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 409
     const-string v0, "\u092c\u093f\u0932\u094d\u0921 \u0938\u0947 \u092a\u0939\u0932\u0947 Client ID, hook v12, v2+v3 \u0938\u0930\u094d\u091f \u0914\u0930 \u0915\u0949\u0928\u094d\u092b\u094d\u0932\u093f\u0915\u094d\u091f \u091c\u093e\u0902\u091a\u0947\u0902"
 
     const-string v1, "\u09ac\u09bf\u09b2\u09cd\u09a1\u09c7\u09b0 \u0986\u0997\u09c7 Client ID, hook v12, v2+v3 \u09b8\u09be\u09b0\u09cd\u099f \u0993 \u0995\u09a8\u09ab\u09cd\u09b2\u09bf\u0995\u09cd\u099f \u09aa\u09b0\u09c0\u0995\u09cd\u09b7\u09be \u0995\u09b0\u09c1\u09a8"
 
-    const-string v4, "Check Client ID, hook v12, v2+v3 cert & conflicts before building"
+    const-string v2, "Check Client ID, hook v12, v2+v3 cert & conflicts before building"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 410
     const-string v0, ".APK / \u0938\u094d\u092a\u094d\u0932\u093f\u091f .APKS \u092b\u093c\u093e\u0907\u0932 \u0907\u0902\u0938\u094d\u091f\u0949\u0932 \u0915\u0930\u0947\u0902"
 
     const-string v1, ".APK / \u09b8\u09cd\u09aa\u09cd\u09b2\u09bf\u099f .APKS \u09ab\u09be\u0987\u09b2 \u0987\u09a8\u09b8\u09cd\u099f\u09b2 \u0995\u09b0\u09c1\u09a8"
 
-    const-string v4, "Install .APK / Split .APKS File"
+    const-string v2, "Install .APK / Split .APKS File"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 411
     const-string v0, "\u0938\u094d\u091f\u0948\u0902\u0921\u0905\u0932\u094b\u0928 APK \u0914\u0930 Play \u0938\u094d\u092a\u094d\u0932\u093f\u091f \u092c\u0902\u0921\u0932 \u0915\u0947 \u0932\u093f\u090f \u0921\u093e\u092f\u0930\u0947\u0915\u094d\u091f \u0907\u0902\u0938\u094d\u091f\u0949\u0932\u0930"
 
     const-string v1, "\u09b8\u09cd\u099f\u09cd\u09af\u09be\u09a8\u09cd\u09a1\u0985\u09cd\u09af\u09be\u09b2\u09cb\u09a8 APK \u0993 Play \u09b8\u09cd\u09aa\u09cd\u09b2\u09bf\u099f \u09ac\u09be\u09a8\u09cd\u09a1\u09c7\u09b2\u09c7\u09b0 \u099c\u09a8\u09cd\u09af \u09b8\u09b0\u09be\u09b8\u09b0\u09bf \u0987\u09a8\u09b8\u09cd\u099f\u09b2\u09be\u09b0"
 
-    const-string v4, "Direct installer for standalone APKs & Play split bundles"
+    const-string v2, "Direct installer for standalone APKs & Play split bundles"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 412
     const-string v0, "\u0938\u094d\u091f\u0942\u0921\u093f\u092f\u094b \u090f\u0915\u094d\u0938\u0947\u0902\u091f \u0930\u0902\u0917"
 
     const-string v1, "\u09b8\u09cd\u099f\u09c1\u09a1\u09bf\u0993 \u0985\u09cd\u09af\u09be\u0995\u09b8\u09c7\u09a8\u09cd\u099f \u09b0\u0999"
 
-    const-string v4, "Accent Studio Color"
+    const-string v2, "Accent Studio Color"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 413
     const-string v0, "\u0926\u093f\u0916\u093e\u0935\u091f \u0914\u0930 \u090f\u0915\u094d\u0938\u0947\u0902\u091f \u0930\u0902\u0917"
 
     const-string v1, "\u099a\u09c7\u09b9\u09be\u09b0\u09be \u0993 \u0985\u09cd\u09af\u09be\u0995\u09b8\u09c7\u09a8\u09cd\u099f \u09b0\u0999"
 
-    const-string v4, "APPEARANCE & ACCENT"
+    const-string v2, "APPEARANCE & ACCENT"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 414
     const-string v0, "\u0932\u0949\u0917\u093f\u0928 \u0914\u0930 \u0911\u091f\u094b\u092e\u0947\u0936\u0928"
 
     const-string v1, "\u09b2\u0997\u0987\u09a8 \u0993 \u0985\u099f\u09cb\u09ae\u09c7\u09b6\u09a8"
 
-    const-string v4, "LOGIN & AUTOMATION"
+    const-string v2, "LOGIN & AUTOMATION"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 415
     const-string v0, "\u0921\u093f\u092b\u093c\u0949\u0932\u094d\u091f \u0932\u0949\u0917\u093f\u0928 \u092c\u094d\u0930\u093e\u0909\u091c\u093c\u0930"
 
     const-string v1, "\u09a1\u09bf\u09ab\u09b2\u09cd\u099f \u09b2\u0997\u0987\u09a8 \u09ac\u09cd\u09b0\u09be\u0989\u099c\u09be\u09b0"
 
-    const-string v4, "Default Login Browser"
+    const-string v2, "Default Login Browser"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 416
     const-string v0, "\u0938\u093f\u0938\u094d\u091f\u092e \u0921\u093f\u092b\u093c\u0949\u0932\u094d\u091f"
 
     const-string v1, "\u09b8\u09bf\u09b8\u09cd\u099f\u09c7\u09ae \u09a1\u09bf\u09ab\u09b2\u09cd\u099f"
 
-    const-string v4, "System Default"
+    const-string v2, "System Default"
 
-    invoke-static {v4, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 417
-    const-string v0, "Change"
+    const-string v0, "\u092c\u0926\u0932\u0947\u0902"
 
     const-string v1, "\u09aa\u09b0\u09bf\u09ac\u09b0\u09cd\u09a4\u09a8"
 
-    invoke-static {v0, v2, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    const-string v2, "Change"
+
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 418
     const-string v0, "\u0907\u0928-\u0910\u092a \u0915\u0938\u094d\u091f\u092e \u091f\u0948\u092c\u094d\u0938 \u0913\u0935\u0930\u0932\u0947"
@@ -1895,174 +1861,180 @@
     invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 452
-    const-string v0, "Clean Builds"
+    const-string v0, "\u092c\u093f\u0932\u094d\u0921 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902"
 
-    const-string v1, "\u092c\u093f\u0932\u094d\u0921 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902"
+    const-string v1, "\u09ac\u09bf\u09b2\u09cd\u09a1 \u09aa\u09b0\u09bf\u09b7\u09cd\u0995\u09be\u09b0"
 
-    const-string v2, "\u09ac\u09bf\u09b2\u09cd\u09a1 \u09aa\u09b0\u09bf\u09b7\u09cd\u0995\u09be\u09b0"
+    const-string v2, "Clean Builds"
 
-    invoke-static {v0, v1, v2}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 453
-    const-string v4, "\u0938\u0947\u0932\u094d\u092b \u091f\u0947\u0938\u094d\u091f"
+    const-string v0, "\u0938\u0947\u0932\u094d\u092b \u091f\u0947\u0938\u094d\u091f"
 
-    const-string v7, "\u09b8\u09c7\u09b2\u09ab \u099f\u09c7\u09b8\u09cd\u099f"
+    const-string v1, "\u09b8\u09c7\u09b2\u09ab \u099f\u09c7\u09b8\u09cd\u099f"
 
-    const-string v8, "Self Test"
+    const-string v2, "Self Test"
 
-    invoke-static {v8, v4, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 454
-    const-string v4, "\u091c\u0940\u092e\u0947\u0932 \u0916\u093e\u0924\u0947"
+    const-string v0, "\u091c\u0940\u092e\u0947\u0932 \u0916\u093e\u0924\u0947"
 
-    const-string v7, "\u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f"
+    const-string v1, "\u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f"
 
-    const-string v8, "GMAIL ACCOUNTS"
+    const-string v2, "GMAIL ACCOUNTS"
 
-    invoke-static {v8, v4, v7}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 455
-    const-string v4, "No Gmail connected"
+    const-string v0, "\u0915\u094b\u0908 \u091c\u0940\u092e\u0947\u0932 \u091c\u0941\u0921\u093c\u093e \u0928\u0939\u0940\u0902 \u0939\u0948"
 
-    const-string v7, "\u0915\u094b\u0908 \u091c\u0940\u092e\u0947\u0932 \u091c\u0941\u0921\u093c\u093e \u0928\u0939\u0940\u0902 \u0939\u0948"
+    const-string v1, "\u0995\u09cb\u09a8\u09cb \u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u09af\u09c1\u0995\u09cd\u09a4 \u09a8\u09c7\u0987"
 
-    const-string v8, "\u0995\u09cb\u09a8\u09cb \u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u09af\u09c1\u0995\u09cd\u09a4 \u09a8\u09c7\u0987"
+    const-string v2, "No Gmail connected"
 
-    invoke-static {v4, v7, v8}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 456
-    const-string v9, "\u0916\u093e\u0924\u093e \u091c\u094b\u0921\u093c\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092f\u0939\u093e\u0901 \u091f\u0948\u092a \u0915\u0930\u0947\u0902 \u092f\u093e \u0932\u0949\u0917\u093f\u0928 \u0915\u0930\u0947\u0902"
+    const-string v0, "\u0916\u093e\u0924\u093e \u091c\u094b\u0921\u093c\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u092f\u0939\u093e\u0901 \u091f\u0948\u092a \u0915\u0930\u0947\u0902 \u092f\u093e \u0932\u0949\u0917\u093f\u0928 \u0915\u0930\u0947\u0902"
 
-    const-string v10, "\u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09af\u09c1\u0995\u09cd\u09a4 \u0995\u09b0\u09a4\u09c7 \u098f\u0996\u09be\u09a8\u09c7 \u099f\u09cd\u09af\u09be\u09aa \u0995\u09b0\u09c1\u09a8 \u09ac\u09be \u09b2\u0997\u0987\u09a8 \u0995\u09b0\u09c1\u09a8"
+    const-string v1, "\u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09af\u09c1\u0995\u09cd\u09a4 \u0995\u09b0\u09a4\u09c7 \u098f\u0996\u09be\u09a8\u09c7 \u099f\u09cd\u09af\u09be\u09aa \u0995\u09b0\u09c1\u09a8 \u09ac\u09be \u09b2\u0997\u0987\u09a8 \u0995\u09b0\u09c1\u09a8"
 
-    const-string v11, "Tap here or Login to connect an account"
+    const-string v2, "Tap here or Login to connect an account"
 
-    invoke-static {v11, v9, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 457
-    const-string v9, "\u21bb \u0930\u0940\u092b\u093c\u094d\u0930\u0947\u0936"
+    const-string v0, "\u21bb \u0930\u0940\u092b\u093c\u094d\u0930\u0947\u0936"
 
-    const-string v10, "\u21bb \u09b0\u09bf\u09ab\u09cd\u09b0\u09c7\u09b6"
+    const-string v1, "\u21bb \u09b0\u09bf\u09ab\u09cd\u09b0\u09c7\u09b6"
 
-    const-string v11, "\u21bb Refresh"
+    const-string v2, "\u21bb Refresh"
 
-    invoke-static {v11, v9, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 458
-    const-string v9, "\u091f\u094b\u0915\u0928 \u0938\u094d\u0935\u0938\u094d\u0925 \u0939\u0948\u0902"
+    const-string v0, "\u091f\u094b\u0915\u0928 \u0938\u094d\u0935\u0938\u094d\u0925 \u0939\u0948\u0902"
 
-    const-string v10, "\u099f\u09cb\u0995\u09c7\u09a8 \u09b8\u09c1\u09b8\u09cd\u09a5 \u0986\u099b\u09c7"
+    const-string v1, "\u099f\u09cb\u0995\u09c7\u09a8 \u09b8\u09c1\u09b8\u09cd\u09a5 \u0986\u099b\u09c7"
 
-    const-string v11, "Tokens Healthy"
+    const-string v2, "Tokens Healthy"
 
-    invoke-static {v11, v9, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 459
-    const-string v9, "\u0924\u094d\u0935\u0930\u093f\u0924 \u0936\u0941\u0930\u0941\u0906\u0924 \u0917\u093e\u0907\u0921"
+    const-string v0, "\u0924\u094d\u0935\u0930\u093f\u0924 \u0936\u0941\u0930\u0941\u0906\u0924 \u0917\u093e\u0907\u0921"
 
-    const-string v10, "\u09a6\u09cd\u09b0\u09c1\u09a4 \u09b6\u09c1\u09b0\u09c1 \u0997\u09be\u0987\u09a1"
+    const-string v1, "\u09a6\u09cd\u09b0\u09c1\u09a4 \u09b6\u09c1\u09b0\u09c1 \u0997\u09be\u0987\u09a1"
 
-    const-string v12, "QUICK START GUIDE"
+    const-string v2, "QUICK START GUIDE"
 
-    invoke-static {v12, v9, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 460
-    const-string v9, "1. \u0905\u092a\u0928\u0947 Gmail \u0916\u093e\u0924\u0947 \u0938\u0947 \u0938\u093e\u0907\u0928 \u0907\u0928 \u0915\u0930\u0947\u0902"
+    const-string v0, "1. \u0905\u092a\u0928\u0947 Gmail \u0916\u093e\u0924\u0947 \u0938\u0947 \u0938\u093e\u0907\u0928 \u0907\u0928 \u0915\u0930\u0947\u0902"
 
-    const-string v10, "1. \u0986\u09aa\u09a8\u09be\u09b0 Gmail \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09a6\u09bf\u09af\u09bc\u09c7 \u09b8\u09be\u0987\u09a8 \u0987\u09a8 \u0995\u09b0\u09c1\u09a8"
+    const-string v1, "1. \u0986\u09aa\u09a8\u09be\u09b0 Gmail \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09a6\u09bf\u09af\u09bc\u09c7 \u09b8\u09be\u0987\u09a8 \u0987\u09a8 \u0995\u09b0\u09c1\u09a8"
 
-    const-string v12, "1. Sign in with your Gmail account"
+    const-string v2, "1. Sign in with your Gmail account"
 
-    invoke-static {v12, v9, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 461
-    const-string v9, "2. ShareChat APK \u092a\u0948\u091a \u092f\u093e \u0915\u094d\u0932\u094b\u0928 \u0915\u0930\u0947\u0902"
+    const-string v0, "2. ShareChat APK \u092a\u0948\u091a \u092f\u093e \u0915\u094d\u0932\u094b\u0928 \u0915\u0930\u0947\u0902"
 
-    const-string v10, "2. ShareChat APK \u09aa\u09cd\u09af\u09be\u099a \u09ac\u09be \u0995\u09cd\u09b2\u09cb\u09a8 \u0995\u09b0\u09c1\u09a8"
+    const-string v1, "2. ShareChat APK \u09aa\u09cd\u09af\u09be\u099a \u09ac\u09be \u0995\u09cd\u09b2\u09cb\u09a8 \u0995\u09b0\u09c1\u09a8"
 
-    const-string v12, "2. Patch or clone a ShareChat APK"
+    const-string v2, "2. Patch or clone a ShareChat APK"
 
-    invoke-static {v12, v9, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 462
-    const-string v9, "\u2713 1. Gmail \u0916\u093e\u0924\u093e \u091c\u0941\u0921\u093c \u0917\u092f\u093e"
+    const-string v0, "\u2713 1. Gmail \u0916\u093e\u0924\u093e \u091c\u0941\u0921\u093c \u0917\u092f\u093e"
 
-    const-string v10, "\u2713 1. Gmail \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09af\u09c1\u0995\u09cd\u09a4 \u09b9\u09af\u09bc\u09c7\u099b\u09c7"
+    const-string v1, "\u2713 1. Gmail \u0985\u09cd\u09af\u09be\u0995\u09be\u0989\u09a8\u09cd\u099f \u09af\u09c1\u0995\u09cd\u09a4 \u09b9\u09af\u09bc\u09c7\u099b\u09c7"
 
-    const-string v12, "\u2713 1. Gmail account connected"
+    const-string v2, "\u2713 1. Gmail account connected"
 
-    invoke-static {v12, v9, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 463
-    const-string v9, "\u2713 2. \u0915\u092e \u0938\u0947 \u0915\u092e \u090f\u0915 \u0915\u094d\u0932\u094b\u0928 \u092a\u0948\u091a \u0939\u094b \u0917\u092f\u093e"
+    const-string v0, "\u2713 2. \u0915\u092e \u0938\u0947 \u0915\u092e \u090f\u0915 \u0915\u094d\u0932\u094b\u0928 \u092a\u0948\u091a \u0939\u094b \u0917\u092f\u093e"
 
-    const-string v10, "\u2713 2. \u0985\u09a8\u09cd\u09a4\u09a4 \u098f\u0995\u099f\u09bf \u0995\u09cd\u09b2\u09cb\u09a8 \u09aa\u09cd\u09af\u09be\u099a \u09b9\u09af\u09bc\u09c7\u099b\u09c7"
+    const-string v1, "\u2713 2. \u0985\u09a8\u09cd\u09a4\u09a4 \u098f\u0995\u099f\u09bf \u0995\u09cd\u09b2\u09cb\u09a8 \u09aa\u09cd\u09af\u09be\u099a \u09b9\u09af\u09bc\u09c7\u099b\u09c7"
 
-    const-string v12, "\u2713 2. At least one clone patched"
+    const-string v2, "\u2713 2. At least one clone patched"
 
-    invoke-static {v12, v9, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 464
-    const-string v9, "\u0910\u092a \u0932\u094b\u0921 \u0939\u094b \u0930\u0939\u0947 \u0939\u0948\u0902..."
+    const-string v0, "\u0910\u092a \u0932\u094b\u0921 \u0939\u094b \u0930\u0939\u0947 \u0939\u0948\u0902..."
 
-    const-string v10, "\u0985\u09cd\u09af\u09be\u09aa \u09b2\u09cb\u09a1 \u09b9\u099a\u09cd\u099b\u09c7..."
+    const-string v1, "\u0985\u09cd\u09af\u09be\u09aa \u09b2\u09cb\u09a1 \u09b9\u099a\u09cd\u099b\u09c7..."
 
-    const-string v12, "Loading apps..."
+    const-string v2, "Loading apps..."
 
-    invoke-static {v12, v9, v10}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 465
-    const-string v9, "Ready"
+    const-string v0, "Ready"
 
-    invoke-static {v9, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v0, v11, v12}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 466
-    const-string v5, "\u092a\u0941\u0930\u093e\u0928\u093e"
+    const-string v0, "\u092a\u0941\u0930\u093e\u0928\u093e"
 
-    const-string v6, "\u09aa\u09c1\u09b0\u09cb\u09a8\u09cb"
+    const-string v1, "\u09aa\u09c1\u09b0\u09cb\u09a8\u09cb"
 
-    const-string v9, "Legacy"
+    const-string v2, "Legacy"
 
-    invoke-static {v9, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 467
-    const-string v5, "\u092a\u0948\u091a \u0928\u0939\u0940\u0902 \u0939\u0941\u0906"
+    const-string v0, "\u092a\u0948\u091a \u0928\u0939\u0940\u0902 \u0939\u0941\u0906"
 
-    const-string v6, "\u09aa\u09cd\u09af\u09be\u099a \u09b9\u09af\u09bc\u09a8\u09bf"
+    const-string v1, "\u09aa\u09cd\u09af\u09be\u099a \u09b9\u09af\u09bc\u09a8\u09bf"
 
-    const-string v9, "Not Patched"
+    const-string v2, "Not Patched"
 
-    invoke-static {v9, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 468
-    const-string v5, "\u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924"
+    const-string v0, "\u0938\u0941\u0930\u0915\u094d\u0937\u093f\u0924"
 
-    const-string v6, "\u09b8\u09c1\u09b0\u0995\u09cd\u09b7\u09bf\u09a4"
+    const-string v1, "\u09b8\u09c1\u09b0\u0995\u09cd\u09b7\u09bf\u09a4"
 
-    const-string v9, "Shielded"
+    const-string v2, "Shielded"
 
-    invoke-static {v9, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 469
-    const-string v5, "\u092a\u0941\u0930\u093e\u0928\u0947 \u0920\u0940\u0915 \u0915\u0930\u0947\u0902"
+    const-string v0, "\u092a\u0941\u0930\u093e\u0928\u0947 \u0920\u0940\u0915 \u0915\u0930\u0947\u0902"
 
-    const-string v6, "\u09aa\u09c1\u09b0\u09cb\u09a8\u09cb \u09a0\u09bf\u0995 \u0995\u09b0\u09c1\u09a8"
+    const-string v1, "\u09aa\u09c1\u09b0\u09cb\u09a8\u09cb \u09a0\u09bf\u0995 \u0995\u09b0\u09c1\u09a8"
 
-    const-string v9, "Fix Outdated"
+    const-string v2, "Fix Outdated"
 
-    invoke-static {v9, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 470
-    const-string v5, "\u091c\u0940\u092e\u0947\u0932 \u092a\u093f\u0928 \u0915\u0930\u0947\u0902"
+    const-string v0, "\u091c\u0940\u092e\u0947\u0932 \u092a\u093f\u0928 \u0915\u0930\u0947\u0902"
 
-    const-string v6, "\u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u09aa\u09bf\u09a8 \u0995\u09b0\u09c1\u09a8"
+    const-string v1, "\u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u09aa\u09bf\u09a8 \u0995\u09b0\u09c1\u09a8"
 
-    const-string v9, "Pin Gmail"
+    const-string v2, "Pin Gmail"
 
-    invoke-static {v9, v5, v6}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 471
-    invoke-static {v0, v1, v2}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    const-string v0, "\u092c\u093f\u0932\u094d\u0921 \u0938\u093e\u092b\u093c \u0915\u0930\u0947\u0902"
+
+    const-string v1, "\u09ac\u09bf\u09b2\u09cd\u09a1 \u09aa\u09b0\u09bf\u09b7\u09cd\u0995\u09be\u09b0"
+
+    const-string v2, "Clean Builds"
+
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 472
     const-string v0, "\u092c\u093f\u0932\u094d\u091f APK \u0915\u0948\u0936 \u0916\u093e\u0932\u0940 \u0939\u0948"
@@ -2461,11 +2433,11 @@
     invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 518
-    const-string v0, "Gmail \u091f\u094b\u0915\u0928 \u092b\u093f\u0915\u094d\u0938 \u0907\u0902\u091c\u0947\u0915\u094d\u091f \u0915\u0930\u0947\u0902 (No-Shizuku)"
+    const-string v0, "Gmail \u091f\u094b\u0915\u0928 \u092b\u093f\u0915\u094d\u0938 \u0907\u0902\u091c\u0947\u0915\u094d\u091f \u0915\u0930\u0947\u0902"
 
-    const-string v1, "Gmail \u099f\u09cb\u0995\u09c7\u09a8 \u09ab\u09bf\u0995\u09cd\u09b8 \u0987\u09a8\u099c\u09c7\u0995\u09cd\u099f \u0995\u09b0\u09c1\u09a8 (No-Shizuku)"
+    const-string v1, "Gmail \u099f\u09cb\u0995\u09c7\u09a8 \u09ab\u09bf\u0995\u09cd\u09b8 \u0987\u09a8\u099c\u09c7\u0995\u09cd\u099f \u0995\u09b0\u09c1\u09a8"
 
-    const-string v2, "Inject Gmail Token Fix (No-Shizuku)"
+    const-string v2, "Inject Gmail Token Fix"
 
     invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
@@ -2776,11 +2748,13 @@
     invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 553
-    const-string v0, "Dismiss"
+    const-string v0, "\u0939\u091f\u093e\u090f\u0901"
 
     const-string v1, "\u09b8\u09b0\u09bf\u09af\u09bc\u09c7 \u09a6\u09bf\u09a8"
 
-    invoke-static {v0, v3, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    const-string v2, "Dismiss"
+
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 554
     const-string v0, "\u092c\u093f\u0932\u094d\u0921 \u0924\u0948\u092f\u093e\u0930 \u2713"
@@ -3125,7 +3099,9 @@
 
     const-string v1, "\u099f\u09cb\u0995\u09c7\u09a8 \u09b8\u09c1\u09b8\u09cd\u09a5 \u0986\u099b\u09c7"
 
-    invoke-static {v11, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    const-string v2, "Tokens Healthy"
+
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 595
     const-string v0, "ShareChat AUD \u2713"
@@ -3133,7 +3109,13 @@
     invoke-static {v0, v0, v0}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 596
-    invoke-static {v4, v7, v8}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
+    const-string v0, "\u0915\u094b\u0908 \u091c\u0940\u092e\u0947\u0932 \u091c\u0941\u0921\u093c\u093e \u0928\u0939\u0940\u0902 \u0939\u0948"
+
+    const-string v1, "\u0995\u09cb\u09a8\u09cb \u099c\u09bf\u09ae\u09c7\u0987\u09b2 \u09af\u09c1\u0995\u09cd\u09a4 \u09a8\u09c7\u0987"
+
+    const-string v2, "No Gmail connected"
+
+    invoke-static {v2, v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->ui(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
     .line 597
     const-string v0, "\u0938\u093f\u0938\u094d\u091f\u092e \u0921\u093f\u092b\u093c\u0949\u0932\u094d\u091f \u092c\u094d\u0930\u093e\u0909\u091c\u093c\u0930 (\u091a\u0941\u0928\u0928\u0947 \u0915\u0947 \u0932\u093f\u090f \u091f\u0948\u092a \u0915\u0930\u0947\u0902)"

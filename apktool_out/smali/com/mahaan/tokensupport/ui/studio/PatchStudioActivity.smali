@@ -3765,7 +3765,7 @@
     move-result-object v5
 
     .line 1461
-    const-string v2, "Inject Gmail Token Fix (No-Shizuku)"
+    const-string v2, "Inject Gmail Token Fix"
 
     const-string v3, "Auto-login via MahaanHook v12 (GMS + OneTap + CredMgr)"
 

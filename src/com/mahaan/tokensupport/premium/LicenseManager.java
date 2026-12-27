@@ -51,17 +51,9 @@ public final class LicenseManager {
     }
 
     public static boolean isUnlocked(Context ctx) {
-        if (ctx == null) {
-            return isPremiumActive();
-        }
-        try {
-            boolean unlocked = readUnlocked(ctx);
-            activeCache = unlocked;
-            return unlocked;
-        } catch (Throwable t) {
-            activeCache = false;
-            return false;
-        }
+        // All features are included for everyone — no key, no lock.
+        activeCache = true;
+        return true;
     }
 
     /**
@@ -70,17 +62,10 @@ public final class LicenseManager {
      * into every clone patch whenever a valid key is active.
      */
     public static boolean isPremiumActive() {
-        Context ctx = appContext;
-        if (ctx == null) {
-            return activeCache;
-        }
-        try {
-            boolean unlocked = readUnlocked(ctx);
-            activeCache = unlocked;
-            return unlocked;
-        } catch (Throwable t) {
-            return activeCache;
-        }
+        // Always on: Dialogue Killer + Protection Compatibility are normal
+        // features now and are added to every clone patch automatically.
+        activeCache = true;
+        return true;
     }
 
     public static String getMaskedKey(Context ctx) {
@@ -162,14 +147,7 @@ public final class LicenseManager {
     }
 
     public static void lock(Context ctx) {
-        if (ctx == null) {
-            return;
-        }
-        prefs(ctx).edit()
-                .putBoolean(KEY_UNLOCKED, false)
-                .putString(KEY_ACTIVATED_KEY, "")
-                .putLong(KEY_UNLOCKED_AT, 0L)
-                .apply();
-        activeCache = false;
+        // No locking anymore — features stay on for everyone.
+        activeCache = true;
     }
 }

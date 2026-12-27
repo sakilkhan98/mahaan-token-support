@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 614
+    .line 620
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$6;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     iput-boolean p2, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$6;->val$selected:Z
@@ -64,19 +64,19 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 617
+    .line 623
     iget-boolean p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$6;->val$selected:Z
 
     if-nez p1, :cond_22
 
-    .line 618
+    .line 624
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$6;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$6;->val$code:Ljava/lang/String;
 
     invoke-static {p1, v0}, Lcom/mahaan/tokensupport/premium/LanguageManager;->setLanguage(Landroid/content/Context;Ljava/lang/String;)V
 
-    .line 619
+    .line 625
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$6;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$6;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
@@ -96,12 +96,12 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 620
+    .line 626
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$6;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     invoke-virtual {p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->recreate()V
 
-    .line 622
+    .line 628
     :cond_22
     return-void
 .end method

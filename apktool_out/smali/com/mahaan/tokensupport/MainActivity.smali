@@ -4622,7 +4622,7 @@
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v4, " Studio (No Shizuku)"
+    const-string v4, " Studio"
 
     invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -4818,7 +4818,7 @@
     .line 529
     new-instance v14, Ljava/lang/StringBuilder;
 
-    const-string v5, "No-Shizuku  \u00b7  v"
+    const-string v5, "Token Support  \u00b7  v"
 
     invoke-direct {v14, v5}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 

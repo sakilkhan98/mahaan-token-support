@@ -1602,7 +1602,7 @@
     .line 112
     instance-of v0, p1, Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_1a3
+    if-eqz v0, :cond_19b
 
     check-cast p1, Landroid/view/ViewGroup;
 
@@ -1612,7 +1612,7 @@
 
     if-nez v0, :cond_e
 
-    goto/16 :goto_1a3
+    goto/16 :goto_19b
 
     .line 115
     :cond_e
@@ -1663,7 +1663,7 @@
 
     move-result v4
 
-    if-ge v3, v4, :cond_79
+    if-ge v3, v4, :cond_71
 
     .line 126
     invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->getChildAt(I)Landroid/view/View;
@@ -1673,7 +1673,7 @@
     .line 127
     instance-of v5, v4, Landroid/view/ViewGroup;
 
-    if-eqz v5, :cond_76
+    if-eqz v5, :cond_6e
 
     .line 128
     check-cast v4, Landroid/view/ViewGroup;
@@ -1686,7 +1686,7 @@
 
     move-result v6
 
-    if-ge v5, v6, :cond_76
+    if-ge v5, v6, :cond_6e
 
     .line 130
     invoke-virtual {v4, v5}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -1696,7 +1696,7 @@
     .line 131
     instance-of v7, v6, Landroid/widget/TextView;
 
-    if-eqz v7, :cond_73
+    if-eqz v7, :cond_6b
 
     .line 132
     check-cast v6, Landroid/widget/TextView;
@@ -1716,7 +1716,7 @@
 
     move-result v8
 
-    if-nez v8, :cond_72
+    if-nez v8, :cond_6a
 
     const-string v8, "Gmail Clone Patch"
 
@@ -1726,59 +1726,50 @@
 
     if-eqz v8, :cond_60
 
-    goto :goto_72
+    goto :goto_6a
 
     .line 135
     :cond_60
-    const-string v8, "No-Shizuku"
-
-    invoke-virtual {v7, v8}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
-
-    move-result v8
-
-    if-nez v8, :cond_70
-
-    const-string v8, "Premium Studio"
+    const-string v8, "Token Support"
 
     invoke-virtual {v7, v8}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
 
     move-result v7
 
-    if-eqz v7, :cond_73
+    if-eqz v7, :cond_6b
 
     .line 136
-    :cond_70
     move-object v2, v6
 
-    goto :goto_73
+    goto :goto_6b
 
     .line 134
-    :cond_72
-    :goto_72
+    :cond_6a
+    :goto_6a
     move-object v1, v6
 
     .line 129
-    :cond_73
-    :goto_73
+    :cond_6b
+    :goto_6b
     add-int/lit8 v5, v5, 0x1
 
     goto :goto_37
 
     .line 125
-    :cond_76
+    :cond_6e
     add-int/lit8 v3, v3, 0x1
 
     goto :goto_26
 
     .line 142
-    :cond_79
-    if-nez v1, :cond_7c
+    :cond_71
+    if-nez v1, :cond_74
 
     .line 143
     return-void
 
     .line 145
-    :cond_7c
+    :cond_74
     const-string v3, "Gmail Clone Patch -Token Support"
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -1807,14 +1798,14 @@
     invoke-virtual {v1, v5, v6}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
     .line 149
-    if-eqz v2, :cond_b7
+    if-eqz v2, :cond_af
 
     .line 150
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v5, "Premium Studio  \u00b7  v"
+    const-string v5, "Token Support  \u00b7  v"
 
     invoke-virtual {v1, v5}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1840,7 +1831,7 @@
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 154
-    :cond_b7
+    :cond_af
     const-string v1, "premium_header_badge"
 
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
@@ -1855,7 +1846,7 @@
 
     const/4 v8, -0x2
 
-    if-nez v2, :cond_11a
+    if-nez v2, :cond_112
 
     .line 155
     new-instance v2, Landroid/widget/TextView;
@@ -1945,7 +1936,7 @@
     invoke-virtual {p1, v2, v10, v9}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     .line 175
-    :cond_11a
+    :cond_112
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->findViewWithTag(Ljava/lang/Object;)Landroid/view/View;
 
     move-result-object v1
@@ -1961,7 +1952,7 @@
 
     move-result-object v2
 
-    if-nez v2, :cond_1a2
+    if-nez v2, :cond_19a
 
     .line 178
     new-instance v2, Landroid/widget/TextView;
@@ -2086,12 +2077,12 @@
     invoke-virtual {p1, v2, p0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;ILandroid/view/ViewGroup$LayoutParams;)V
 
     .line 207
-    :cond_1a2
+    :cond_19a
     return-void
 
     .line 113
-    :cond_1a3
-    :goto_1a3
+    :cond_19b
+    :goto_19b
     return-void
 .end method
 
@@ -2393,7 +2384,7 @@
 .end method
 
 .method private static styleBadge(Landroid/app/Activity;Landroid/widget/TextView;)V
-    .registers 6
+    .registers 7
 
     .line 225
     if-nez p1, :cond_3
@@ -2424,16 +2415,18 @@
     invoke-virtual {v1, v2}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
     .line 231
-    const/4 v2, 0x1
+    const-string v2, "\u2713 ON"
+
+    const/4 v3, 0x1
 
     if-eqz v0, :cond_3e
 
     .line 232
     const/16 v0, -0x1f7e
 
-    const/16 v3, -0x4d00
+    const/16 v4, -0x4d00
 
-    filled-new-array {v0, v3}, [I
+    filled-new-array {v0, v4}, [I
 
     move-result-object v0
 
@@ -2445,7 +2438,7 @@
     invoke-virtual {v1, v0}, Landroid/graphics/drawable/GradientDrawable;->setOrientation(Landroid/graphics/drawable/GradientDrawable$Orientation;)V
 
     .line 234
-    invoke-static {p0, v2}, Lcom/mahaan/tokensupport/premium/PremiumUi;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v3}, Lcom/mahaan/tokensupport/premium/PremiumUi;->dp(Landroid/app/Activity;I)I
 
     move-result p0
 
@@ -2454,16 +2447,14 @@
     invoke-virtual {v1, p0, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
     .line 235
-    const-string p0, "PRO"
-
-    invoke-virtual {p1, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 236
     const p0, -0xc5d600
 
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    goto :goto_57
+    goto :goto_55
 
     .line 238
     :cond_3e
@@ -2472,7 +2463,7 @@
     invoke-virtual {v1, v0}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
     .line 239
-    invoke-static {p0, v2}, Lcom/mahaan/tokensupport/premium/PremiumUi;->dp(Landroid/app/Activity;I)I
+    invoke-static {p0, v3}, Lcom/mahaan/tokensupport/premium/PremiumUi;->dp(Landroid/app/Activity;I)I
 
     move-result p0
 
@@ -2481,9 +2472,7 @@
     invoke-virtual {v1, p0, v0}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
     .line 240
-    const-string p0, "\ud83d\udd12"
-
-    invoke-virtual {p1, p0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
+    invoke-virtual {p1, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
     .line 241
     const/4 p0, -0x1
@@ -2491,7 +2480,7 @@
     invoke-virtual {p1, p0}, Landroid/widget/TextView;->setTextColor(I)V
 
     .line 243
-    :goto_57
+    :goto_55
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
     .line 244
@@ -2506,11 +2495,11 @@
 
     const/4 v1, 0x0
 
-    if-eqz v0, :cond_6a
+    if-eqz v0, :cond_62
 
     instance-of v0, p1, Landroid/widget/EditText;
 
-    if-nez v0, :cond_6a
+    if-nez v0, :cond_62
 
     .line 583
     move-object v0, p1
@@ -2523,7 +2512,7 @@
     move-result-object v2
 
     .line 585
-    if-eqz v2, :cond_6a
+    if-eqz v2, :cond_62
 
     .line 586
     invoke-interface {v2}, Ljava/lang/CharSequence;->toString()Ljava/lang/String;
@@ -2535,29 +2524,21 @@
 
     move-result v3
 
-    if-lez v3, :cond_6a
+    if-lez v3, :cond_62
 
     .line 588
-    const-string v3, "PRO"
+    const-string v3, "\u2713 ON"
 
     invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v3
 
-    if-nez v3, :cond_6a
+    if-eqz v3, :cond_25
 
-    const-string v3, "\ud83d\udd12"
-
-    invoke-virtual {v3, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
-
-    move-result v3
-
-    if-eqz v3, :cond_2d
-
-    goto :goto_6a
+    goto :goto_62
 
     .line 591
-    :cond_2d
+    :cond_25
     sget-object v3, Lcom/mahaan/tokensupport/premium/PremiumUi;->TEXT_STATE:Ljava/util/Map;
 
     invoke-interface {v3, v0}, Ljava/util/Map;->get(Ljava/lang/Object;)Ljava/lang/Object;
@@ -2569,7 +2550,7 @@
     .line 592
     const/4 v4, 0x1
 
-    if-nez v3, :cond_45
+    if-nez v3, :cond_3d
 
     .line 593
     const/4 v3, 0x2
@@ -2585,17 +2566,17 @@
 
     invoke-interface {v5, v0, v3}, Ljava/util/Map;->put(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
 
-    goto :goto_59
+    goto :goto_51
 
     .line 595
-    :cond_45
+    :cond_3d
     aget-object v5, v3, v1
 
     invoke-virtual {v2, v5}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
 
     move-result v5
 
-    if-nez v5, :cond_59
+    if-nez v5, :cond_51
 
     aget-object v5, v3, v4
 
@@ -2603,7 +2584,7 @@
 
     move-result v5
 
-    if-nez v5, :cond_59
+    if-nez v5, :cond_51
 
     .line 596
     aput-object v2, v3, v1
@@ -2612,8 +2593,8 @@
     aput-object v2, v3, v4
 
     .line 599
-    :cond_59
-    :goto_59
+    :cond_51
+    :goto_51
     aget-object v5, v3, v1
 
     invoke-static {p0, v5}, Lcom/mahaan/tokensupport/premium/LanguageManager;->translateUi(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
@@ -2625,7 +2606,7 @@
 
     move-result v2
 
-    if-nez v2, :cond_6a
+    if-nez v2, :cond_62
 
     .line 601
     invoke-virtual {v0, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
@@ -2634,11 +2615,11 @@
     aput-object v5, v3, v4
 
     .line 608
-    :cond_6a
-    :goto_6a
+    :cond_62
+    :goto_62
     instance-of v0, p1, Landroid/view/ViewGroup;
 
-    if-eqz v0, :cond_83
+    if-eqz v0, :cond_7b
 
     .line 609
     check-cast p1, Landroid/view/ViewGroup;
@@ -2646,12 +2627,12 @@
     .line 610
     nop
 
-    :goto_71
+    :goto_69
     invoke-virtual {p1}, Landroid/view/ViewGroup;->getChildCount()I
 
     move-result v0
 
-    if-ge v1, v0, :cond_83
+    if-ge v1, v0, :cond_7b
 
     .line 611
     invoke-virtual {p1, v1}, Landroid/view/ViewGroup;->getChildAt(I)Landroid/view/View;
@@ -2659,19 +2640,19 @@
     move-result-object v0
 
     .line 612
-    if-eqz v0, :cond_80
+    if-eqz v0, :cond_78
 
     .line 613
     invoke-static {p0, v0}, Lcom/mahaan/tokensupport/premium/PremiumUi;->translateRecursive(Landroid/app/Activity;Landroid/view/View;)V
 
     .line 610
-    :cond_80
+    :cond_78
     add-int/lit8 v1, v1, 0x1
 
-    goto :goto_71
+    goto :goto_69
 
     .line 617
-    :cond_83
+    :cond_7b
     return-void
 .end method
 

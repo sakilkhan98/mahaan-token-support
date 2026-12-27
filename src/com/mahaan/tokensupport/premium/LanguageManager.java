@@ -222,14 +222,14 @@ public final class LanguageManager {
     static {
         /* ---------------- Settings screen strings ---------------- */
         add("settings", "Settings", "सेटिंग्स", "সেটিংস");
-        add("settings_sub", "Premium control center", "प्रीमियम कंट्रोल सेंटर", "প্রিমিয়াম কন্ট্রোল সেন্টার");
-        add("premium_edition", "PREMIUM EDITION", "प्रीमियम एडिशन", "প্রিমিয়াম এডিশন");
-        add("premium_status", "Premium Status", "प्रीमियम स्थिति", "প্রিমিয়াম স্ট্যাটাস");
+        add("settings_sub", "Settings & features", "सेटिंग्स और फ़ीचर्स", "সেটিংস ও ফিচার");
+        add("premium_edition", "ALL FEATURES", "सभी सुविधाएँ", "সব ফিচার");
+        add("premium_status", "Features Status", "फ़ीचर्स स्थिति", "ফিচার স্ট্যাটাস");
         add("premium_status_desc",
-                "All premium modules are unlocked and active for every patched clone.",
-                "सभी प्रीमियम मॉड्यूल अनलॉक हैं और हर पैच किए गए क्लोन के लिए सक्रिय हैं।",
-                "সব প্রিমিয়াম মডিউল আনলক করা এবং প্রতিটি প্যাচ করা ক্লোনের জন্য সক্রিয়।");
-        add("premium_modules", "Premium Modules", "प्रीमियम मॉड्यूल", "প্রিমিয়াম মডিউল");
+                "Dialogue Killer, Protection Compatibility, Token Support and every feature is included automatically in every patch.",
+                "Dialogue Killer, Protection Compatibility, Token Support और सभी सुविधाएँ हर पैच में अपने आप शामिल होती हैं।",
+                "Dialogue Killer, Protection Compatibility, Token Support ও সব ফিচার প্রতিটি প্যাচে স্বয়ংক্রিয়ভাবে অন্তর্ভুক্ত থাকে।");
+        add("premium_modules", "Modules", "मॉड्यूल", "মডিউল");
         add("active", "ACTIVE", "सक्रिय", "সক্রিয়");
         add("always_on", "ALWAYS ON", "हमेशा चालू", "সর্বদা চালু");
         add("ready", "READY", "तैयार", "প্রস্তুত");
@@ -245,9 +245,9 @@ public final class LanguageManager {
                 "প্রোটেক্টেড বা এনক্রিপ্টেড ক্লোন অটোমেটিক সিগনেচার স্পুফ, ইনস্টলার স্পুফ, FLAG_SECURE বাইপাস, বিজ্ঞাপন বন্ধ ও অডিও-ফোকাস বাইপাসসহ সহজেই প্যাচ হয়।");
         add("token_support", "Token Support", "टोकन सपोर्ट", "টোকেন সাপোর্ট");
         add("token_support_desc",
-                "Gmail tokens are delivered safely to patched clones — no root, no Shizuku.",
-                "Gmail टोकन पैच किए गए क्लोन तक सुरक्षित रूप से पहुँचाए जाते हैं — न रूट, न Shizuku।",
-                "Gmail টোকেন প্যাচ করা ক্লোনে নিরাপদে পৌঁছে যায় — রুট ছাড়া, Shizuku ছাড়া।");
+                "Gmail tokens are delivered safely to patched clones.",
+                "Gmail टोकन पैच किए गए क्लोन तक सुरक्षित रूप से पहुँचाए जाते हैं।",
+                "Gmail টোকেন প্যাচ করা ক্লোনে নিরাপদে পৌঁছে যায়।");
         add("language", "Language", "भाषा", "ভাষা");
         add("language_desc",
                 "Choose your app language. Changes apply instantly.",
@@ -258,14 +258,14 @@ public final class LanguageManager {
         add("tap_to_select", "Tap to select", "चुनने के लिए टैप करें", "নির্বাচন করতে ট্যাপ করুন");
         add("about", "About", "ऐप के बारे में", "অ্যাপ সম্পর্কে");
         add("about_intro",
-                "Gmail Clone Patch -Token Support is an independent premium toolkit for patching ShareChat and other Gmail-login clone APKs without root or Shizuku. It injects a clean token bridge, unlocks protected clones with Dialogue Killer, and keeps the whole workflow fast, safe and beautifully simple.",
-                "Gmail Clone Patch -Token Support एक स्वतंत्र प्रीमियम टूलकिट है, जो बिना रूट या Shizuku के ShareChat और अन्य Gmail-लॉगिन क्लोन APK को पैच करता है। यह साफ़ टोकन ब्रिज जोड़ता है, Dialogue Killer से प्रोटेक्टेड क्लोन अनलॉक करता है और पूरे काम को तेज़, सुरक्षित व आसान बनाता है।",
-                "Gmail Clone Patch -Token Support একটি স্বাধীন প্রিমিয়াম টুলকিট, যা রুট বা Shizuku ছাড়াই ShareChat ও অন্যান্য Gmail-লগইন ক্লোন APK প্যাচ করে। এটি নির্ভরযোগ্য টোকেন ব্রিজ যোগ করে, Dialogue Killer দিয়ে প্রোটেক্টেড ক্লোন আনলক করে এবং পুরো কাজকে দ্রুত, নিরাপদ ও সহজ রাখে।");
-        add("about_features_title", "What's inside Premium", "प्रीमियम में क्या है", "প্রিমিয়ামে যা আছে");
-        add("feature_1", "✓ Gmail Token Bridge (No-Shizuku)", "✓ Gmail टोकन ब्रिज (No-Shizuku)", "✓ Gmail টোকেন ব্রিজ (No-Shizuku)");
+                "Gmail Clone Patch -Token Support is a toolkit for patching ShareChat and other Gmail-login clone APKs. It injects a clean token bridge, handles protected clones with Dialogue Killer, and keeps the whole workflow fast, safe and simple.",
+                "Gmail Clone Patch -Token Support ShareChat और अन्य Gmail-लॉगिन क्लोन APK पैच करने का टूल है। यह साफ़ टोकन ब्रिज जोड़ता है, Dialogue Killer से प्रोटेक्टेड क्लोन संभालता है और पूरे काम को तेज़, सुरक्षित व आसान रखता है।",
+                "Gmail Clone Patch -Token Support ShareChat ও অন্যান্য Gmail-লগইন ক্লোন APK প্যাচের টুল। এটি নির্ভরযোগ্য টোকেন ব্রিজ যোগ করে, Dialogue Killer দিয়ে প্রোটেক্টেড ক্লোন সামলায় এবং পুরো কাজ দ্রুত, নিরাপদ ও সহজ রাখে।");
+        add("about_features_title", "What's inside", "क्या-क्या शामिल है", "ভেতরে যা আছে");
+        add("feature_1", "✓ Gmail Token Bridge", "✓ Gmail टोकन ब्रिज", "✓ Gmail টোকেন ব্রিজ");
         add("feature_2", "✓ Dialogue Killer — blocks blocking popups", "✓ डायलॉग किलर — रोकने वाले पॉपअप बंद", "✓ ডায়ালগ কিলার — বাধা দেওয়া পপআপ বন্ধ");
         add("feature_3", "✓ Protection & Encryption Compatibility", "✓ प्रोटेक्शन और एन्क्रिप्शन कम्पैटिबिलिटी", "✓ প্রোটেকশন ও এনক্রিপশন কম্প্যাটিবিলিটি");
-        add("feature_4", "✓ Premium Patch Studio with Clone Recipes", "✓ क्लोन रेसिपी के साथ प्रीमियम पैच स्टूडियो", "✓ ক্লোন রেসিপিসহ প্রিমিয়াম প্যাচ স্টুডিও");
+        add("feature_4", "✓ Patch Studio with Clone Recipes", "✓ क्लोन रेसिपी के साथ पैच स्टूडियो", "✓ ক্লোন রেসিপিসহ প্যাচ স্টুডিও");
         add("feature_5", "✓ 3 Languages — English, Hindi, Bangla", "✓ 3 भाषाएँ — English, हिन्दी, বাংলা", "✓ 3 ভাষা — English, हिन्दी, বাংলা");
         add("feature_6", "✓ Built-in APK signing & direct installer", "✓ बिल्ट-इन APK साइनिंग और डायरेक्ट इंस्टॉलर", "✓ বিল্ট-ইন APK সাইনিং ও সরাসরি ইনস্টলার");
         add("feature_7", "✓ Custom icon, clone badges & deep-link isolation", "✓ कस्टम आइकन, क्लोन बैज और डीप-लिंक आइसोलेशन", "✓ কাস্টম আইকন, ক্লোন ব্যাজ ও ডিপ-লিংক আইসোলেশন");
@@ -292,7 +292,7 @@ public final class LanguageManager {
                 "টোকেন সাপোর্ট শুধুমাত্র শিক্ষামূলক ও ব্যক্তিগত ব্যবহারের জন্য। আমরা আপনার ব্যক্তিগত তথ্য বা Gmail ক্রেডেনশিয়াল সংগ্রহ, সংরক্ষণ বা শেয়ার করি না।");
         add("version", "Version", "संस्करण", "সংস্করণ");
         add("app_name", "Gmail Clone Patch -Token Support", "Gmail Clone Patch -Token Support", "Gmail Clone Patch -Token Support");
-        add("premium_free_note", "Premium unlocked · All features free", "प्रीमियम अनलॉक · सभी फीचर्स मुफ़्त", "প্রিমিয়াম আনলক · সব ফিচার ফ্রি");
+        add("premium_free_note", "All features included", "सभी सुविधाएँ शामिल", "সব ফিচার অন্তর্ভুক্ত");
         add("back", "Back", "वापस", "ফিরে যান");
         add("made_with", "Made with ❤️ by SakiL x mahan", "Made with ❤️ by SakiL x mahan", "Made with ❤️ by SakiL x mahan");
         add("open_settings", "Settings", "सेटिंग्स", "সেটিংস");
@@ -300,77 +300,77 @@ public final class LanguageManager {
         add("home", "Home", "होम", "হোম");
 
         /* ---------------- Premium plan / license key ---------------- */
-        add("premium_plan", "Premium Plan", "प्रीमियम प्लान", "প্রিমিয়াম প্ল্যান");
-        add("plan_locked_chip", "LOCKED", "लॉक्ड", "লক করা");
-        add("plan_active_chip", "PRO ACTIVE", "PRO सक्रिय", "PRO সক্রিয়");
-        add("locked_edition", "PREMIUM LOCKED", "प्रीमियम लॉक्ड", "প্রিমিয়াম লকড");
-        add("premium_locked_title", "Premium Plan Locked", "प्रीमियम प्लान लॉक है", "প্রিমিয়াম প্ল্যান লক করা আছে");
+        add("premium_plan", "All Features", "सभी सुविधाएँ", "সব ফিচার");
+        add("plan_locked_chip", "READY", "तैयार", "প্রস্তুত");
+        add("plan_active_chip", "READY", "तैयार", "প্রস্তুত");
+        add("locked_edition", "ALL FEATURES", "सभी सुविधाएँ", "সব ফিচার");
+        add("premium_locked_title", "All Features Ready", "सभी सुविधाएँ तैयार हैं", "সব ফিচার প্রস্তুত");
         add("premium_locked_desc",
-                "Enter your premium key to unlock Dialogue Killer, Protection Compatibility and every premium module.",
-                "Dialogue Killer, Protection Compatibility और सभी प्रीमियम मॉड्यूल अनलॉक करने के लिए अपनी प्रीमियम की दर्ज करें।",
-                "Dialogue Killer, Protection Compatibility ও সব প্রিমিয়াম মডিউল আনলক করতে আপনার প্রিমিয়াম কী দিন।");
-        add("enter_key", "Enter Premium Key", "प्रीमियम की दर्ज करें", "প্রিমিয়াম কী দিন");
+                "Dialogue Killer, Protection Compatibility and every feature is included automatically. No key needed.",
+                "Dialogue Killer, Protection Compatibility और सभी सुविधाएँ अपने आप शामिल हैं। किसी की की ज़रूरत नहीं।",
+                "Dialogue Killer, Protection Compatibility ও সব ফিচার স্বয়ংক্রিয়ভাবে অন্তর্ভুক্ত। কোনো কী লাগবে না।");
+        add("enter_key", "All features already included", "सभी सुविधाएँ पहले से शामिल हैं", "সব ফিচার আগেই অন্তর্ভুক্ত");
         add("key_hint", "MAHAAN-XXXX-XXXX-XXXX", "MAHAAN-XXXX-XXXX-XXXX", "MAHAAN-XXXX-XXXX-XXXX");
-        add("unlock_premium", "Unlock Premium", "प्रीमियम अनलॉक करें", "প্রিমিয়াম আনলক করুন");
+        add("unlock_premium", "All features included", "सभी सुविधाएँ शामिल हैं", "সব ফিচার অন্তর্ভুক্ত");
         add("invalid_key",
                 "Invalid key. Please check and try again.",
                 "गलत की। कृपया जांचकर फिर कोशिश करें।",
                 "ভুল কী। যাচাই করে আবার চেষ্টা করুন।");
         add("premium_unlocked",
-                "Premium Unlocked 🎉",
-                "प्रीमियम अनलॉक हो गया 🎉",
-                "প্রিমিয়াম আনলক হয়েছে 🎉");
+                "All features ready 🎉",
+                "सभी सुविधाएँ तैयार हैं 🎉",
+                "সব ফিচার প্রস্তুত 🎉");
         add("premium_unlocked_desc",
-                "Premium is active on this device. Every module is unlocked and automatic updates are enabled.",
-                "इस डिवाइस पर प्रीमियम सक्रिय है। सभी मॉड्यूल अनलॉक हैं और ऑटोमैटिक अपडेट चालू हैं।",
-                "এই ডিভাইসে প্রিমিয়াম সক্রিয় আছে। সব মডিউল আনলক করা এবং স্বয়ংক্রিয় আপডেট চালু আছে।");
+                "Dialogue Killer, Protection Compatibility, Token Support and every feature is included automatically in every patch. No key needed.",
+                "Dialogue Killer, Protection Compatibility, Token Support और सभी सुविधाएँ हर पैच में अपने आप शामिल होती हैं। किसी की की ज़रूरत नहीं।",
+                "Dialogue Killer, Protection Compatibility, Token Support ও সব ফিচার প্রতিটি প্যাচে স্বয়ংক্রিয়ভাবে অন্তর্ভুক্ত থাকে। কোনো কী লাগবে না।");
         add("key_help",
-                "Key format: MAHAAN-XXXX-XXXX-XXXX  ·  Get a key from Telegram support",
-                "की फ़ॉर्मेट: MAHAAN-XXXX-XXXX-XXXX  ·  टेलीग्राम सपोर्ट से की लें",
-                "কী ফরম্যাট: MAHAAN-XXXX-XXXX-XXXX  ·  টেলিগ্রাম সাপোর্ট থেকে কী নিন");
-        add("deactivate_key", "Deactivate Key", "की हटाएँ", "কী নিষ্ক্রিয় করুন");
-        add("deactivate_title", "Deactivate Premium?", "प्रीमियम हटाएँ?", "প্রিমিয়াম নিষ্ক্রিয় করবেন?");
+                "All features are included automatically.",
+                "सभी सुविधाएँ अपने आप शामिल हैं।",
+                "সব ফিচার স্বয়ংক্রিয়ভাবে অন্তর্ভুক্ত।");
+        add("deactivate_key", "All features included", "सभी सुविधाएँ शामिल हैं", "সব ফিচার অন্তর্ভুক্ত");
+        add("deactivate_title", "All features included", "सभी सुविधाएँ शामिल हैं", "সব ফিচার অন্তর্ভুক্ত");
         add("deactivate_msg",
-                "The app will be locked again until you enter a valid premium key.",
-                "वैध प्रीमियम की डालने तक ऐप फिर से लॉक हो जाएगा।",
-                "বৈধ প্রিমিয়াম কী না দেওয়া পর্যন্ত অ্যাপ আবার লক হয়ে যাবে।");
-        add("deactivate", "Deactivate", "हटाएँ", "নিষ্ক্রিয় করুন");
-        add("active_key_label", "Activated Key", "सक्रिय की", "সক্রিয় কী");
+                "Every feature stays included automatically.",
+                "सभी सुविधाएँ अपने आप शामिल रहती हैं।",
+                "সব ফিচার স্বয়ংক্রিয়ভাবে অন্তর্ভুক্ত থাকে।");
+        add("deactivate", "OK", "ठीक है", "ঠিক আছে");
+        add("active_key_label", "Status", "स्थिति", "অবস্থা");
         add("locked_status_desc",
-                "Premium modules are locked on this device. Activate a key to unlock everything.",
-                "इस डिवाइस पर प्रीमियम मॉड्यूल लॉक हैं। सब कुछ अनलॉक करने के लिए की सक्रिय करें।",
-                "এই ডিভাইসে প্রিমিয়াম মডিউল লক করা আছে। সব আনলক করতে একটি কী সক্রিয় করুন।");
+                "Dialogue Killer, Protection Compatibility, Token Support and every feature is included automatically in every patch.",
+                "Dialogue Killer, Protection Compatibility, Token Support और सभी सुविधाएँ हर पैच में अपने आप शामिल होती हैं।",
+                "Dialogue Killer, Protection Compatibility, Token Support ও সব ফিচার প্রতিটি প্যাচে স্বয়ংক্রিয়ভাবে অন্তর্ভুক্ত থাকে।");
         add("free_ready", "READY", "तैयार", "প্রস্তুত");
 
         /* ---------------- GitHub auto updates ---------------- */
         add("app_updates", "App Updates", "ऐप अपडेट", "অ্যাপ আপডেট");
         add("app_updates_desc",
-                "Connected to GitHub Releases. New versions download and install over this app, keeping your premium key and saved data.",
-                "GitHub Releases से जुड़ा हुआ। नए संस्करण इसी ऐप पर डाउनलोड और इंस्टॉल होते हैं, आपकी प्रीमियम की और डेटा सुरक्षित रहता है।",
-                "GitHub Releases-এর সঙ্গে যুক্ত। নতুন সংস্করণ এই অ্যাপের উপরই ডাউনলোড ও ইনস্টল হয়, আপনার প্রিমিয়াম কী ও ডেটা অক্ষুণ্ণ থাকে।");
+                "Connected to the update server. New versions download and install over this app, keeping your saved data.",
+                "अपडेट सर्वर से जुड़ा हुआ। नए संस्करण इसी ऐप पर डाउनलोड और इंस्टॉल होते हैं, आपका डेटा सुरक्षित रहता है।",
+                "আপডেট সার্ভারের সঙ্গে যুক্ত। নতুন সংস্করণ এই অ্যাপের উপরই ডাউনলোড ও ইনস্টল হয়, ডেটা অক্ষুণ্ণ থাকে।");
         add("current_version", "Installed version", "इंस्टॉल संस्करण", "ইনস্টল করা সংস্করণ");
         add("check_updates", "Check for Updates", "अपडेट जांचें", "আপডেট পরীক্ষা করুন");
         add("update_now", "Update Now", "अभी अपडेट करें", "এখনই আপডেট করুন");
         add("later", "Later", "बाद में", "পরে");
         add("update_idle",
-                "Tap Check for Updates to look for a new release on GitHub.",
-                "GitHub पर नया रिलीज़ ढूँढने के लिए 'अपडेट जांचें' पर टैप करें।",
-                "GitHub-এ নতুন রিলিজ খুঁজতে 'আপডেট পরীক্ষা করুন' ট্যাপ করুন।");
-        add("update_checking", "Checking GitHub releases…", "GitHub रिलीज़ जांच रहे हैं…", "GitHub রিলিজ পরীক্ষা করা হচ্ছে…");
+                "Tap Check for Updates to look for a new release online.",
+                "नया रिलीज़ ढूँढने के लिए 'अपडेट जांचें' पर टैप करें।",
+                "নতুন রিলিজ খুঁজতে 'আপডেট পরীক্ষা করুন' ট্যাপ করুন।");
+        add("update_checking", "Checking for updates…", "अपडेट जांच रहे हैं…", "আপডেট পরীক্ষা করা হচ্ছে…");
         add("update_error", "Update check failed", "अपडेट जांच विफल", "আপডেট পরীক্ষা ব্যর্থ");
         add("update_no_release", "No releases published yet.", "अभी कोई रिलीज़ प्रकाशित नहीं हुई है।", "এখনো কোনো রিলিজ প্রকাশিত হয়নি।");
         add("update_available_title", "Update Available", "अपडेट उपलब्ध है", "আপডেট উপলব্ধ");
         add("update_available_msg",
-                "A new version is available on GitHub. Update now to get the latest premium features.",
-                "GitHub पर नया संस्करण उपलब्ध है। नए प्रीमियम फीचर्स पाने के लिए अभी अपडेट करें।",
-                "GitHub-এ নতুন সংস্করণ উপলব্ধ। নতুন প্রিমিয়াম ফিচার পেতে এখনই আপডেট করুন।");
+                "A new version is available. Update now to get the latest features.",
+                "नया संस्करण उपलब्ध है। नवीनतम सुविधाएँ पाने के लिए अभी अपडेट करें।",
+                "নতুন সংস্করণ উপলব্ধ। সর্বশেষ ফিচার পেতে এখনই আপডেট করুন।");
         add("update_available_status", "New update available", "नया अपडेट उपलब्ध है", "নতুন আপডেট উপলব্ধ");
         add("update_latest", "You are on the latest version", "आप नवीनतम संस्करण पर हैं", "আপনি সর্বশেষ সংস্করণে আছেন");
         add("update_downloading", "Downloading update", "अपडेट डाउनलोड हो रहा है", "আপডেট ডাউনলোড হচ্ছে");
         add("update_downloaded", "Download complete — opening installer…", "डाउनलोड पूरा — इंस्टॉलर खुल रहा है…", "ডাউনলোড সম্পন্ন — ইনস্টলার খোলা হচ্ছে…");
         add("update_failed", "Update failed", "अपडेट विफल", "আপডেট ব্যর্থ");
         add("update_install_again", "Install Update Again", "अपडेट फिर से इंस्टॉल करें", "আপডেট আবার ইনস্টল করুন");
-        add("feature_8", "✓ Key-based Premium Activation & GitHub Auto Updates", "✓ की-आधारित प्रीमियम एक्टिवेशन और GitHub ऑटो अपडेट", "✓ কী-ভিত্তিক প্রিমিয়াম অ্যাক্টিভেশন ও GitHub অটো আপডেট");
+        add("feature_8", "✓ Auto Updates · All features included", "✓ ऑटो अपडेट · सभी सुविधाएँ शामिल", "✓ অটো আপডেট · সব ফিচার অন্তর্ভুক্ত");
 
         /* ---------------- Main UI dynamic dictionary ---------------- */
         ui("Apps", "ऐप्स", "অ্যাপস");
@@ -515,7 +515,7 @@ public final class LanguageManager {
         ui("1-Tap Fix App", "1-टैप ऐप ठीक करें", "1-ট্যাপ অ্যাপ ঠিক করুন");
         ui("+1 Clone Now", "+1 क्लोन अभी", "+1 ক্লোন এখনই");
         ui("+ Save Current", "+ वर्तमान सहेजें", "+ বর্তমান সংরক্ষণ");
-        ui("Inject Gmail Token Fix (No-Shizuku)", "Gmail टोकन फिक्स इंजेक्ट करें (No-Shizuku)", "Gmail টোকেন ফিক্স ইনজেক্ট করুন (No-Shizuku)");
+        ui("Inject Gmail Token Fix", "Gmail टोकन फिक्स इंजेक्ट करें", "Gmail টোকেন ফিক্স ইনজেক্ট করুন");
         ui("Inject Gmail Token Fix", "Gmail टोकन फिक्स इंजेक्ट करें", "Gmail টোকেন ফিক্স ইনজেক্ট করুন");
         ui("Auto-login via MahaanHook v12 (GMS + OneTap + CredMgr)", "MahaanHook v12 के ज़रिए ऑटो-लॉगिन (GMS + OneTap + CredMgr)", "MahaanHook v12-এর মাধ্যমে অটো-লগইন (GMS + OneTap + CredMgr)");
         ui("Auto-Fix Provider & Perm Collisions", "प्रोवाइडर और परमिशन टकराव ऑटो-फिक्स करें", "প্রোভাইডার ও পারমিশন সংঘর্ষ অটো-ফিক্স করুন");

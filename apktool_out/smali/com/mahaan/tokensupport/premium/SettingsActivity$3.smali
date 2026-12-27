@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mahaan/tokensupport/premium/SettingsActivity;->buildPremiumPlanCard(Landroid/widget/LinearLayout;)V
+    value = Lcom/mahaan/tokensupport/premium/SettingsActivity;->buildPremiumPlanCardLegacy(Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 369
+    .line 375
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$3;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,12 +46,12 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 372
+    .line 378
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$3;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     # invokes: Lcom/mahaan/tokensupport/premium/SettingsActivity;->confirmDeactivate()V
     invoke-static {p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->access$000(Lcom/mahaan/tokensupport/premium/SettingsActivity;)V
 
-    .line 373
+    .line 379
     return-void
 .end method

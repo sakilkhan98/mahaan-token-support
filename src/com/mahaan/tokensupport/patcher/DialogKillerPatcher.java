@@ -35,7 +35,7 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Premium Dialogue Killer.
+ * Dialogue Killer.
  *
  * Neutralises blocking dialogs inside patched / cloned APKs at patch time:
  *   - Dialog.show() / AlertDialog.show() / custom Dialog subclasses
@@ -85,6 +85,9 @@ public final class DialogKillerPatcher {
         }
         try {
             byte[] source = in.dexBytes != null ? in.dexBytes : dexBytes;
+            if (!containsDialogMarker(source)) {
+                return in;
+            }
             DexBackedDexFile dex = new DexBackedDexFile(Opcodes.getDefault(), source);
             Map<String, String> parents = new LinkedHashMap<String, String>();
             // Built-in hierarchy for framework / AndroidX classes (not defined in app dex).
@@ -113,14 +116,13 @@ public final class DialogKillerPatcher {
                     outClasses.add(cd);
                     continue;
                 }
-                int before = countKills(cd.getDirectMethods(), parents) + countKills(cd.getVirtualMethods(), parents);
-                if (before <= 0) {
+                List<Method> newDirect = rewriteGroup(cd.getDirectMethods(), parents);
+                List<Method> newVirtual = rewriteGroup(cd.getVirtualMethods(), parents);
+                if (newDirect == null && newVirtual == null) {
                     outClasses.add(cd);
                     continue;
                 }
-                List<Method> newDirect = rewriteGroup(cd.getDirectMethods(), parents);
-                List<Method> newVirtual = rewriteGroup(cd.getVirtualMethods(), parents);
-                kills += before;
+                kills += countChanged(cd.getDirectMethods(), newDirect) + countChanged(cd.getVirtualMethods(), newVirtual);
                 outClasses.add(new PatchedClassDef(cd,
                         newDirect != null ? newDirect : toList(cd.getDirectMethods()),
                         newVirtual != null ? newVirtual : toList(cd.getVirtualMethods())));
@@ -146,6 +148,39 @@ public final class DialogKillerPatcher {
         } catch (Throwable t) {
             return in;
         }
+    }
+
+    private static boolean containsDialogMarker(byte[] data) {
+        // Fast pre-scan: every killable call references a *Dialog* type
+        // (Dialog / AlertDialog / DialogFragment / *Dialog$Builder) or a
+        // showDialog method, so a dex without the ASCII bytes "Dialog"
+        // cannot contain one. Skipping the full dexlib parse for such
+        // files keeps big multi-dex patches fast and safe.
+        if (data == null || data.length < 6) {
+            return true;
+        }
+        for (int n = 0; n < data.length - 5; n++) {
+            if (data[n] == 'D' && data[n + 1] == 'i' && data[n + 2] == 'a'
+                    && data[n + 3] == 'l' && data[n + 4] == 'o' && data[n + 5] == 'g') {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static int countChanged(Iterable<? extends Method> orig, List<Method> rewritten) {
+        if (rewritten == null) {
+            return 0;
+        }
+        int n = 0;
+        int idx = 0;
+        for (Method m : orig) {
+            if (idx < rewritten.size() && rewritten.get(idx) != m) {
+                n++;
+            }
+            idx++;
+        }
+        return n;
     }
 
     private static boolean isSkipped(String type) {

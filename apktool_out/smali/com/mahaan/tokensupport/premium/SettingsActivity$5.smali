@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 435
+    .line 441
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$5;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,16 +46,16 @@
 .method public onClick(Landroid/content/DialogInterface;I)V
     .registers 3
 
-    .line 438
+    .line 444
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$5;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     invoke-static {p1}, Lcom/mahaan/tokensupport/premium/LicenseManager;->lock(Landroid/content/Context;)V
 
-    .line 439
+    .line 445
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$5;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     invoke-virtual {p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->recreate()V
 
-    .line 440
+    .line 446
     return-void
 .end method

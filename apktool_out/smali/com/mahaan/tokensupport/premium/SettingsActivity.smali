@@ -399,7 +399,7 @@
 .method private addLanguageOption(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
     .registers 14
 
-    .line 566
+    .line 572
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LanguageManager;->getLanguage(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
@@ -408,22 +408,22 @@
 
     move-result v0
 
-    .line 567
+    .line 573
     new-instance v1, Landroid/widget/LinearLayout;
 
     invoke-direct {v1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 568
+    .line 574
     const/4 v2, 0x0
 
     invoke-virtual {v1, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 569
+    .line 575
     const/16 v3, 0x10
 
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 570
+    .line 576
     const/16 v3, 0xc
 
     invoke-direct {p0, v3}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -446,12 +446,12 @@
 
     invoke-virtual {v1, v4, v6, v3, v5}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 572
+    .line 578
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {v3}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 573
+    .line 579
     if-eqz v0, :cond_39
 
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accentSoft(Landroid/content/Context;)I
@@ -468,7 +468,7 @@
     :goto_3d
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 574
+    .line 580
     const/16 v4, 0xe
 
     invoke-direct {p0, v4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -479,7 +479,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 575
+    .line 581
     const/4 v4, 0x1
 
     const/4 v5, 0x2
@@ -514,7 +514,7 @@
     :goto_60
     invoke-virtual {v3, v6, v7}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 576
+    .line 582
     new-instance v6, Landroid/graphics/drawable/RippleDrawable;
 
     const/16 v7, 0x28
@@ -533,18 +533,18 @@
 
     invoke-virtual {v1, v6}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 577
+    .line 583
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setClickable(Z)V
 
-    .line 578
+    .line 584
     invoke-virtual {v1, v4}, Landroid/widget/LinearLayout;->setFocusable(Z)V
 
-    .line 580
+    .line 586
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 581
+    .line 587
     if-eqz v0, :cond_86
 
     const-string v6, "\u25cf"
@@ -557,12 +557,12 @@
     :goto_88
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 582
+    .line 588
     const/high16 v6, 0x41900000    # 18.0f
 
     invoke-virtual {v3, v5, v6}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 583
+    .line 589
     if-eqz v0, :cond_97
 
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accent(Landroid/content/Context;)I
@@ -579,12 +579,12 @@
     :goto_9b
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 584
+    .line 590
     const/16 v6, 0x11
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 585
+    .line 591
     new-instance v6, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 v7, 0x1a
@@ -601,18 +601,18 @@
 
     invoke-virtual {v3, v6}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 586
+    .line 592
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 588
+    .line 594
     new-instance v3, Landroid/widget/LinearLayout;
 
     invoke-direct {v3, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 589
+    .line 595
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 590
+    .line 596
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v6, 0x3f800000    # 1.0f
@@ -621,7 +621,7 @@
 
     invoke-direct {v4, v2, v7, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 591
+    .line 597
     const/16 v6, 0x8
 
     invoke-direct {p0, v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -634,43 +634,43 @@
 
     invoke-virtual {v4, v8, v2, v6, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 592
+    .line 598
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 594
+    .line 600
     new-instance v4, Landroid/widget/TextView;
 
     invoke-direct {v4, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 595
+    .line 601
     invoke-virtual {v4, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 596
+    .line 602
     const/high16 p3, 0x41700000    # 15.0f
 
     invoke-virtual {v4, v5, p3}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 597
+    .line 603
     sget-object p3, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v4, p3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 598
+    .line 604
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textPrimary(Landroid/content/Context;)I
 
     move-result p3
 
     invoke-virtual {v4, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 599
+    .line 605
     invoke-virtual {v3, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 601
+    .line 607
     new-instance p3, Landroid/widget/TextView;
 
     invoke-direct {p3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 602
+    .line 608
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -721,12 +721,12 @@
 
     invoke-virtual {p3, p4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 603
+    .line 609
     const/high16 p4, 0x41300000    # 11.0f
 
     invoke-virtual {p3, v5, p4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 604
+    .line 610
     if-eqz v0, :cond_137
 
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accent(Landroid/content/Context;)I
@@ -743,25 +743,25 @@
     :goto_13b
     invoke-virtual {p3, p4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 605
+    .line 611
     invoke-direct {p0, v5}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result p4
 
     invoke-virtual {p3, v2, p4, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 606
+    .line 612
     invoke-virtual {v3, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 607
+    .line 613
     invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 609
+    .line 615
     const/4 p3, -0x1
 
     if-eqz v0, :cond_15b
 
-    .line 610
+    .line 616
     const-string p4, "\u2713"
 
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accent(Landroid/content/Context;)I
@@ -772,10 +772,10 @@
 
     move-result-object p4
 
-    .line 611
+    .line 617
     invoke-virtual {v1, p4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 614
+    .line 620
     :cond_15b
     new-instance p4, Lcom/mahaan/tokensupport/premium/SettingsActivity$6;
 
@@ -783,12 +783,12 @@
 
     invoke-virtual {v1, p4}, Landroid/widget/LinearLayout;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 625
+    .line 631
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p2, p3, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 626
+    .line 632
     const/4 p3, 0x5
 
     invoke-direct {p0, p3}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -801,35 +801,35 @@
 
     invoke-virtual {p2, v2, p4, v2, p3}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 627
+    .line 633
     invoke-virtual {p1, v1, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 628
+    .line 634
     return-void
 .end method
 
 .method private addModuleRow(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V
     .registers 16
 
-    .line 495
+    .line 501
     const/16 v0, 0xc
 
     const/4 v1, -0x1
 
     if-nez p6, :cond_9
 
-    .line 496
+    .line 502
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addDivider(Landroid/widget/LinearLayout;)V
 
     goto :goto_1d
 
-    .line 498
+    .line 504
     :cond_9
     new-instance p6, Landroid/view/View;
 
     invoke-direct {p6, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 499
+    .line 505
     new-instance v2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p0, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -840,61 +840,61 @@
 
     invoke-virtual {p6, v2}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 500
+    .line 506
     invoke-virtual {p1, p6}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 502
+    .line 508
     :goto_1d
     new-instance p6, Landroid/widget/LinearLayout;
 
     invoke-direct {p6, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 503
+    .line 509
     const/4 v2, 0x0
 
     invoke-virtual {p6, v2}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 504
+    .line 510
     const/16 v3, 0x30
 
     invoke-virtual {p6, v3}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 506
+    .line 512
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 507
+    .line 513
     invoke-virtual {v3, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 508
+    .line 514
     const/high16 p2, 0x41880000    # 17.0f
 
     const/4 v4, 0x2
 
     invoke-virtual {v3, v4, p2}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 509
+    .line 515
     const/16 p2, 0x11
 
     invoke-virtual {v3, p2}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 510
+    .line 516
     invoke-virtual {v3, v2}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 511
+    .line 517
     new-instance p2, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p2}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 512
+    .line 518
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accentSoft(Landroid/content/Context;)I
 
     move-result v5
 
     invoke-virtual {p2, v5}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 513
+    .line 519
     invoke-direct {p0, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v0
@@ -903,10 +903,10 @@
 
     invoke-virtual {p2, v0}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 514
+    .line 520
     invoke-virtual {v3, p2}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 515
+    .line 521
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 v0, 0x26
@@ -923,20 +923,20 @@
 
     invoke-virtual {v3, p2}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 516
+    .line 522
     invoke-virtual {p6, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 518
+    .line 524
     new-instance p2, Landroid/widget/LinearLayout;
 
     invoke-direct {p2, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 519
+    .line 525
     const/4 v0, 0x1
 
     invoke-virtual {p2, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 520
+    .line 526
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v5, 0x3f800000    # 1.0f
@@ -945,7 +945,7 @@
 
     invoke-direct {v3, v2, v6, v5}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 521
+    .line 527
     const/16 v5, 0xb
 
     invoke-direct {p0, v5}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -960,58 +960,58 @@
 
     invoke-virtual {v3, v5, v2, v7, v2}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 522
+    .line 528
     invoke-virtual {p2, v3}, Landroid/widget/LinearLayout;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 524
+    .line 530
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 525
+    .line 531
     invoke-virtual {v3, p3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 526
+    .line 532
     const/high16 p3, 0x41580000    # 13.5f
 
     invoke-virtual {v3, v4, p3}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 527
+    .line 533
     sget-object p3, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v3, p3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 528
+    .line 534
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textPrimary(Landroid/content/Context;)I
 
     move-result p3
 
     invoke-virtual {v3, p3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 529
+    .line 535
     invoke-virtual {p2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 531
+    .line 537
     new-instance p3, Landroid/widget/TextView;
 
     invoke-direct {p3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 532
+    .line 538
     invoke-virtual {p3, p4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 533
+    .line 539
     const p4, 0x41333333    # 11.2f
 
     invoke-virtual {p3, v4, p4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 534
+    .line 540
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textSecondary(Landroid/content/Context;)I
 
     move-result p4
 
     invoke-virtual {p3, p4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 535
+    .line 541
     invoke-direct {p0, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result p4
@@ -1022,7 +1022,7 @@
 
     invoke-virtual {p3, p4, v0}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 536
+    .line 542
     const/4 p4, 0x3
 
     invoke-direct {p0, p4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -1031,16 +1031,16 @@
 
     invoke-virtual {p3, v2, p4, v2, v2}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 537
+    .line 543
     invoke-virtual {p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 538
+    .line 544
     invoke-virtual {p6, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 540
+    .line 546
     if-eqz p7, :cond_e9
 
-    .line 541
+    .line 547
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->amberBg(Landroid/content/Context;)I
 
     move-result p2
@@ -1055,7 +1055,7 @@
 
     goto :goto_f5
 
-    .line 542
+    .line 548
     :cond_e9
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->greenBg(Landroid/content/Context;)I
 
@@ -1069,30 +1069,30 @@
 
     move-result-object p2
 
-    .line 543
+    .line 549
     :goto_f5
     new-instance p3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p3, v6, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 544
+    .line 550
     invoke-direct {p0, v4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result p4
 
     iput p4, p3, Landroid/widget/LinearLayout$LayoutParams;->topMargin:I
 
-    .line 545
+    .line 551
     invoke-virtual {p6, p2, p3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 547
+    .line 553
     new-instance p2, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p2, v1, v6}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {p1, p6, p2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 548
+    .line 554
     return-void
 .end method
 
@@ -1276,7 +1276,7 @@
 .method private buildAboutCard(Landroid/widget/LinearLayout;)V
     .registers 19
 
-    .line 757
+    .line 763
     move-object/from16 v0, p0
 
     invoke-static {v0}, Lcom/mahaan/tokensupport/ui/UiTheme;->card(Landroid/content/Context;)I
@@ -1295,7 +1295,7 @@
 
     move-result-object v1
 
-    .line 758
+    .line 764
     const-string v2, "about"
 
     invoke-direct {v0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1308,7 +1308,7 @@
 
     invoke-direct {v0, v1, v3, v2, v8}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addSectionHeader(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
 
-    .line 760
+    .line 766
     const-string v2, "app_name"
 
     invoke-direct {v0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1329,17 +1329,17 @@
 
     move-result-object v2
 
-    .line 761
+    .line 767
     const v0, 0x3c23d70a    # 0.01f
 
     invoke-virtual {v2, v0}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 762
+    .line 768
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    const-string v2, "Premium Edition  \u00b7  v"
+    const-string v2, "Gmail Clone Patch -Token Support  \u00b7  v"
 
     invoke-virtual {v0, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
@@ -1371,7 +1371,7 @@
 
     invoke-direct/range {v0 .. v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 763
+    .line 769
     const-string v2, "about_intro"
 
     invoke-direct {v0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1388,7 +1388,7 @@
 
     invoke-direct/range {v0 .. v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 765
+    .line 771
     const-string v2, "about_features_title"
 
     invoke-direct {v0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1407,10 +1407,10 @@
 
     invoke-direct/range {v0 .. v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 766
+    .line 772
     nop
 
-    .line 767
+    .line 773
     const-string v2, "feature_1"
 
     invoke-direct {v0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1435,7 +1435,7 @@
 
     move-result-object v12
 
-    .line 768
+    .line 774
     const-string v2, "feature_5"
 
     invoke-direct {v0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1464,7 +1464,7 @@
 
     move-result-object v9
 
-    .line 770
+    .line 776
     const/4 v10, 0x0
 
     move v11, v10
@@ -1474,7 +1474,7 @@
 
     if-ge v11, v2, :cond_c8
 
-    .line 771
+    .line 777
     aget-object v2, v9, v11
 
     invoke-static {v0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textSecondary(Landroid/content/Context;)I
@@ -1489,21 +1489,21 @@
 
     invoke-direct/range {v0 .. v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 770
+    .line 776
     add-int/lit8 v11, v11, 0x1
 
     goto :goto_b4
 
-    .line 775
+    .line 781
     :cond_c8
     new-instance v2, Landroid/widget/LinearLayout;
 
     invoke-direct {v2, v0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 776
+    .line 782
     invoke-virtual {v2, v7}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 777
+    .line 783
     const/16 v9, 0xe
 
     invoke-direct {v0, v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -1528,12 +1528,12 @@
 
     invoke-virtual {v2, v3, v4, v5, v6}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 778
+    .line 784
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v4, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
 
-    .line 779
+    .line 785
     invoke-static {v0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accentSoft(Landroid/content/Context;)I
 
     move-result v5
@@ -1548,7 +1548,7 @@
 
     invoke-direct {v3, v4, v5}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 780
+    .line 786
     invoke-direct {v0, v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v4
@@ -1557,7 +1557,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 781
+    .line 787
     invoke-direct {v0, v7}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v4
@@ -1570,10 +1570,10 @@
 
     invoke-virtual {v3, v4, v5}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 782
+    .line 788
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 783
+    .line 789
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v12, -0x1
@@ -1582,7 +1582,7 @@
 
     invoke-direct {v3, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 784
+    .line 790
     const/16 v4, 0xb
 
     invoke-direct {v0, v4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -1597,15 +1597,15 @@
 
     invoke-virtual {v3, v10, v4, v10, v5}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 785
+    .line 791
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 787
+    .line 793
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 788
+    .line 794
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
@@ -1632,39 +1632,39 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 789
+    .line 795
     const/high16 v4, 0x41300000    # 11.0f
 
     const/4 v14, 0x2
 
     invoke-virtual {v3, v14, v4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 790
+    .line 796
     sget-object v4, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 791
+    .line 797
     invoke-static {v0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accent(Landroid/content/Context;)I
 
     move-result v4
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 792
+    .line 798
     const v4, 0x3d75c28f    # 0.06f
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 793
+    .line 799
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 795
+    .line 801
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 796
+    .line 802
     const-string v4, "credit"
 
     invoke-direct {v0, v4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1673,24 +1673,24 @@
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 797
+    .line 803
     const/high16 v4, 0x41780000    # 15.5f
 
     invoke-virtual {v3, v14, v4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 798
+    .line 804
     sget-object v4, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 799
+    .line 805
     invoke-static {v0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textPrimary(Landroid/content/Context;)I
 
     move-result v4
 
     invoke-virtual {v3, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 800
+    .line 806
     const/4 v4, 0x5
 
     invoke-direct {v0, v4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -1699,7 +1699,7 @@
 
     invoke-virtual {v3, v10, v4, v10, v10}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 801
+    .line 807
     invoke-direct {v0, v7}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v4
@@ -1710,10 +1710,10 @@
 
     invoke-virtual {v3, v4, v5}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 802
+    .line 808
     invoke-virtual {v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 805
+    .line 811
     const-string v2, "telegram_desc"
 
     invoke-direct {v0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1732,12 +1732,12 @@
 
     invoke-direct/range {v0 .. v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 806
+    .line 812
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, v0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 807
+    .line 813
     new-instance v3, Ljava/lang/StringBuilder;
 
     invoke-direct {v3}, Ljava/lang/StringBuilder;-><init>()V
@@ -1764,25 +1764,25 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 808
+    .line 814
     const/16 v3, 0x11
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 809
+    .line 815
     const/high16 v3, 0x41700000    # 15.0f
 
     invoke-virtual {v2, v14, v3}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 810
+    .line 816
     sget-object v3, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 811
+    .line 817
     invoke-virtual {v2, v12}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 812
+    .line 818
     new-instance v3, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v4, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
@@ -1797,7 +1797,7 @@
 
     invoke-direct {v3, v4, v5}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 814
+    .line 820
     invoke-direct {v0, v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v4
@@ -1806,7 +1806,7 @@
 
     invoke-virtual {v3, v4}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 815
+    .line 821
     new-instance v4, Landroid/graphics/drawable/RippleDrawable;
 
     const v5, 0x44ffffff    # 2047.9999f
@@ -1819,7 +1819,7 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 816
+    .line 822
     invoke-direct {v0, v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v3
@@ -1838,7 +1838,7 @@
 
     invoke-virtual {v2, v3, v4, v5, v6}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 817
+    .line 823
     invoke-direct {v0, v14}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v3
@@ -1847,25 +1847,25 @@
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setElevation(F)V
 
-    .line 818
+    .line 824
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setClickable(Z)V
 
-    .line 819
+    .line 825
     invoke-virtual {v2, v7}, Landroid/widget/TextView;->setFocusable(Z)V
 
-    .line 820
+    .line 826
     new-instance v3, Lcom/mahaan/tokensupport/premium/SettingsActivity$10;
 
     invoke-direct {v3, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity$10;-><init>(Lcom/mahaan/tokensupport/premium/SettingsActivity;)V
 
     invoke-virtual {v2, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 826
+    .line 832
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v3, v12, v13}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 827
+    .line 833
     const/16 v4, 0x9
 
     invoke-direct {v0, v4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -1878,17 +1878,17 @@
 
     invoke-virtual {v3, v10, v4, v10, v5}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 828
+    .line 834
     invoke-virtual {v1, v2, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 829
+    .line 835
     return-void
 .end method
 
 .method private buildDisclaimerCard(Landroid/widget/LinearLayout;)V
     .registers 12
 
-    .line 832
+    .line 838
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->card(Landroid/content/Context;)I
 
     move-result v0
@@ -1903,7 +1903,7 @@
 
     move-result-object v4
 
-    .line 833
+    .line 839
     const-string p1, "disclaimer"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1916,7 +1916,7 @@
 
     invoke-direct {p0, v4, v1, p1, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addSectionHeader(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
 
-    .line 834
+    .line 840
     const-string p1, "disclaimer_1"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1937,7 +1937,7 @@
 
     invoke-direct/range {v3 .. v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 835
+    .line 841
     const-string p1, "disclaimer_2"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1952,7 +1952,7 @@
 
     invoke-direct/range {v3 .. v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 836
+    .line 842
     const-string p1, "disclaimer_3"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -1965,7 +1965,7 @@
 
     invoke-direct/range {v3 .. v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 837
+    .line 843
     return-void
 .end method
 
@@ -2364,7 +2364,7 @@
 .method private buildLanguageCard(Landroid/widget/LinearLayout;)V
     .registers 12
 
-    .line 553
+    .line 559
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->card(Landroid/content/Context;)I
 
     move-result v0
@@ -2379,7 +2379,7 @@
 
     move-result-object v4
 
-    .line 554
+    .line 560
     const-string p1, "language"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -2392,7 +2392,7 @@
 
     invoke-direct {p0, v4, v1, p1, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addSectionHeader(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
 
-    .line 555
+    .line 561
     const-string p1, "language_desc"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -2413,12 +2413,12 @@
 
     invoke-direct/range {v3 .. v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 556
+    .line 562
     new-instance p1, Landroid/view/View;
 
     invoke-direct {p1, p0}, Landroid/view/View;-><init>(Landroid/content/Context;)V
 
-    .line 557
+    .line 563
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v1, 0x4
@@ -2433,17 +2433,17 @@
 
     invoke-virtual {p1, v0}, Landroid/view/View;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 558
+    .line 564
     invoke-virtual {v4, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 560
+    .line 566
     const-string p1, "en"
 
     const-string v0, "English"
 
     invoke-direct {p0, v4, p1, v0, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addLanguageOption(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 561
+    .line 567
     const-string p1, "\u0939\u093f\u0928\u094d\u0926\u0940"
 
     const-string v0, "Hindi"
@@ -2452,7 +2452,7 @@
 
     invoke-direct {p0, v4, v1, p1, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addLanguageOption(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 562
+    .line 568
     const-string p1, "\u09ac\u09be\u0982\u09b2\u09be"
 
     const-string v0, "Bangla"
@@ -2461,24 +2461,84 @@
 
     invoke-direct {p0, v4, v1, p1, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addLanguageOption(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 563
+    .line 569
     return-void
 .end method
 
 .method private buildPremiumPlanCard(Landroid/widget/LinearLayout;)V
-    .registers 15
+    .registers 12
 
     .line 329
+    invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->card(Landroid/content/Context;)I
+
+    move-result v0
+
+    invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accent(Landroid/content/Context;)I
+
+    move-result v1
+
+    const/4 v2, 0x2
+
+    invoke-direct {p0, p1, v0, v1, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addCard(Landroid/widget/LinearLayout;III)Landroid/widget/LinearLayout;
+
+    move-result-object v4
+
+    .line 330
+    const-string p1, "premium_plan"
+
+    invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const-string v0, "plan_active_chip"
+
+    invoke-direct {p0, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v0
+
+    const-string v1, "\u2713"
+
+    invoke-direct {p0, v4, v1, p1, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addSectionHeader(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
+
+    .line 331
+    const-string p1, "premium_unlocked_desc"
+
+    invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v5
+
+    invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textSecondary(Landroid/content/Context;)I
+
+    move-result v7
+
+    const/4 v8, 0x0
+
+    const/16 v9, 0x8
+
+    const/high16 v6, 0x41400000    # 12.0f
+
+    move-object v3, p0
+
+    invoke-direct/range {v3 .. v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
+
+    .line 332
+    return-void
+.end method
+
+.method private buildPremiumPlanCardLegacy(Landroid/widget/LinearLayout;)V
+    .registers 15
+
+    .line 335
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->isUnlocked(Landroid/content/Context;)Z
 
     move-result v0
 
-    .line 330
+    .line 336
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->card(Landroid/content/Context;)I
 
     move-result v1
 
-    .line 331
+    .line 337
     if-eqz v0, :cond_f
 
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accent(Landroid/content/Context;)I
@@ -2506,20 +2566,20 @@
     :cond_19
     move v5, v4
 
-    .line 330
+    .line 336
     :goto_1a
     invoke-direct {p0, p1, v1, v2, v5}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addCard(Landroid/widget/LinearLayout;III)Landroid/widget/LinearLayout;
 
     move-result-object v7
 
-    .line 332
+    .line 338
     const-string p1, "premium_plan"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 333
+    .line 339
     if-eqz v0, :cond_29
 
     const-string v1, "plan_active_chip"
@@ -2534,12 +2594,12 @@
 
     move-result-object v1
 
-    .line 332
+    .line 338
     const-string v2, "\ud83d\udc51"
 
     invoke-direct {p0, v7, v2, p1, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addSectionHeader(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
 
-    .line 334
+    .line 340
     if-eqz v0, :cond_39
 
     const-string p1, "premium_unlocked_desc"
@@ -2556,12 +2616,12 @@
 
     move-object v8, p1
 
-    .line 335
+    .line 341
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textSecondary(Landroid/content/Context;)I
 
     move-result v10
 
-    .line 334
+    .line 340
     const/high16 v9, 0x41400000    # 12.0f
 
     const/4 v11, 0x0
@@ -2572,7 +2632,7 @@
 
     invoke-direct/range {v6 .. v12}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 337
+    .line 343
     const p1, 0x3d75c28f    # 0.06f
 
     const/16 v1, 0xc
@@ -2587,15 +2647,15 @@
 
     if-eqz v0, :cond_15a
 
-    .line 338
+    .line 344
     new-instance v0, Landroid/widget/LinearLayout;
 
     invoke-direct {v0, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 339
+    .line 345
     invoke-virtual {v0, v4}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 340
+    .line 346
     invoke-direct {p0, v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v9
@@ -2614,12 +2674,12 @@
 
     invoke-virtual {v0, v9, v10, v11, v1}, Landroid/widget/LinearLayout;->setPadding(IIII)V
 
-    .line 341
+    .line 347
     new-instance v1, Landroid/graphics/drawable/GradientDrawable;
 
     sget-object v9, Landroid/graphics/drawable/GradientDrawable$Orientation;->LEFT_RIGHT:Landroid/graphics/drawable/GradientDrawable$Orientation;
 
-    .line 342
+    .line 348
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accentSoft(Landroid/content/Context;)I
 
     move-result v10
@@ -2634,7 +2694,7 @@
 
     invoke-direct {v1, v9, v10}, Landroid/graphics/drawable/GradientDrawable;-><init>(Landroid/graphics/drawable/GradientDrawable$Orientation;[I)V
 
-    .line 343
+    .line 349
     invoke-direct {p0, v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v6
@@ -2643,7 +2703,7 @@
 
     invoke-virtual {v1, v6}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 344
+    .line 350
     invoke-direct {p0, v4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v6
@@ -2656,15 +2716,15 @@
 
     invoke-virtual {v1, v6, v9}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 345
+    .line 351
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 347
+    .line 353
     new-instance v1, Landroid/widget/TextView;
 
     invoke-direct {v1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 348
+    .line 354
     new-instance v6, Ljava/lang/StringBuilder;
 
     invoke-direct {v6}, Ljava/lang/StringBuilder;-><init>()V
@@ -2691,64 +2751,64 @@
 
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 349
+    .line 355
     const/high16 v6, 0x41280000    # 10.5f
 
     invoke-virtual {v1, v3, v6}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 350
+    .line 356
     sget-object v6, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 351
+    .line 357
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accent(Landroid/content/Context;)I
 
     move-result v6
 
     invoke-virtual {v1, v6}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 352
+    .line 358
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 353
+    .line 359
     invoke-virtual {v0, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 355
+    .line 361
     new-instance p1, Landroid/widget/TextView;
 
     invoke-direct {p1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 356
+    .line 362
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->getMaskedKey(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 357
+    .line 363
     const/high16 v1, 0x41800000    # 16.0f
 
     invoke-virtual {p1, v3, v1}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 358
+    .line 364
     sget-object v1, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
     invoke-virtual {p1, v1, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 359
+    .line 365
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textPrimary(Landroid/content/Context;)I
 
     move-result v1
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 360
+    .line 366
     const v1, 0x3d4ccccd    # 0.05f
 
     invoke-virtual {p1, v1}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 361
+    .line 367
     const/4 v1, 0x4
 
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -2757,15 +2817,15 @@
 
     invoke-virtual {p1, v8, v3, v8, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 362
+    .line 368
     invoke-virtual {v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 364
+    .line 370
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p1, v5, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 365
+    .line 371
     const/16 v3, 0xb
 
     invoke-direct {p0, v3}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -2778,10 +2838,10 @@
 
     invoke-virtual {p1, v8, v3, v8, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 366
+    .line 372
     invoke-virtual {v7, v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 368
+    .line 374
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -2818,19 +2878,19 @@
 
     move-result-object p1
 
-    .line 369
+    .line 375
     new-instance v0, Lcom/mahaan/tokensupport/premium/SettingsActivity$3;
 
     invoke-direct {v0, p0}, Lcom/mahaan/tokensupport/premium/SettingsActivity$3;-><init>(Lcom/mahaan/tokensupport/premium/SettingsActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 375
+    .line 381
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, v5, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 376
+    .line 382
     const/16 v1, 0xa
 
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -2839,19 +2899,19 @@
 
     invoke-virtual {v0, v8, v1, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 377
+    .line 383
     invoke-virtual {v7, p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 378
+    .line 384
     goto/16 :goto_25e
 
-    .line 379
+    .line 385
     :cond_15a
     new-instance v0, Landroid/widget/EditText;
 
     invoke-direct {v0, p0}, Landroid/widget/EditText;-><init>(Landroid/content/Context;)V
 
-    .line 380
+    .line 386
     const-string v9, "key_hint"
 
     invoke-direct {p0, v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -2860,7 +2920,7 @@
 
     invoke-virtual {v0, v9}, Landroid/widget/EditText;->setHint(Ljava/lang/CharSequence;)V
 
-    .line 381
+    .line 387
     const/16 v9, 0x6e
 
     invoke-static {p0, v9}, Lcom/mahaan/tokensupport/ui/UiTheme;->accentAlpha(Landroid/content/Context;I)I
@@ -2869,35 +2929,35 @@
 
     invoke-virtual {v0, v9}, Landroid/widget/EditText;->setHintTextColor(I)V
 
-    .line 382
+    .line 388
     const/high16 v9, 0x41700000    # 15.0f
 
     invoke-virtual {v0, v3, v9}, Landroid/widget/EditText;->setTextSize(IF)V
 
-    .line 383
+    .line 389
     sget-object v9, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
     invoke-virtual {v0, v9, v4}, Landroid/widget/EditText;->setTypeface(Landroid/graphics/Typeface;I)V
 
-    .line 384
+    .line 390
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textPrimary(Landroid/content/Context;)I
 
     move-result v9
 
     invoke-virtual {v0, v9}, Landroid/widget/EditText;->setTextColor(I)V
 
-    .line 385
+    .line 391
     invoke-virtual {v0, v4}, Landroid/widget/EditText;->setSingleLine(Z)V
 
-    .line 386
+    .line 392
     const v9, 0x81001
 
     invoke-virtual {v0, v9}, Landroid/widget/EditText;->setInputType(I)V
 
-    .line 387
+    .line 393
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setLetterSpacing(F)V
 
-    .line 388
+    .line 394
     invoke-direct {p0, v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result p1
@@ -2916,19 +2976,19 @@
 
     invoke-virtual {v0, p1, v9, v10, v11}, Landroid/widget/EditText;->setPadding(IIII)V
 
-    .line 389
+    .line 395
     new-instance p1, Landroid/graphics/drawable/GradientDrawable;
 
     invoke-direct {p1}, Landroid/graphics/drawable/GradientDrawable;-><init>()V
 
-    .line 390
+    .line 396
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->bg(Landroid/content/Context;)I
 
     move-result v9
 
     invoke-virtual {p1, v9}, Landroid/graphics/drawable/GradientDrawable;->setColor(I)V
 
-    .line 391
+    .line 397
     invoke-direct {p0, v6}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v6
@@ -2937,7 +2997,7 @@
 
     invoke-virtual {p1, v6}, Landroid/graphics/drawable/GradientDrawable;->setCornerRadius(F)V
 
-    .line 392
+    .line 398
     invoke-direct {p0, v4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v4
@@ -2950,50 +3010,50 @@
 
     invoke-virtual {p1, v4, v6}, Landroid/graphics/drawable/GradientDrawable;->setStroke(II)V
 
-    .line 393
+    .line 399
     invoke-virtual {v0, p1}, Landroid/widget/EditText;->setBackground(Landroid/graphics/drawable/Drawable;)V
 
-    .line 394
+    .line 400
     new-instance p1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {p1, v5, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 395
+    .line 401
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v4
 
     invoke-virtual {p1, v8, v4, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 396
+    .line 402
     invoke-virtual {v7, v0, p1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 397
+    .line 403
     iput-object v0, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->keyInput:Landroid/widget/EditText;
 
-    .line 399
+    .line 405
     new-instance p1, Landroid/widget/TextView;
 
     invoke-direct {p1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 400
+    .line 406
     const/high16 v0, 0x41380000    # 11.5f
 
     invoke-virtual {p1, v3, v0}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 401
+    .line 407
     sget-object v0, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 402
+    .line 408
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->red(Landroid/content/Context;)I
 
     move-result v0
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 403
+    .line 409
     invoke-direct {p0, v3}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v0
@@ -3010,20 +3070,20 @@
 
     invoke-virtual {p1, v0, v6, v3, v8}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 404
+    .line 410
     invoke-virtual {p1, v4}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 405
+    .line 411
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, v5, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
     invoke-virtual {v7, p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 406
+    .line 412
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->keyError:Landroid/widget/TextView;
 
-    .line 408
+    .line 414
     new-instance p1, Ljava/lang/StringBuilder;
 
     invoke-direct {p1}, Ljava/lang/StringBuilder;-><init>()V
@@ -3058,29 +3118,29 @@
 
     move-result-object p1
 
-    .line 409
+    .line 415
     new-instance v0, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;
 
     invoke-direct {v0, p0}, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;-><init>(Lcom/mahaan/tokensupport/premium/SettingsActivity;)V
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 422
+    .line 428
     new-instance v0, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v0, v5, v2}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 423
+    .line 429
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v1
 
     invoke-virtual {v0, v8, v1, v8, v8}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 424
+    .line 430
     invoke-virtual {v7, p1, v0}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 426
+    .line 432
     const-string p1, "key_help"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3103,12 +3163,12 @@
 
     move-result-object p1
 
-    .line 427
+    .line 433
     const/16 v0, 0x11
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 429
+    .line 435
     :goto_25e
     return-void
 .end method
@@ -3362,12 +3422,12 @@
 .method private buildStatusCard(Landroid/widget/LinearLayout;)V
     .registers 14
 
-    .line 449
+    .line 455
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->isUnlocked(Landroid/content/Context;)Z
 
     move-result v0
 
-    .line 450
+    .line 456
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->card(Landroid/content/Context;)I
 
     move-result v1
@@ -3382,47 +3442,47 @@
 
     move-result-object v5
 
-    .line 451
+    .line 457
     new-instance p1, Landroid/widget/LinearLayout;
 
     invoke-direct {p1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 452
+    .line 458
     const/4 v1, 0x0
 
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 453
+    .line 459
     const/16 v2, 0x10
 
     invoke-virtual {p1, v2}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 455
+    .line 461
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 456
-    const-string v4, "\ud83d\udc51"
+    .line 462
+    const-string v4, "\u2713"
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 457
+    .line 463
     const/high16 v4, 0x41a00000    # 20.0f
 
     const/4 v6, 0x2
 
     invoke-virtual {v2, v6, v4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 458
+    .line 464
     const/16 v4, 0x11
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setGravity(I)V
 
-    .line 459
+    .line 465
     invoke-virtual {v2, v1}, Landroid/widget/TextView;->setIncludeFontPadding(Z)V
 
-    .line 460
+    .line 466
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/16 v7, 0x24
@@ -3439,15 +3499,15 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setLayoutParams(Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 461
+    .line 467
     invoke-virtual {p1, v2}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 463
+    .line 469
     new-instance v2, Landroid/widget/TextView;
 
     invoke-direct {v2, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 464
+    .line 470
     const-string v4, "premium_status"
 
     invoke-direct {p0, v4}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3456,24 +3516,24 @@
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 465
+    .line 471
     const/high16 v4, 0x41880000    # 17.0f
 
     invoke-virtual {v2, v6, v4}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 466
+    .line 472
     sget-object v4, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 467
+    .line 473
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textPrimary(Landroid/content/Context;)I
 
     move-result v4
 
     invoke-virtual {v2, v4}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 468
+    .line 474
     new-instance v4, Landroid/widget/LinearLayout$LayoutParams;
 
     const/high16 v7, 0x3f800000    # 1.0f
@@ -3482,7 +3542,7 @@
 
     invoke-direct {v4, v1, v8, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 469
+    .line 475
     const/16 v7, 0x8
 
     invoke-direct {p0, v7}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -3495,13 +3555,13 @@
 
     invoke-virtual {v4, v9, v1, v7, v1}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 470
+    .line 476
     invoke-virtual {p1, v2, v4}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 473
+    .line 479
     if-eqz v0, :cond_95
 
-    .line 474
+    .line 480
     const-string v1, "premium_edition"
 
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3518,7 +3578,7 @@
 
     goto :goto_a7
 
-    .line 476
+    .line 482
     :cond_95
     const-string v1, "locked_edition"
 
@@ -3538,21 +3598,21 @@
 
     move-result-object v1
 
-    .line 478
+    .line 484
     :goto_a7
     const/high16 v2, 0x41180000    # 9.5f
 
     invoke-virtual {v1, v6, v2}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 479
+    .line 485
     const v2, 0x3d75c28f    # 0.06f
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setLetterSpacing(F)V
 
-    .line 480
+    .line 486
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 481
+    .line 487
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v2, -0x1
@@ -3561,7 +3621,7 @@
 
     invoke-virtual {v5, p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 483
+    .line 489
     if-eqz v0, :cond_c3
 
     const-string p1, "premium_status_desc"
@@ -3578,12 +3638,12 @@
 
     move-object v6, p1
 
-    .line 484
+    .line 490
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textSecondary(Landroid/content/Context;)I
 
     move-result v8
 
-    .line 483
+    .line 489
     const/high16 v7, 0x41400000    # 12.0f
 
     const/4 v9, 0x0
@@ -3594,7 +3654,7 @@
 
     invoke-direct/range {v4 .. v10}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 486
+    .line 492
     const-string p1, "dialogue_killer"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3607,7 +3667,7 @@
 
     move-result-object v8
 
-    .line 487
+    .line 493
     const-string p1, "active"
 
     const-string v1, "plan_locked_chip"
@@ -3628,7 +3688,7 @@
     :goto_f2
     move-object v9, v2
 
-    .line 486
+    .line 492
     xor-int/lit8 v11, v0, 0x1
 
     const-string v6, "\ud83d\udee1\ufe0f"
@@ -3639,7 +3699,7 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addModuleRow(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V
 
-    .line 488
+    .line 494
     const-string v2, "protection"
 
     invoke-direct {p0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3652,7 +3712,7 @@
 
     move-result-object v8
 
-    .line 489
+    .line 495
     if-eqz v0, :cond_10f
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3669,7 +3729,7 @@
     :goto_113
     move-object v9, p1
 
-    .line 488
+    .line 494
     xor-int/lit8 v11, v0, 0x1
 
     const-string v6, "\ud83d\udd10"
@@ -3680,7 +3740,7 @@
 
     invoke-direct/range {v4 .. v11}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addModuleRow(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V
 
-    .line 490
+    .line 496
     const-string p1, "token_support"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3693,28 +3753,28 @@
 
     move-result-object v8
 
-    .line 491
+    .line 497
     const-string p1, "ready"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 490
+    .line 496
     const-string v6, "\ud83d\udd11"
 
     const/4 v11, 0x0
 
     invoke-direct/range {v4 .. v11}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addModuleRow(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;ZZ)V
 
-    .line 492
+    .line 498
     return-void
 .end method
 
 .method private buildUpdatesCard(Landroid/widget/LinearLayout;)V
     .registers 13
 
-    .line 633
+    .line 639
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->card(Landroid/content/Context;)I
 
     move-result v0
@@ -3729,7 +3789,7 @@
 
     move-result-object v4
 
-    .line 634
+    .line 640
     const-string p1, "app_updates"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3742,7 +3802,7 @@
 
     invoke-direct {p0, v4, v1, p1, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->addSectionHeader(Landroid/widget/LinearLayout;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Landroid/widget/LinearLayout;
 
-    .line 635
+    .line 641
     const-string p1, "app_updates_desc"
 
     invoke-direct {p0, p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -3763,27 +3823,27 @@
 
     invoke-direct/range {v3 .. v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->paragraph(Landroid/widget/LinearLayout;Ljava/lang/String;FIZI)Landroid/widget/TextView;
 
-    .line 637
+    .line 643
     new-instance p1, Landroid/widget/LinearLayout;
 
     invoke-direct {p1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 638
+    .line 644
     const/4 v0, 0x0
 
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 639
+    .line 645
     const/16 v1, 0x10
 
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 640
+    .line 646
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 641
+    .line 647
     new-instance v5, Ljava/lang/StringBuilder;
 
     invoke-direct {v5}, Ljava/lang/StringBuilder;-><init>()V
@@ -3818,26 +3878,26 @@
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 642
+    .line 648
     const/high16 v5, 0x41480000    # 12.5f
 
     const/4 v6, 0x2
 
     invoke-virtual {v3, v6, v5}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 643
+    .line 649
     sget-object v5, Landroid/graphics/Typeface;->DEFAULT_BOLD:Landroid/graphics/Typeface;
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 644
+    .line 650
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->accent(Landroid/content/Context;)I
 
     move-result v5
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 645
+    .line 651
     new-instance v5, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v7, -0x2
@@ -3846,47 +3906,47 @@
 
     invoke-direct {v5, v0, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 646
+    .line 652
     invoke-virtual {p1, v3, v5}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 647
+    .line 653
     new-instance v3, Landroid/widget/TextView;
 
     invoke-direct {v3, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
-    .line 648
+    .line 654
     const-string v5, "sakilkhan98/mahaan-token-support"
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 649
+    .line 655
     const/high16 v5, 0x41200000    # 10.0f
 
     invoke-virtual {v3, v6, v5}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 650
+    .line 656
     sget-object v5, Landroid/graphics/Typeface;->MONOSPACE:Landroid/graphics/Typeface;
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTypeface(Landroid/graphics/Typeface;)V
 
-    .line 651
+    .line 657
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textSecondary(Landroid/content/Context;)I
 
     move-result v5
 
     invoke-virtual {v3, v5}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 652
+    .line 658
     invoke-virtual {p1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;)V
 
-    .line 653
+    .line 659
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     const/4 v5, -0x1
 
     invoke-direct {v3, v5, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 654
+    .line 660
     const/16 v9, 0xb
 
     invoke-direct {p0, v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -3895,17 +3955,17 @@
 
     invoke-virtual {v3, v0, v10, v0, v0}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 655
+    .line 661
     invoke-virtual {v4, p1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 657
+    .line 663
     new-instance p1, Landroid/widget/TextView;
 
     invoke-direct {p1, p0}, Landroid/widget/TextView;-><init>(Landroid/content/Context;)V
 
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateStatus:Landroid/widget/TextView;
 
-    .line 658
+    .line 664
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateStatus:Landroid/widget/TextView;
 
     const-string v3, "update_idle"
@@ -3916,14 +3976,14 @@
 
     invoke-virtual {p1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 659
+    .line 665
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateStatus:Landroid/widget/TextView;
 
     const/high16 v3, 0x41380000    # 11.5f
 
     invoke-virtual {p1, v6, v3}, Landroid/widget/TextView;->setTextSize(IF)V
 
-    .line 660
+    .line 666
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateStatus:Landroid/widget/TextView;
 
     invoke-static {p0}, Lcom/mahaan/tokensupport/ui/UiTheme;->textSecondary(Landroid/content/Context;)I
@@ -3932,7 +3992,7 @@
 
     invoke-virtual {p1, v3}, Landroid/widget/TextView;->setTextColor(I)V
 
-    .line 661
+    .line 667
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateStatus:Landroid/widget/TextView;
 
     invoke-direct {p0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
@@ -3945,7 +4005,7 @@
 
     invoke-virtual {p1, v2, v3}, Landroid/widget/TextView;->setLineSpacing(FF)V
 
-    .line 662
+    .line 668
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateStatus:Landroid/widget/TextView;
 
     const/16 v2, 0x8
@@ -3956,7 +4016,7 @@
 
     invoke-virtual {p1, v0, v3, v0, v0}, Landroid/widget/TextView;->setPadding(IIII)V
 
-    .line 663
+    .line 669
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateStatus:Landroid/widget/TextView;
 
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
@@ -3965,18 +4025,18 @@
 
     invoke-virtual {v4, p1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 665
+    .line 671
     new-instance p1, Landroid/widget/LinearLayout;
 
     invoke-direct {p1, p0}, Landroid/widget/LinearLayout;-><init>(Landroid/content/Context;)V
 
-    .line 666
+    .line 672
     invoke-virtual {p1, v0}, Landroid/widget/LinearLayout;->setOrientation(I)V
 
-    .line 667
+    .line 673
     invoke-virtual {p1, v1}, Landroid/widget/LinearLayout;->setGravity(I)V
 
-    .line 669
+    .line 675
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -4013,22 +4073,22 @@
 
     move-result-object v1
 
-    .line 670
+    .line 676
     new-instance v3, Lcom/mahaan/tokensupport/premium/SettingsActivity$7;
 
     invoke-direct {v3, p0}, Lcom/mahaan/tokensupport/premium/SettingsActivity$7;-><init>(Lcom/mahaan/tokensupport/premium/SettingsActivity;)V
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 676
+    .line 682
     new-instance v3, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v3, v0, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 677
+    .line 683
     invoke-virtual {p1, v1, v3}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 679
+    .line 685
     const-string v1, "update_now"
 
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -4047,12 +4107,12 @@
 
     iput-object v1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateActionBtn:Landroid/widget/TextView;
 
-    .line 680
+    .line 686
     iget-object v1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateActionBtn:Landroid/widget/TextView;
 
     invoke-virtual {v1, v2}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 681
+    .line 687
     iget-object v1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateActionBtn:Landroid/widget/TextView;
 
     new-instance v3, Lcom/mahaan/tokensupport/premium/SettingsActivity$8;
@@ -4061,83 +4121,83 @@
 
     invoke-virtual {v1, v3}, Landroid/widget/TextView;->setOnClickListener(Landroid/view/View$OnClickListener;)V
 
-    .line 689
+    .line 695
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v0, v7, v8}, Landroid/widget/LinearLayout$LayoutParams;-><init>(IIF)V
 
-    .line 690
+    .line 696
     invoke-direct {p0, v2}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v2
 
     invoke-virtual {v1, v2, v0, v0, v0}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 691
+    .line 697
     iget-object v2, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateActionBtn:Landroid/widget/TextView;
 
     invoke-virtual {p1, v2, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 693
+    .line 699
     new-instance v1, Landroid/widget/LinearLayout$LayoutParams;
 
     invoke-direct {v1, v5, v7}, Landroid/widget/LinearLayout$LayoutParams;-><init>(II)V
 
-    .line 694
+    .line 700
     invoke-direct {p0, v9}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->dp(I)I
 
     move-result v2
 
     invoke-virtual {v1, v0, v2, v0, v0}, Landroid/widget/LinearLayout$LayoutParams;->setMargins(IIII)V
 
-    .line 695
+    .line 701
     invoke-virtual {v4, p1, v1}, Landroid/widget/LinearLayout;->addView(Landroid/view/View;Landroid/view/ViewGroup$LayoutParams;)V
 
-    .line 696
+    .line 702
     return-void
 .end method
 
 .method private checkUpdates(Z)V
     .registers 3
 
-    .line 699
+    .line 705
     iget-boolean p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateChecking:Z
 
     if-eqz p1, :cond_5
 
-    .line 700
+    .line 706
     return-void
 
-    .line 702
+    .line 708
     :cond_5
     const/4 p1, 0x1
 
     iput-boolean p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateChecking:Z
 
-    .line 703
+    .line 709
     const/4 p1, 0x0
 
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->pendingUpdate:Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;
 
-    .line 704
+    .line 710
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateActionBtn:Landroid/widget/TextView;
 
     if-eqz p1, :cond_16
 
-    .line 705
+    .line 711
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateActionBtn:Landroid/widget/TextView;
 
     const/16 v0, 0x8
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 707
+    .line 713
     :cond_16
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateStatus:Landroid/widget/TextView;
 
     if-eqz p1, :cond_25
 
-    .line 708
+    .line 714
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity;->updateStatus:Landroid/widget/TextView;
 
     const-string v0, "update_checking"
@@ -4148,7 +4208,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 710
+    .line 716
     :cond_25
     new-instance p1, Lcom/mahaan/tokensupport/premium/SettingsActivity$9;
 
@@ -4156,19 +4216,19 @@
 
     invoke-static {p0, p1}, Lcom/mahaan/tokensupport/premium/UpdateManager;->check(Landroid/content/Context;Lcom/mahaan/tokensupport/premium/UpdateManager$Callback;)V
 
-    .line 752
+    .line 758
     return-void
 .end method
 
 .method private confirmDeactivate()V
     .registers 4
 
-    .line 432
+    .line 438
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
     invoke-direct {v0, p0}, Landroid/app/AlertDialog$Builder;-><init>(Landroid/content/Context;)V
 
-    .line 433
+    .line 439
     const-string v1, "deactivate_title"
 
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -4179,7 +4239,7 @@
 
     move-result-object v0
 
-    .line 434
+    .line 440
     const-string v1, "deactivate_msg"
 
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -4190,7 +4250,7 @@
 
     move-result-object v0
 
-    .line 435
+    .line 441
     const-string v1, "deactivate"
 
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -4205,7 +4265,7 @@
 
     move-result-object v0
 
-    .line 442
+    .line 448
     const-string v1, "Cancel"
 
     invoke-direct {p0, v1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -4218,10 +4278,10 @@
 
     move-result-object v0
 
-    .line 443
+    .line 449
     invoke-virtual {v0}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
 
-    .line 444
+    .line 450
     return-void
 .end method
 
@@ -4365,7 +4425,7 @@
 .method private openTelegram()V
     .registers 4
 
-    .line 841
+    .line 847
     :try_start_0
     new-instance v0, Landroid/content/Intent;
 
@@ -4379,24 +4439,24 @@
 
     invoke-direct {v0, v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 842
+    .line 848
     const/high16 v1, 0x10000000
 
     invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 843
+    .line 849
     invoke-virtual {p0, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->startActivity(Landroid/content/Intent;)V
     :try_end_15
     .catchall {:try_start_0 .. :try_end_15} :catchall_16
 
-    .line 846
+    .line 852
     goto :goto_25
 
-    .line 844
+    .line 850
     :catchall_16
     move-exception v0
 
-    .line 845
+    .line 851
     const-string v0, "telegram_error"
 
     invoke-direct {p0, v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->tr(Ljava/lang/String;)Ljava/lang/String;
@@ -4411,7 +4471,7 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 847
+    .line 853
     :goto_25
     return-void
 .end method

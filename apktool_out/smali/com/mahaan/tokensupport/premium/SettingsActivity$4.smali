@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lcom/mahaan/tokensupport/premium/SettingsActivity;->buildPremiumPlanCard(Landroid/widget/LinearLayout;)V
+    value = Lcom/mahaan/tokensupport/premium/SettingsActivity;->buildPremiumPlanCardLegacy(Landroid/widget/LinearLayout;)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 409
+    .line 415
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,7 +46,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 412
+    .line 418
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     # getter for: Lcom/mahaan/tokensupport/premium/SettingsActivity;->keyInput:Landroid/widget/EditText;
@@ -93,7 +93,7 @@
     :goto_24
     const-string p1, ""
 
-    .line 413
+    .line 419
     :goto_26
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
@@ -101,13 +101,13 @@
 
     move-result p1
 
-    .line 416
+    .line 422
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
-    .line 413
+    .line 419
     if-eqz p1, :cond_46
 
-    .line 414
+    .line 420
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     const-string v1, "premium_unlocked"
@@ -125,14 +125,14 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 415
+    .line 421
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     invoke-virtual {p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->recreate()V
 
     goto :goto_67
 
-    .line 416
+    .line 422
     :cond_46
     # getter for: Lcom/mahaan/tokensupport/premium/SettingsActivity;->keyError:Landroid/widget/TextView;
     invoke-static {v0}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->access$300(Lcom/mahaan/tokensupport/premium/SettingsActivity;)Landroid/widget/TextView;
@@ -141,7 +141,7 @@
 
     if-eqz p1, :cond_67
 
-    .line 417
+    .line 423
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     # getter for: Lcom/mahaan/tokensupport/premium/SettingsActivity;->keyError:Landroid/widget/TextView;
@@ -160,7 +160,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 418
+    .line 424
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$4;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     # getter for: Lcom/mahaan/tokensupport/premium/SettingsActivity;->keyError:Landroid/widget/TextView;
@@ -172,7 +172,7 @@
 
     invoke-virtual {p1, v0}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 420
+    .line 426
     :cond_67
     :goto_67
     return-void

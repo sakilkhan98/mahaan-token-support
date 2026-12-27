@@ -24,7 +24,7 @@ import org.json.JSONObject;
 /**
  * GitHub Releases powered auto-updater.
  *
- * Feed: https://api.github.com/repos/<owner>/<repo>/releases/latest
+ * Feed: the repo releases/latest endpoint (see API_URL below).
  * Every push to the repo builds a fresh APK on GitHub Actions and publishes it
  * as a release; installed apps compare their version, download the APK and
  * hand it to the built-in installer.

@@ -66,6 +66,19 @@ jobs:
           VERSION: ${{ steps.ver.outputs.version }}
           VCODE: ${{ steps.ver.outputs.version_code }}
 
+      - name: Inject clone signer asset from secret
+        env:
+          KEYSTORE_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
+        run: |
+          set -euo pipefail
+          if [ -z "${KEYSTORE_B64:-}" ]; then
+            echo "Missing repository secret SIGNING_KEYSTORE_B64" >&2
+            exit 1
+          fi
+          mkdir -p apktool_out/assets
+          echo "$KEYSTORE_B64" | base64 -d > apktool_out/assets/mahaan_signer.p12
+          ls -lh apktool_out/assets/mahaan_signer.p12
+
       - name: Build unsigned APK
         run: |
           java -jar "$RUNNER_TEMP/apktool.jar" b apktool_out --use-aapt2 -o unsigned.apk
@@ -109,11 +122,11 @@ jobs:
             --title "Gmail Clone Patch -Token Support v${VERSION}" \
             --notes "### Gmail Clone Patch -Token Support v${VERSION}
 
-          Automatic premium build from commit \`${GITHUB_SHA::7}\` (run #${GITHUB_RUN_NUMBER}).
+          Automatic build from commit \`${GITHUB_SHA::7}\` (run #${GITHUB_RUN_NUMBER}).
 
-          - Premium key unlock, 3 languages (English / Hindi / Bangla)
-          - Dialogue Killer + Protection Compatibility
-          - In-app GitHub auto-update ready
+          - All features included, 3 languages (English / Hindi / Bangla)
+          - Dialogue Killer + Protection Compatibility on every patch
+          - In-app auto-update ready
 
-          Open the app → Settings → App Updates (or just launch the app while Premium is active) to install this update over the existing app. Your premium key and data stay safe." \
+          Open the app → Settings → App Updates to install this update over the existing app. Your data stays safe." \
             --latest

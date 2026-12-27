@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 820
+    .line 826
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$10;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,12 +46,12 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 823
+    .line 829
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/SettingsActivity$10;->this$0:Lcom/mahaan/tokensupport/premium/SettingsActivity;
 
     # invokes: Lcom/mahaan/tokensupport/premium/SettingsActivity;->openTelegram()V
     invoke-static {p1}, Lcom/mahaan/tokensupport/premium/SettingsActivity;->access$900(Lcom/mahaan/tokensupport/premium/SettingsActivity;)V
 
-    .line 824
+    .line 830
     return-void
 .end method

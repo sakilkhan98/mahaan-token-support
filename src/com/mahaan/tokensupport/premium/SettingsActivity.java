@@ -326,6 +326,12 @@ public class SettingsActivity extends Activity {
     /* ---------------- Premium plan card ---------------- */
 
     private void buildPremiumPlanCard(LinearLayout content) {
+        LinearLayout card = addCard(content, UiTheme.card(this), UiTheme.accent(this), 2);
+        addSectionHeader(card, "✓", tr("premium_plan"), tr("plan_active_chip"));
+        paragraph(card, tr("premium_unlocked_desc"), 12.0f, UiTheme.textSecondary(this), false, 8);
+    }
+
+    private void buildPremiumPlanCardLegacy(LinearLayout content) {
         final boolean unlocked = LicenseManager.isUnlocked(this);
         LinearLayout card = addCard(content, UiTheme.card(this),
                 unlocked ? UiTheme.accent(this) : UiTheme.amber(this), unlocked ? 2 : 1);
@@ -453,7 +459,7 @@ public class SettingsActivity extends Activity {
         top.setGravity(Gravity.CENTER_VERTICAL);
 
         TextView crown = new TextView(this);
-        crown.setText("👑");
+        crown.setText("✓");
         crown.setTextSize(2, 20.0f);
         crown.setGravity(Gravity.CENTER);
         crown.setIncludeFontPadding(false);
@@ -759,7 +765,7 @@ public class SettingsActivity extends Activity {
 
         TextView appName = paragraph(card, tr("app_name"), 16.0f, UiTheme.accent(this), true, 12);
         appName.setLetterSpacing(0.01f);
-        paragraph(card, "Premium Edition  ·  v" + PremiumUi.appVersion(this), 11.0f, UiTheme.textSecondary(this), false, 2);
+        paragraph(card, "Gmail Clone Patch -Token Support  ·  v" + PremiumUi.appVersion(this), 11.0f, UiTheme.textSecondary(this), false, 2);
         paragraph(card, tr("about_intro"), 12.0f, UiTheme.textPrimary(this), false, 9);
 
         paragraph(card, tr("about_features_title"), 12.5f, UiTheme.textPrimary(this), true, 12);
