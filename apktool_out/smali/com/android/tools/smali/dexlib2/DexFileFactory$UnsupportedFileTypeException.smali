@@ -1,0 +1,36 @@
+.class public Lcom/android/tools/smali/dexlib2/DexFileFactory$UnsupportedFileTypeException;
+.super Lcom/android/tools/smali/util/ExceptionWithContext;
+.source "SourceFile"
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingClass;
+    value = Lcom/android/tools/smali/dexlib2/DexFileFactory;
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x9
+    name = "UnsupportedFileTypeException"
+.end annotation
+
+
+# direct methods
+.method public varargs constructor <init>(Ljava/lang/String;[Ljava/lang/Object;)V
+    .locals 1
+
+    .line 323
+    invoke-static {p1, p2}, Ljava/lang/String;->format(Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/String;
+
+    move-result-object p1
+
+    const/4 p2, 0x0
+
+    new-array p2, p2, [Ljava/lang/Object;
+
+    const/4 v0, 0x0
+
+    .line 67
+    invoke-direct {p0, v0, p1, p2}, Lcom/android/tools/smali/util/ExceptionWithContext;-><init>(Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+
+    return-void
+.end method

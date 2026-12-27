@@ -1,0 +1,8 @@
+apktool_out/build/
+build/
+*.idsig
+*.keystore
+*.jks
+keystore.p12
+mahaan_signer.p12
+.DS_Store

@@ -1,0 +1,17 @@
+version: 3.0.3-dirty
+apkFileName: original.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 26
+  targetSdkVersion: 35
+versionInfo:
+  versionCode: 33
+  versionName: 17.1
+resourcesInfo:
+  packageId: 127
+doNotCompress:
+- arsc
+- png
+- assets/mahaan_signer.p12

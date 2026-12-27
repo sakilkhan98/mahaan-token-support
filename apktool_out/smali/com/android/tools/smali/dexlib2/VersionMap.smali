@@ -1,0 +1,371 @@
+.class public Lcom/android/tools/smali/dexlib2/VersionMap;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+
+# static fields
+.field public static final NO_VERSION:I = -0x1
+
+
+# direct methods
+.method public constructor <init>()V
+    .locals 0
+
+    .line 33
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+.method public static mapApiToArtVersion(I)I
+    .locals 1
+
+    const/16 v0, 0x13
+
+    if-ge p0, v0, :cond_0
+
+    const/4 p0, -0x1
+
+    return p0
+
+    :cond_0
+    packed-switch p0, :pswitch_data_0
+
+    const/16 p0, 0xfe
+
+    return p0
+
+    :pswitch_0
+    const/16 p0, 0xf4
+
+    return p0
+
+    :pswitch_1
+    const/16 p0, 0xe6
+
+    return p0
+
+    :pswitch_2
+    const/16 p0, 0xe1
+
+    return p0
+
+    :pswitch_3
+    const/16 p0, 0xc7
+
+    return p0
+
+    :pswitch_4
+    const/16 p0, 0xb7
+
+    return p0
+
+    :pswitch_5
+    const/16 p0, 0xaa
+
+    return p0
+
+    :pswitch_6
+    const/16 p0, 0x8a
+
+    return p0
+
+    :pswitch_7
+    const/16 p0, 0x83
+
+    return p0
+
+    :pswitch_8
+    const/16 p0, 0x7c
+
+    return p0
+
+    :pswitch_9
+    const/16 p0, 0x4f
+
+    return p0
+
+    :pswitch_a
+    const/16 p0, 0x40
+
+    return p0
+
+    :pswitch_b
+    const/16 p0, 0x2d
+
+    return p0
+
+    :pswitch_c
+    const/16 p0, 0x27
+
+    return p0
+
+    :pswitch_d
+    const/4 p0, 0x7
+
+    return p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x13
+        :pswitch_d
+        :pswitch_d
+        :pswitch_c
+        :pswitch_b
+        :pswitch_a
+        :pswitch_9
+        :pswitch_9
+        :pswitch_8
+        :pswitch_7
+        :pswitch_6
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public static mapApiToDexVersion(I)I
+    .locals 1
+
+    const/16 v0, 0x17
+
+    if-gt p0, v0, :cond_0
+
+    const/16 p0, 0x23
+
+    return p0
+
+    :cond_0
+    packed-switch p0, :pswitch_data_0
+
+    const/4 p0, -0x1
+
+    return p0
+
+    :pswitch_0
+    const/16 p0, 0x29
+
+    return p0
+
+    :pswitch_1
+    const/16 p0, 0x28
+
+    return p0
+
+    :pswitch_2
+    const/16 p0, 0x27
+
+    return p0
+
+    :pswitch_3
+    const/16 p0, 0x26
+
+    return p0
+
+    :pswitch_4
+    const/16 p0, 0x25
+
+    return p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x18
+        :pswitch_4
+        :pswitch_4
+        :pswitch_3
+        :pswitch_3
+        :pswitch_2
+        :pswitch_2
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_1
+        :pswitch_0
+    .end packed-switch
+.end method
+
+.method public static mapArtVersionToApi(I)I
+    .locals 1
+
+    const/16 v0, 0xf4
+
+    if-lt p0, v0, :cond_0
+
+    const/16 p0, 0x23
+
+    return p0
+
+    :cond_0
+    const/16 v0, 0xe6
+
+    if-lt p0, v0, :cond_1
+
+    const/16 p0, 0x22
+
+    return p0
+
+    :cond_1
+    const/16 v0, 0xe1
+
+    if-lt p0, v0, :cond_2
+
+    const/16 p0, 0x21
+
+    return p0
+
+    :cond_2
+    const/16 v0, 0xc7
+
+    if-lt p0, v0, :cond_3
+
+    const/16 p0, 0x20
+
+    return p0
+
+    :cond_3
+    const/16 v0, 0xb7
+
+    if-lt p0, v0, :cond_4
+
+    const/16 p0, 0x1e
+
+    return p0
+
+    :cond_4
+    const/16 v0, 0xaa
+
+    if-lt p0, v0, :cond_5
+
+    const/16 p0, 0x1d
+
+    return p0
+
+    :cond_5
+    const/16 v0, 0x8a
+
+    if-lt p0, v0, :cond_6
+
+    const/16 p0, 0x1c
+
+    return p0
+
+    :cond_6
+    const/16 v0, 0x83
+
+    if-lt p0, v0, :cond_7
+
+    const/16 p0, 0x1b
+
+    return p0
+
+    :cond_7
+    const/16 v0, 0x7c
+
+    if-lt p0, v0, :cond_8
+
+    const/16 p0, 0x1a
+
+    return p0
+
+    :cond_8
+    const/16 v0, 0x4f
+
+    if-lt p0, v0, :cond_9
+
+    const/16 p0, 0x18
+
+    return p0
+
+    :cond_9
+    const/16 v0, 0x40
+
+    if-lt p0, v0, :cond_a
+
+    const/16 p0, 0x17
+
+    return p0
+
+    :cond_a
+    const/16 v0, 0x2d
+
+    if-lt p0, v0, :cond_b
+
+    const/16 p0, 0x16
+
+    return p0
+
+    :cond_b
+    const/16 v0, 0x27
+
+    if-lt p0, v0, :cond_c
+
+    const/16 p0, 0x15
+
+    return p0
+
+    :cond_c
+    const/16 p0, 0x13
+
+    return p0
+.end method
+
+.method public static mapDexVersionToApi(I)I
+    .locals 0
+
+    packed-switch p0, :pswitch_data_0
+
+    :pswitch_0
+    const/4 p0, -0x1
+
+    return p0
+
+    :pswitch_1
+    const/16 p0, 0x23
+
+    return p0
+
+    :pswitch_2
+    const/16 p0, 0x22
+
+    return p0
+
+    :pswitch_3
+    const/16 p0, 0x1d
+
+    return p0
+
+    :pswitch_4
+    const/16 p0, 0x1b
+
+    return p0
+
+    :pswitch_5
+    const/16 p0, 0x19
+
+    return p0
+
+    :pswitch_6
+    const/16 p0, 0x17
+
+    return p0
+
+    nop
+
+    :pswitch_data_0
+    .packed-switch 0x23
+        :pswitch_6
+        :pswitch_0
+        :pswitch_5
+        :pswitch_4
+        :pswitch_3
+        :pswitch_2
+        :pswitch_1
+    .end packed-switch
+.end method

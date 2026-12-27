@@ -1,0 +1,61 @@
+.class public interface abstract Lcom/android/tools/smali/dexlib2/iface/Annotation;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lcom/android/tools/smali/dexlib2/iface/BasicAnnotation;
+.implements Ljava/lang/Comparable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "Ljava/lang/Object;",
+        "Lcom/android/tools/smali/dexlib2/iface/BasicAnnotation;",
+        "Ljava/lang/Comparable<",
+        "Lcom/android/tools/smali/dexlib2/iface/Annotation;",
+        ">;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract compareTo(Lcom/android/tools/smali/dexlib2/iface/Annotation;)I
+.end method
+
+.method public bridge synthetic compareTo(Ljava/lang/Object;)I
+    .locals 0
+
+    .line 40
+    check-cast p1, Lcom/android/tools/smali/dexlib2/iface/Annotation;
+
+    invoke-interface {p0, p1}, Lcom/android/tools/smali/dexlib2/iface/Annotation;->compareTo(Lcom/android/tools/smali/dexlib2/iface/Annotation;)I
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public abstract equals(Ljava/lang/Object;)Z
+.end method
+
+.method public abstract getElements()Ljava/util/Set;
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "()",
+            "Ljava/util/Set<",
+            "+",
+            "Lcom/android/tools/smali/dexlib2/iface/AnnotationElement;",
+            ">;"
+        }
+    .end annotation
+.end method
+
+.method public abstract getType()Ljava/lang/String;
+.end method
+
+.method public abstract getVisibility()I
+.end method
+
+.method public abstract hashCode()I
+.end method

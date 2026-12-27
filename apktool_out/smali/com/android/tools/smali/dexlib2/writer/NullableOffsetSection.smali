@@ -1,0 +1,29 @@
+.class public interface abstract Lcom/android/tools/smali/dexlib2/writer/NullableOffsetSection;
+.super Ljava/lang/Object;
+.source "SourceFile"
+
+# interfaces
+.implements Lcom/android/tools/smali/dexlib2/writer/OffsetSection;
+
+
+# annotations
+.annotation system Ldalvik/annotation/Signature;
+    value = {
+        "<Key:",
+        "Ljava/lang/Object;",
+        ">",
+        "Ljava/lang/Object;",
+        "Lcom/android/tools/smali/dexlib2/writer/OffsetSection<",
+        "TKey;>;"
+    }
+.end annotation
+
+
+# virtual methods
+.method public abstract getNullableItemOffset(Ljava/lang/Object;)I
+    .annotation system Ldalvik/annotation/Signature;
+        value = {
+            "(TKey;)I"
+        }
+    .end annotation
+.end method

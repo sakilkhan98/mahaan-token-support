@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:icon="@drawable/ic_shortcut_login" android:enabled="true" android:shortcutId="quick_login" android:shortcutShortLabel="@string/shortcut_login_short" android:shortcutLongLabel="@string/shortcut_login_long">
+        <intent android:targetPackage="com.mahaan.tokensupport" android:action="com.mahaan.tokensupport.ACTION_QUICK_LOGIN" android:targetClass="com.mahaan.tokensupport.MainActivity" />
+    </shortcut>
+    <shortcut android:icon="@drawable/ic_shortcut_open" android:enabled="true" android:shortcutId="quick_open" android:shortcutShortLabel="@string/shortcut_open_short" android:shortcutLongLabel="@string/shortcut_open_long">
+        <intent android:targetPackage="com.mahaan.tokensupport" android:action="com.mahaan.tokensupport.ACTION_QUICK_OPEN" android:targetClass="com.mahaan.tokensupport.MainActivity" />
+    </shortcut>
+</shortcuts>

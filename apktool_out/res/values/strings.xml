@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Gmail Clone Patch -Token Support</string>
+    <string name="shortcut_login_long">Login with Gmail</string>
+    <string name="shortcut_login_short">Login Gmail</string>
+    <string name="shortcut_open_long">Open Selected ShareChat</string>
+    <string name="shortcut_open_short">Open App</string>
+    <string name="tile_label">Gmail Clone Patch</string>
+</resources>
