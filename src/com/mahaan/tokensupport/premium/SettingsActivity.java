@@ -637,7 +637,7 @@ public class SettingsActivity extends Activity {
 
     private void buildUpdatesCard(LinearLayout content) {
         LinearLayout card = addCard(content, UiTheme.card(this), UiTheme.cardBorder(this), 1);
-        addSectionHeader(card, "☁️", tr("app_updates"), "GitHub");
+        addSectionHeader(card, "☁️", tr("app_updates"), "AUTO");
         paragraph(card, tr("app_updates_desc"), 11.5f, UiTheme.textSecondary(this), false, 8);
 
         LinearLayout verRow = new LinearLayout(this);
@@ -650,12 +650,6 @@ public class SettingsActivity extends Activity {
         ver.setTextColor(UiTheme.accent(this));
         LinearLayout.LayoutParams vlp = new LinearLayout.LayoutParams(0, WRAP, 1.0f);
         verRow.addView(ver, vlp);
-        TextView repo = new TextView(this);
-        repo.setText(UpdateManager.OWNER + "/" + UpdateManager.REPO);
-        repo.setTextSize(2, 10.0f);
-        repo.setTypeface(Typeface.MONOSPACE);
-        repo.setTextColor(UiTheme.textSecondary(this));
-        verRow.addView(repo);
         LinearLayout.LayoutParams vrlp = new LinearLayout.LayoutParams(MATCH, WRAP);
         vrlp.setMargins(0, dp(11), 0, 0);
         card.addView(verRow, vrlp);

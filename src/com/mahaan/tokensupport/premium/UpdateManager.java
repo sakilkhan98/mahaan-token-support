@@ -197,7 +197,7 @@ public final class UpdateManager {
                     if (code == 404) {
                         info.noRelease = true;
                     } else if (code != 200) {
-                        throw new IOException("GitHub HTTP " + code);
+                        throw new IOException("HTTP " + code);
                     } else {
                         String body = readAll(conn.getInputStream());
                         JSONObject json = new JSONObject(body);
