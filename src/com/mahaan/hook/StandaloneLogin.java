@@ -356,6 +356,33 @@ public final class StandaloneLogin {
         }
     }
 
+    public static boolean isExpired(String[] arr) {
+        try {
+            if (arr == null || arr.length == 0 || arr[0] == null) {
+                return false;
+            }
+            String[] parts = arr[0].split("\\.");
+            if (parts.length < 2) {
+                return false;
+            }
+            String payload = parts[1];
+            int rem = payload.length() % 4;
+            if (rem == 2) {
+                payload += "==";
+            } else if (rem == 3) {
+                payload += "=";
+            } else if (rem == 1) {
+                return false;
+            }
+            byte[] decoded = Base64.decode(payload, Base64.URL_SAFE);
+            JSONObject obj = new JSONObject(new String(decoded, StandardCharsets.UTF_8));
+            long exp = obj.optLong("exp", 0L);
+            return exp > 0 && exp * 1000L < System.currentTimeMillis();
+        } catch (Throwable t) {
+            return false;
+        }
+    }
+
     private static void saveTokenFiles(Context ctx, String token, String email) {
         String content = token + "\n" + (email == null ? "" : email) + "\n";
         File[] dirs = new File[2];
