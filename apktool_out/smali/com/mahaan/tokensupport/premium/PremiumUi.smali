@@ -15,7 +15,7 @@
     .end annotation
 .end field
 
-.field public static final PREMIUM_VERSION:Ljava/lang/String; = "17.1"
+.field public static final PREMIUM_VERSION:Ljava/lang/String; = "18.0"
 
 .field private static final TAG_BADGE:Ljava/lang/String; = "premium_header_badge"
 
@@ -78,7 +78,7 @@
     .registers 4
 
     .line 50
-    const-string v0, "17.1"
+    const-string v0, "18.0"
 
     if-nez p0, :cond_5
 

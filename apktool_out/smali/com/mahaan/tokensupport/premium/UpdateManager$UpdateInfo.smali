@@ -38,27 +38,27 @@
 .method public constructor <init>()V
     .registers 3
 
-    .line 41
+    .line 42
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 45
+    .line 46
     const-string v0, ""
 
     iput-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->version:Ljava/lang/String;
 
-    .line 46
+    .line 47
     iput-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->notes:Ljava/lang/String;
 
-    .line 47
+    .line 48
     iput-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->apkUrl:Ljava/lang/String;
 
-    .line 48
+    .line 49
     iput-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->htmlUrl:Ljava/lang/String;
 
-    .line 49
+    .line 50
     iput-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->errorMessage:Ljava/lang/String;
 
-    .line 50
+    .line 51
     const-wide/16 v0, 0x0
 
     iput-wide v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->apkSize:J

@@ -33,7 +33,7 @@
         }
     .end annotation
 
-    .line 413
+    .line 427
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$3$1;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$3;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -46,12 +46,12 @@
 .method public onCancel(Landroid/content/DialogInterface;)V
     .registers 2
 
-    .line 416
+    .line 430
     const/4 p1, 0x0
 
     # setter for: Lcom/mahaan/tokensupport/premium/UpdateManager;->autoPromptShowing:Z
     invoke-static {p1}, Lcom/mahaan/tokensupport/premium/UpdateManager;->access$402(Z)Z
 
-    .line 417
+    .line 431
     return-void
 .end method

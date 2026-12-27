@@ -47,7 +47,7 @@
         }
     .end annotation
 
-    .line 349
+    .line 350
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
 
     iput-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->val$e:Ljava/lang/String;
@@ -64,7 +64,7 @@
 .method public run()V
     .registers 5
 
-    .line 352
+    .line 353
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->val$e:Ljava/lang/String;
 
     const/4 v1, 0x0
@@ -77,7 +77,7 @@
 
     goto :goto_43
 
-    .line 359
+    .line 360
     :cond_a
     :try_start_a
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
@@ -86,7 +86,7 @@
 
     invoke-static {v0}, Lcom/mahaan/tokensupport/service/PackageInstallHelper;->onActivityResumed(Landroid/app/Activity;)V
 
-    .line 360
+    .line 361
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
 
     iget-object v0, v0, Lcom/mahaan/tokensupport/premium/UpdateManager$2;->val$activity:Landroid/app/Activity;
@@ -97,14 +97,14 @@
 
     invoke-static {v0, v2, v3}, Lcom/mahaan/tokensupport/service/PackageInstallHelper;->installApkOrBundle(Landroid/content/Context;Ljava/io/File;Ljava/lang/String;)Z
 
-    .line 361
+    .line 362
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
 
     iget-object v0, v0, Lcom/mahaan/tokensupport/premium/UpdateManager$2;->val$cb:Lcom/mahaan/tokensupport/premium/UpdateManager$DownloadCallback;
 
     if-eqz v0, :cond_2b
 
-    .line 362
+    .line 363
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
 
     iget-object v0, v0, Lcom/mahaan/tokensupport/premium/UpdateManager$2;->val$cb:Lcom/mahaan/tokensupport/premium/UpdateManager$DownloadCallback;
@@ -115,22 +115,22 @@
     :try_end_2b
     .catchall {:try_start_a .. :try_end_2b} :catchall_2c
 
-    .line 368
+    .line 369
     :cond_2b
     goto :goto_42
 
-    .line 364
+    .line 365
     :catchall_2c
     move-exception v0
 
-    .line 365
+    .line 366
     iget-object v2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
 
     iget-object v2, v2, Lcom/mahaan/tokensupport/premium/UpdateManager$2;->val$cb:Lcom/mahaan/tokensupport/premium/UpdateManager$DownloadCallback;
 
     if-eqz v2, :cond_42
 
-    .line 366
+    .line 367
     iget-object v2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
 
     iget-object v2, v2, Lcom/mahaan/tokensupport/premium/UpdateManager$2;->val$cb:Lcom/mahaan/tokensupport/premium/UpdateManager$DownloadCallback;
@@ -145,12 +145,12 @@
 
     invoke-interface {v2, v1, v0}, Lcom/mahaan/tokensupport/premium/UpdateManager$DownloadCallback;->onDone(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 369
+    .line 370
     :cond_42
     :goto_42
     return-void
 
-    .line 353
+    .line 354
     :cond_43
     :goto_43
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
@@ -159,7 +159,7 @@
 
     if-eqz v0, :cond_59
 
-    .line 354
+    .line 355
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$2;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
 
     iget-object v0, v0, Lcom/mahaan/tokensupport/premium/UpdateManager$2;->val$cb:Lcom/mahaan/tokensupport/premium/UpdateManager$DownloadCallback;
@@ -178,7 +178,7 @@
     :goto_56
     invoke-interface {v0, v1, v2}, Lcom/mahaan/tokensupport/premium/UpdateManager$DownloadCallback;->onDone(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 356
+    .line 357
     :cond_59
     return-void
 .end method

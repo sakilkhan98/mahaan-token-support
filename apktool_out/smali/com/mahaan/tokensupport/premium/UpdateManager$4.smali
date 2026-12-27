@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 454
+    .line 494
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$statusView:Landroid/widget/TextView;
 
     iput-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$activity:Landroid/app/Activity;
@@ -51,29 +51,29 @@
 .method public onDone(Ljava/io/File;Ljava/lang/String;)V
     .registers 8
 
-    .line 464
+    .line 504
     const/high16 p1, 0x3f800000    # 1.0f
 
     const/4 v0, 0x1
 
     if-eqz p2, :cond_6c
 
-    .line 465
+    .line 505
     iget-object v1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$actionButton:Landroid/widget/TextView;
 
     if-eqz v1, :cond_13
 
-    .line 466
+    .line 506
     iget-object v1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$actionButton:Landroid/widget/TextView;
 
     invoke-virtual {v1, v0}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 467
+    .line 507
     iget-object v1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$actionButton:Landroid/widget/TextView;
 
     invoke-virtual {v1, p1}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 469
+    .line 509
     :cond_13
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$statusView:Landroid/widget/TextView;
 
@@ -83,7 +83,7 @@
 
     if-eqz p1, :cond_3b
 
-    .line 470
+    .line 510
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$statusView:Landroid/widget/TextView;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -114,7 +114,7 @@
 
     invoke-virtual {p1, v3}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 472
+    .line 512
     :cond_3b
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$activity:Landroid/app/Activity;
 
@@ -128,7 +128,7 @@
 
     if-nez p1, :cond_6b
 
-    .line 473
+    .line 513
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$activity:Landroid/app/Activity;
 
     new-instance v3, Ljava/lang/StringBuilder;
@@ -163,11 +163,11 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 475
+    .line 515
     :cond_6b
     return-void
 
-    .line 477
+    .line 517
     :cond_6c
     iget-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$statusView:Landroid/widget/TextView;
 
@@ -175,7 +175,7 @@
 
     if-eqz p2, :cond_7d
 
-    .line 478
+    .line 518
     iget-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$statusView:Landroid/widget/TextView;
 
     iget-object v2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$activity:Landroid/app/Activity;
@@ -186,23 +186,23 @@
 
     invoke-virtual {p2, v2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 480
+    .line 520
     :cond_7d
     iget-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$actionButton:Landroid/widget/TextView;
 
     if-eqz p2, :cond_98
 
-    .line 481
+    .line 521
     iget-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$actionButton:Landroid/widget/TextView;
 
     invoke-virtual {p2, v0}, Landroid/widget/TextView;->setEnabled(Z)V
 
-    .line 482
+    .line 522
     iget-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$actionButton:Landroid/widget/TextView;
 
     invoke-virtual {p2, p1}, Landroid/widget/TextView;->setAlpha(F)V
 
-    .line 483
+    .line 523
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$actionButton:Landroid/widget/TextView;
 
     iget-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$activity:Landroid/app/Activity;
@@ -215,7 +215,7 @@
 
     invoke-virtual {p1, p2}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 485
+    .line 525
     :cond_98
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$activity:Landroid/app/Activity;
 
@@ -229,7 +229,7 @@
 
     if-nez p1, :cond_b3
 
-    .line 486
+    .line 526
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$activity:Landroid/app/Activity;
 
     iget-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$activity:Landroid/app/Activity;
@@ -244,7 +244,7 @@
 
     invoke-virtual {p1}, Landroid/widget/Toast;->show()V
 
-    .line 488
+    .line 528
     :cond_b3
     return-void
 .end method
@@ -252,14 +252,14 @@
 .method public onProgress(IJJ)V
     .registers 6
 
-    .line 457
+    .line 497
     iget-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$statusView:Landroid/widget/TextView;
 
     if-eqz p2, :cond_30
 
     if-ltz p1, :cond_30
 
-    .line 458
+    .line 498
     iget-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$4;->val$statusView:Landroid/widget/TextView;
 
     new-instance p3, Ljava/lang/StringBuilder;
@@ -300,7 +300,7 @@
 
     invoke-virtual {p2, p1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 460
+    .line 500
     :cond_30
     return-void
 .end method

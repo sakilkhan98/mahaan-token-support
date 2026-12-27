@@ -51,7 +51,7 @@
         }
     .end annotation
 
-    .line 311
+    .line 312
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$1;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
 
     iput p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$1;->val$fp:I
@@ -70,7 +70,7 @@
 .method public run()V
     .registers 8
 
-    .line 315
+    .line 316
     :try_start_0
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$2$1;->this$0:Lcom/mahaan/tokensupport/premium/UpdateManager$2;
 
@@ -86,14 +86,14 @@
     :try_end_d
     .catchall {:try_start_0 .. :try_end_d} :catchall_e
 
-    .line 317
+    .line 318
     goto :goto_f
 
-    .line 316
+    .line 317
     :catchall_e
     move-exception v0
 
-    .line 318
+    .line 319
     :goto_f
     return-void
 .end method

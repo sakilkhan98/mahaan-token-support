@@ -34,8 +34,9 @@ public final class UpdateManager {
     public static final String REPO = "mahaan-token-support";
     private static final String API_URL = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases/latest";
     private static final long AUTO_CHECK_INTERVAL_MS = 6L * 60L * 60L * 1000L;
+    private static final String PREF_LAST_CHECK_MS = "update_last_auto_check";
+    private static final String PREF_LAST_CHECK_VERSION = "update_last_auto_check_version";
     private static final Handler MAIN = new Handler(Looper.getMainLooper());
-    private static long lastAutoCheckMs = 0L;
     private static boolean autoPromptShowing = false;
 
     public static final class UpdateInfo {
@@ -378,10 +379,23 @@ public final class UpdateManager {
             return;
         }
         long now = System.currentTimeMillis();
-        if (lastAutoCheckMs != 0L && now - lastAutoCheckMs < AUTO_CHECK_INTERVAL_MS) {
-            return;
+        try {
+            android.content.SharedPreferences sp = LanguageManager.prefs(activity);
+            String current = currentVersion(activity);
+            long last = sp.getLong(PREF_LAST_CHECK_MS, 0L);
+            if (!current.equals(sp.getString(PREF_LAST_CHECK_VERSION, ""))) {
+                // Freshly installed / updated build: check again on first launch.
+                last = 0L;
+            }
+            if (last != 0L && now - last < AUTO_CHECK_INTERVAL_MS) {
+                return;
+            }
+            sp.edit()
+                    .putLong(PREF_LAST_CHECK_MS, now)
+                    .putString(PREF_LAST_CHECK_VERSION, current)
+                    .apply();
+        } catch (Throwable ignored) {
         }
-        lastAutoCheckMs = now;
         final Activity act = activity;
         check(act, new Callback() {
             @Override
@@ -428,9 +442,35 @@ public final class UpdateManager {
         if (notes == null) {
             return "";
         }
-        String n = notes.replace("\r\n", "\n").trim();
+        String[] lines = notes.replace("\r\n", "\n").replace('\r', '\n').split("\n");
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < lines.length; i++) {
+            String line = lines[i].trim();
+            while (line.startsWith("#")) {
+                line = line.substring(1).trim();
+            }
+            if (line.startsWith("- ") || line.startsWith("* ")) {
+                line = "•  " + line.substring(2).trim();
+            }
+            line = line.replace("**", "").replace("`", "").replace("__", "").trim();
+            if (line.length() == 0) {
+                if (sb.length() > 0 && !sb.toString().endsWith("\n\n")) {
+                    sb.append('\n');
+                }
+                continue;
+            }
+            if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '\n') {
+                sb.append('\n');
+            }
+            sb.append(line).append('\n');
+        }
+        String n = sb.toString().trim();
         if (n.length() > max) {
-            n = n.substring(0, max) + "…";
+            int cut = n.lastIndexOf('\n', max);
+            if (cut < max * 2 / 3) {
+                cut = max;
+            }
+            n = n.substring(0, cut).trim() + "…";
         }
         return n;
     }

@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 188
+    .line 189
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$1;->val$current:Ljava/lang/String;
 
     iput-object p2, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$1;->val$cb:Lcom/mahaan/tokensupport/premium/UpdateManager$Callback;
@@ -47,17 +47,17 @@
 .method public run()V
     .registers 16
 
-    .line 191
+    .line 192
     const-string v0, ""
 
     new-instance v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;
 
     invoke-direct {v1}, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;-><init>()V
 
-    .line 192
+    .line 193
     nop
 
-    .line 194
+    .line 195
     const/4 v2, 0x1
 
     const/4 v3, 0x0
@@ -72,28 +72,28 @@
 
     move-result-object v3
 
-    .line 195
+    .line 196
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v4
 
-    .line 196
+    .line 197
     const/16 v5, 0x194
 
     if-ne v4, v5, :cond_1e
 
-    .line 197
+    .line 198
     iput-boolean v2, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->noRelease:Z
 
     goto/16 :goto_dc
 
-    .line 198
+    .line 199
     :cond_1e
     const/16 v5, 0xc8
 
     if-ne v4, v5, :cond_df
 
-    .line 201
+    .line 202
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v4
@@ -103,12 +103,12 @@
 
     move-result-object v4
 
-    .line 202
+    .line 203
     new-instance v5, Lorg/json/JSONObject;
 
     invoke-direct {v5, v4}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    .line 203
+    .line 204
     const-string v4, "tag_name"
 
     invoke-virtual {v5, v4, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -117,7 +117,7 @@
 
     iput-object v4, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->version:Ljava/lang/String;
 
-    .line 204
+    .line 205
     const-string v4, "body"
 
     invoke-virtual {v5, v4, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -126,7 +126,7 @@
 
     iput-object v4, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->notes:Ljava/lang/String;
 
-    .line 205
+    .line 206
     const-string v4, "html_url"
 
     invoke-virtual {v5, v4, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
@@ -135,22 +135,22 @@
 
     iput-object v4, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->htmlUrl:Ljava/lang/String;
 
-    .line 206
+    .line 207
     const-string v4, "assets"
 
     invoke-virtual {v5, v4}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v4
 
-    .line 207
+    .line 208
     const/4 v5, 0x0
 
     if-eqz v4, :cond_bf
 
-    .line 208
+    .line 209
     nop
 
-    .line 209
+    .line 210
     move-object v7, v0
 
     move v6, v5
@@ -162,33 +162,33 @@
 
     if-ge v6, v8, :cond_b5
 
-    .line 210
+    .line 211
     invoke-virtual {v4, v6}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v8
 
-    .line 211
+    .line 212
     const-string v9, "name"
 
     invoke-virtual {v8, v9, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 212
+    .line 213
     const-string v10, "browser_download_url"
 
     invoke-virtual {v8, v10, v0}, Lorg/json/JSONObject;->optString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v10
 
-    .line 213
+    .line 214
     sget-object v11, Ljava/util/Locale;->US:Ljava/util/Locale;
 
     invoke-virtual {v9, v11}, Ljava/lang/String;->toLowerCase(Ljava/util/Locale;)Ljava/lang/String;
 
     move-result-object v9
 
-    .line 214
+    .line 215
     const-string v11, ".apk"
 
     invoke-virtual {v9, v11}, Ljava/lang/String;->endsWith(Ljava/lang/String;)Z
@@ -203,7 +203,7 @@
 
     if-lez v11, :cond_b2
 
-    .line 215
+    .line 216
     const-string v11, "tokensupport"
 
     invoke-virtual {v9, v11}, Ljava/lang/String;->contains(Ljava/lang/CharSequence;)Z
@@ -237,7 +237,7 @@
 
     goto :goto_a9
 
-    .line 220
+    .line 221
     :cond_9a
     invoke-virtual {v7}, Ljava/lang/String;->length()I
 
@@ -245,10 +245,10 @@
 
     if-nez v9, :cond_b2
 
-    .line 221
+    .line 222
     nop
 
-    .line 222
+    .line 223
     invoke-virtual {v8, v14, v12, v13}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
 
     move-result-wide v7
@@ -259,29 +259,29 @@
 
     goto :goto_b2
 
-    .line 216
+    .line 217
     :cond_a9
     :goto_a9
     iput-object v10, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->apkUrl:Ljava/lang/String;
 
-    .line 217
+    .line 218
     invoke-virtual {v8, v14, v12, v13}, Lorg/json/JSONObject;->optLong(Ljava/lang/String;J)J
 
     move-result-wide v8
 
     iput-wide v8, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->apkSize:J
 
-    .line 218
+    .line 219
     goto :goto_b5
 
-    .line 209
+    .line 210
     :cond_b2
     :goto_b2
     add-int/lit8 v6, v6, 0x1
 
     goto :goto_53
 
-    .line 226
+    .line 227
     :cond_b5
     :goto_b5
     iget-object v0, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->apkUrl:Ljava/lang/String;
@@ -292,10 +292,10 @@
 
     if-nez v0, :cond_bf
 
-    .line 227
+    .line 228
     iput-object v7, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->apkUrl:Ljava/lang/String;
 
-    .line 230
+    .line 231
     :cond_bf
     iget-object v0, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->version:Ljava/lang/String;
 
@@ -328,14 +328,14 @@
     :cond_da
     iput-boolean v5, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->available:Z
 
-    .line 236
+    .line 237
     :goto_dc
     if-eqz v3, :cond_10a
 
-    .line 237
+    .line 238
     goto :goto_107
 
-    .line 199
+    .line 200
     :cond_df
     new-instance v0, Ljava/io/IOException;
 
@@ -363,15 +363,15 @@
     :try_end_f8
     .catchall {:try_start_89 .. :try_end_f8} :catchall_f8
 
-    .line 232
+    .line 233
     :catchall_f8
     move-exception v0
 
-    .line 233
+    .line 234
     :try_start_f9
     iput-boolean v2, v1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->error:Z
 
-    .line 234
+    .line 235
     invoke-virtual {v0}, Ljava/lang/Throwable;->getMessage()Ljava/lang/String;
 
     move-result-object v0
@@ -384,14 +384,14 @@
     :try_end_105
     .catchall {:try_start_f9 .. :try_end_105} :catchall_117
 
-    .line 236
+    .line 237
     if-eqz v3, :cond_10a
 
-    .line 237
+    .line 238
     :goto_107
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 240
+    .line 241
     :cond_10a
     # getter for: Lcom/mahaan/tokensupport/premium/UpdateManager;->MAIN:Landroid/os/Handler;
     invoke-static {}, Lcom/mahaan/tokensupport/premium/UpdateManager;->access$200()Landroid/os/Handler;
@@ -404,19 +404,19 @@
 
     invoke-virtual {v0, v2}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 251
+    .line 252
     return-void
 
-    .line 236
+    .line 237
     :catchall_117
     move-exception v0
 
     if-eqz v3, :cond_11d
 
-    .line 237
+    .line 238
     invoke-virtual {v3}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 239
+    .line 240
     :cond_11d
     throw v0
 .end method

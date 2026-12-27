@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 386
+    .line 400
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/UpdateManager$3;->val$act:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onResult(Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;)V
     .registers 6
 
-    .line 389
+    .line 403
     if-eqz p1, :cond_c1
 
     iget-boolean v0, p1, Lcom/mahaan/tokensupport/premium/UpdateManager$UpdateInfo;->error:Z
@@ -64,7 +64,7 @@
 
     goto/16 :goto_c1
 
-    .line 392
+    .line 406
     :cond_14
     # getter for: Lcom/mahaan/tokensupport/premium/UpdateManager;->autoPromptShowing:Z
     invoke-static {}, Lcom/mahaan/tokensupport/premium/UpdateManager;->access$400()Z
@@ -91,14 +91,14 @@
 
     goto/16 :goto_c0
 
-    .line 395
+    .line 409
     :cond_2c
     const/4 v0, 0x1
 
     # setter for: Lcom/mahaan/tokensupport/premium/UpdateManager;->autoPromptShowing:Z
     invoke-static {v0}, Lcom/mahaan/tokensupport/premium/UpdateManager;->access$402(Z)Z
 
-    .line 397
+    .line 411
     :try_start_30
     new-instance v0, Landroid/app/AlertDialog$Builder;
 
@@ -114,7 +114,7 @@
 
     const-string v3, "update_available_title"
 
-    .line 398
+    .line 412
     invoke-static {v2, v3}, Lcom/mahaan/tokensupport/premium/LanguageManager;->tr(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -155,7 +155,7 @@
 
     const-string v3, "update_available_msg"
 
-    .line 399
+    .line 413
     invoke-static {v2, v3}, Lcom/mahaan/tokensupport/premium/LanguageManager;->tr(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v2
@@ -194,7 +194,7 @@
 
     const-string v2, "update_now"
 
-    .line 400
+    .line 414
     invoke-static {v1, v2}, Lcom/mahaan/tokensupport/premium/LanguageManager;->tr(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v1
@@ -211,7 +211,7 @@
 
     const-string v1, "later"
 
-    .line 407
+    .line 421
     invoke-static {v0, v1}, Lcom/mahaan/tokensupport/premium/LanguageManager;->tr(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -228,39 +228,39 @@
 
     invoke-direct {v0, p0}, Lcom/mahaan/tokensupport/premium/UpdateManager$3$1;-><init>(Lcom/mahaan/tokensupport/premium/UpdateManager$3;)V
 
-    .line 413
+    .line 427
     invoke-virtual {p1, v0}, Landroid/app/AlertDialog$Builder;->setOnCancelListener(Landroid/content/DialogInterface$OnCancelListener;)Landroid/app/AlertDialog$Builder;
 
     move-result-object p1
 
-    .line 419
+    .line 433
     invoke-virtual {p1}, Landroid/app/AlertDialog$Builder;->show()Landroid/app/AlertDialog;
     :try_end_b9
     .catchall {:try_start_30 .. :try_end_b9} :catchall_ba
 
-    .line 422
+    .line 436
     goto :goto_bf
 
-    .line 420
+    .line 434
     :catchall_ba
     move-exception p1
 
-    .line 421
+    .line 435
     const/4 p1, 0x0
 
     # setter for: Lcom/mahaan/tokensupport/premium/UpdateManager;->autoPromptShowing:Z
     invoke-static {p1}, Lcom/mahaan/tokensupport/premium/UpdateManager;->access$402(Z)Z
 
-    .line 423
+    .line 437
     :goto_bf
     return-void
 
-    .line 393
+    .line 407
     :cond_c0
     :goto_c0
     return-void
 
-    .line 390
+    .line 404
     :cond_c1
     :goto_c1
     return-void

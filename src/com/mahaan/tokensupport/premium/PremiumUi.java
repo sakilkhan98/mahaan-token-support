@@ -30,7 +30,7 @@ import java.util.WeakHashMap;
  * language translation and the premium license-key gate.
  */
 public final class PremiumUi {
-    public static final String PREMIUM_VERSION = "17.1";
+    public static final String PREMIUM_VERSION = "18.0";
     private static final String TAG_SETTINGS_BTN = "premium_settings_btn";
     private static final String TAG_BADGE = "premium_header_badge";
     private static final String TAG_GATE = "premium_lock_overlay";
