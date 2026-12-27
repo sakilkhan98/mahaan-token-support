@@ -1,0 +1,410 @@
+package com.mahaan.hook;
+
+import android.content.Context;
+import android.content.Intent;
+import android.net.Uri;
+import android.util.Base64;
+import android.util.Log;
+import java.io.ByteArrayOutputStream;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.net.SocketTimeoutException;
+import java.net.URLDecoder;
+import java.nio.charset.StandardCharsets;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import org.json.JSONObject;
+
+/**
+ * Standalone on-device Gmail sign-in for patched clones.
+ *
+ * When a patched clone runs on a phone WITHOUT the patcher app (so the
+ * shared token provider is unavailable) and no saved token file exists,
+ * this opens the Google OAuth page in the browser on that same phone.
+ * Google redirects back to the same localhost address the patcher app
+ * uses, a tiny local server inside the clone captures the id_token,
+ * saves it as web_google_token.txt (the file MahaanHook already reads),
+ * and the clone finishes sign-in with the user's own Gmail.
+ *
+ * Fail-safe: every error path returns null quickly (or after a bounded
+ * wait) and the caller falls back to the previous behaviour. Nothing
+ * here can crash the clone app.
+ */
+public final class StandaloneLogin {
+    private static final String TAG = "MahaanStandalone";
+    private static final int PORT = 43213;
+    private static final long TIMEOUT_MS = 150000L;
+    private static final long COOLDOWN_MS = 120000L;
+
+    private static volatile boolean capturing;
+    private static volatile long lastFailAt;
+    private static volatile CountDownLatch latch;
+    private static volatile String capToken;
+    private static volatile String capEmail;
+    private static volatile ServerSocket server;
+
+    private StandaloneLogin() {
+    }
+
+    public static String[] ensure(Context ctx, String clientId) {
+        boolean owner = false;
+        CountDownLatch myLatch;
+        Context appCtx;
+        try {
+            if (ctx == null || clientId == null || clientId.trim().isEmpty()) {
+                return null;
+            }
+            clientId = clientId.trim();
+            appCtx = ctx.getApplicationContext();
+            if (appCtx == null) {
+                appCtx = ctx;
+            }
+            synchronized (StandaloneLogin.class) {
+                if (capToken != null) {
+                    return new String[] { capToken, capEmail };
+                }
+                if (capturing) {
+                    myLatch = latch;
+                } else {
+                    long now = System.currentTimeMillis();
+                    if (lastFailAt > 0 && now - lastFailAt < COOLDOWN_MS) {
+                        return null;
+                    }
+                    capturing = true;
+                    owner = true;
+                    capToken = null;
+                    capEmail = null;
+                    latch = new CountDownLatch(1);
+                    myLatch = latch;
+                }
+            }
+            if (owner) {
+                startCapture(appCtx, clientId, myLatch);
+            }
+            try {
+                myLatch.await(TIMEOUT_MS + 20000L, TimeUnit.MILLISECONDS);
+            } catch (Throwable ignored) {
+            }
+            String[] result = capToken != null ? new String[] { capToken, capEmail } : null;
+            if (owner) {
+                stopServer();
+                synchronized (StandaloneLogin.class) {
+                    capturing = false;
+                    if (result == null) {
+                        lastFailAt = System.currentTimeMillis();
+                    }
+                }
+            }
+            return result;
+        } catch (Throwable t) {
+            stopServer();
+            if (owner) {
+                synchronized (StandaloneLogin.class) {
+                    capturing = false;
+                    lastFailAt = System.currentTimeMillis();
+                }
+            }
+            return null;
+        }
+    }
+
+    private static void startCapture(final Context ctx, final String clientId, final CountDownLatch done) {
+        Thread t = new Thread(new Runnable() {
+            @Override
+            public void run() {
+                serve(ctx, done);
+            }
+        });
+        t.setDaemon(true);
+        t.start();
+        try {
+            Thread.sleep(250L);
+        } catch (Throwable ignored) {
+        }
+        try {
+            String url = "https://accounts.google.com/o/oauth2/v2/auth?client_id="
+                    + Uri.encode(clientId)
+                    + "&redirect_uri=" + Uri.encode("http://localhost:43213")
+                    + "&response_type=" + Uri.encode("id_token token")
+                    + "&scope=" + Uri.encode("openid email profile")
+                    + "&nonce=mahaan" + System.currentTimeMillis()
+                    + "&prompt=select_account";
+            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
+            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+            ctx.startActivity(intent);
+        } catch (Throwable e) {
+            Log.w(TAG, "could not open browser: " + e);
+            stopServer();
+            done.countDown();
+        }
+    }
+
+    private static void serve(Context ctx, CountDownLatch done) {
+        ServerSocket ss = null;
+        try {
+            ss = new ServerSocket();
+            ss.setReuseAddress(true);
+            ss.bind(new InetSocketAddress("127.0.0.1", PORT));
+            ss.setSoTimeout(3000);
+            server = ss;
+            long deadline = System.currentTimeMillis() + TIMEOUT_MS;
+            while (System.currentTimeMillis() < deadline && capToken == null) {
+                Socket sock;
+                try {
+                    sock = ss.accept();
+                } catch (SocketTimeoutException timeout) {
+                    continue;
+                }
+                try {
+                    handle(ctx, sock, done);
+                } catch (Throwable ignored) {
+                } finally {
+                    try {
+                        sock.close();
+                    } catch (Throwable ignored) {
+                    }
+                }
+                if (capToken != null) {
+                    break;
+                }
+            }
+        } catch (Throwable e) {
+            Log.w(TAG, "capture server stopped: " + e);
+        } finally {
+            try {
+                if (ss != null) {
+                    ss.close();
+                }
+            } catch (Throwable ignored) {
+            }
+            if (server == ss) {
+                server = null;
+            }
+            done.countDown();
+        }
+    }
+
+    private static void handle(Context ctx, Socket sock, CountDownLatch done) throws Exception {
+        InputStream in = sock.getInputStream();
+        ByteArrayOutputStream headBuf = new ByteArrayOutputStream();
+        int state = 0;
+        int b;
+        byte[] one = new byte[1];
+        while ((b = readOne(in, one)) != -1) {
+            headBuf.write(one[0]);
+            if (state == 0 && b == '\r') state = 1;
+            else if (state == 1 && b == '\n') state = 2;
+            else if (state == 2 && b == '\r') state = 3;
+            else if (state == 3 && b == '\n') break;
+            else state = 0;
+            if (headBuf.size() > 65536) break;
+        }
+        String head = new String(headBuf.toByteArray(), StandardCharsets.ISO_8859_1);
+        String firstLine = head;
+        int nl = firstLine.indexOf('\n');
+        if (nl >= 0) {
+            firstLine = firstLine.substring(0, nl);
+        }
+        firstLine = firstLine.trim();
+        String method = "";
+        String path = "";
+        String[] parts = firstLine.split(" ");
+        if (parts.length >= 2) {
+            method = parts[0].trim().toUpperCase();
+            path = parts[1].trim();
+        }
+        int contentLength = 0;
+        String lower = head.toLowerCase();
+        int ci = lower.indexOf("content-length:");
+        if (ci >= 0) {
+            int start = ci + "content-length:".length();
+            int end = lower.indexOf('\n', start);
+            if (end > start) {
+                try {
+                    contentLength = Integer.parseInt(lower.substring(start, end).trim());
+                } catch (Throwable ignored) {
+                }
+            }
+        }
+        String body = "";
+        if (contentLength > 0 && contentLength < 1048576) {
+            byte[] buf = new byte[contentLength];
+            int off = 0;
+            while (off < contentLength) {
+                int r = in.read(buf, off, contentLength - off);
+                if (r < 0) break;
+                off += r;
+            }
+            body = new String(buf, 0, off, StandardCharsets.UTF_8);
+        }
+        OutputStream out = sock.getOutputStream();
+        if ("POST".equals(method) && path.startsWith("/capture")) {
+            String token = extractParam(body, "id_token");
+            if (token == null || token.isEmpty()) {
+                token = extractParam(body, "credential");
+            }
+            if (looksJwt(token)) {
+                String email = jwtEmail(token);
+                saveTokenFiles(ctx, token, email);
+                capToken = token;
+                capEmail = email;
+                respond(out, "application/json", "{\"ok\":true,\"email\":" + jsonStr(email) + "}");
+                done.countDown();
+                return;
+            }
+            respond(out, "application/json", "{\"ok\":false,\"error\":\"No token in sign-in data\"}");
+            return;
+        }
+        if (path.contains("favicon")) {
+            respond(out, "text/plain", "not found");
+            return;
+        }
+        respond(out, "text/html", capturePage());
+    }
+
+    private static int readOne(InputStream in, byte[] one) throws Exception {
+        int r = in.read(one, 0, 1);
+        return r < 0 ? -1 : (one[0] & 0xFF);
+    }
+
+    private static void respond(OutputStream out, String type, String body) throws Exception {
+        byte[] payload = body.getBytes(StandardCharsets.UTF_8);
+        String head = "HTTP/1.1 200 OK\r\nContent-Type: " + type + "; charset=utf-8\r\nContent-Length: "
+                + payload.length + "\r\nConnection: close\r\nCache-Control: no-store\r\n\r\n";
+        out.write(head.getBytes(StandardCharsets.ISO_8859_1));
+        out.write(payload);
+        out.flush();
+    }
+
+    private static String capturePage() {
+        return "<!doctype html><html><head><meta charset=\"utf-8\">"
+                + "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">"
+                + "<title>Signing in</title><style>"
+                + "body{margin:0;font-family:system-ui,sans-serif;background:#F5F2FA;color:#1B1335}"
+                + ".card{max-width:460px;margin:28px auto;background:#fff;border-radius:18px;padding:22px;box-shadow:0 8px 24px rgba(42,20,144,.16)}"
+                + "h2{margin:0 0 8px;font-size:20px}#s{font-size:14px;color:#555}</style></head><body>"
+                + "<div class=\"card\"><h2>Signing in with Google</h2><p id=\"s\">Please wait...</p></div>"
+                + "<script>(function(){var s=document.getElementById('s');"
+                + "var data=location.hash||location.search||'';"
+                + "if(!data){s.textContent='No sign-in data. Please go back and try again in the app.';return;}"
+                + "fetch('/capture',{method:'POST',headers:{'Content-Type':'text/plain'},body:data})"
+                + ".then(function(r){return r.json();})"
+                + ".then(function(j){if(j&&j.ok){s.textContent='Login successful. You can return to the app.';}"
+                + "else{s.textContent='Login failed: '+((j&&j.error)||'unknown');}})"
+                + ".catch(function(e){s.textContent='Capture failed: '+e;});"
+                + "})();</script></body></html>";
+    }
+
+    private static String extractParam(String body, String name) {
+        if (body == null) {
+            return null;
+        }
+        String key = name + "=";
+        int i = body.indexOf(key);
+        if (i < 0) {
+            return null;
+        }
+        int start = i + key.length();
+        int end = body.indexOf('&', start);
+        if (end < 0) {
+            end = body.length();
+        }
+        String val = body.substring(start, end).trim();
+        try {
+            val = URLDecoder.decode(val, "UTF-8");
+        } catch (Throwable ignored) {
+        }
+        return val;
+    }
+
+    private static boolean looksJwt(String token) {
+        if (token == null || token.length() < 20) {
+            return false;
+        }
+        int first = token.indexOf('.');
+        int last = token.lastIndexOf('.');
+        return first > 0 && last > first;
+    }
+
+    private static String jwtEmail(String token) {
+        try {
+            String[] parts = token.split("\\.");
+            if (parts.length < 2) {
+                return "";
+            }
+            String payload = parts[1];
+            int rem = payload.length() % 4;
+            if (rem == 2) {
+                payload += "==";
+            } else if (rem == 3) {
+                payload += "=";
+            } else if (rem == 1) {
+                return "";
+            }
+            byte[] decoded = Base64.decode(payload, Base64.URL_SAFE);
+            String json = new String(decoded, StandardCharsets.UTF_8);
+            JSONObject obj = new JSONObject(json);
+            String email = obj.optString("email", "");
+            return email == null ? "" : email.trim();
+        } catch (Throwable t) {
+            return "";
+        }
+    }
+
+    private static void saveTokenFiles(Context ctx, String token, String email) {
+        String content = token + "\n" + (email == null ? "" : email) + "\n";
+        File[] dirs = new File[2];
+        try {
+            dirs[0] = ctx.getExternalFilesDir(null);
+        } catch (Throwable ignored) {
+        }
+        try {
+            dirs[1] = ctx.getFilesDir();
+        } catch (Throwable ignored) {
+        }
+        for (File dir : dirs) {
+            if (dir == null) {
+                continue;
+            }
+            try {
+                File f = new File(dir, "web_google_token.txt");
+                FileOutputStream fos = new FileOutputStream(f);
+                fos.write(content.getBytes(StandardCharsets.UTF_8));
+                fos.close();
+            } catch (Throwable ignored) {
+            }
+        }
+    }
+
+    private static String jsonStr(String s) {
+        if (s == null) {
+            return "\"\"";
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append('"');
+        for (int i = 0; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '"' || c == '\\') {
+                sb.append('\\');
+            }
+            sb.append(c);
+        }
+        sb.append('"');
+        return sb.toString();
+    }
+
+    private static void stopServer() {
+        try {
+            ServerSocket ss = server;
+            if (ss != null) {
+                ss.close();
+            }
+        } catch (Throwable ignored) {
+        }
+    }
+}
