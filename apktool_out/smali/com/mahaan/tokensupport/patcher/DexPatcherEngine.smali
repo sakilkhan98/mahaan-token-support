@@ -5179,18 +5179,22 @@
 .method public static patchDex([BLcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;)Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$PatchResult;
     .locals 3
 
-    if-eqz p1, :cond_2
+    # Premium auto-inject: when a valid key is active, every clone patch
+    # automatically gets Dialogue Killer + Protection Compatibility. When the
+    # app is locked these premium modules stay off.
+    if-eqz p1, :cond_done
 
-    iget-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->dialogKiller:Z
+    invoke-static {}, Lcom/mahaan/tokensupport/premium/LicenseManager;->isPremiumActive()Z
 
-    if-nez v0, :cond_0
+    move-result v0
 
-    iget-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->protectionBypass:Z
+    if-eqz v0, :cond_locked
 
-    if-eqz v0, :cond_2
-
-    :cond_0
     const/4 v0, 0x1
+
+    iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->dialogKiller:Z
+
+    iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->protectionBypass:Z
 
     iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->spoofSignature:Z
 
@@ -5202,7 +5206,26 @@
 
     iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->disableAudioFocus:Z
 
-    :cond_2
+    goto :cond_done
+
+    :cond_locked
+    const/4 v0, 0x0
+
+    iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->dialogKiller:Z
+
+    iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->protectionBypass:Z
+
+    iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->spoofSignature:Z
+
+    iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->spoofInstaller:Z
+
+    iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->disableFlagSecure:Z
+
+    iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->disableAds:Z
+
+    iput-boolean v0, p1, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;->disableAudioFocus:Z
+
+    :cond_done
     invoke-static {p0, p1}, Lcom/mahaan/tokensupport/patcher/DexPatcherEngine;->patchDexOriginal([BLcom/mahaan/tokensupport/patcher/DexPatcherEngine$DexOptions;)Lcom/mahaan/tokensupport/patcher/DexPatcherEngine$PatchResult;
 
     move-result-object v1

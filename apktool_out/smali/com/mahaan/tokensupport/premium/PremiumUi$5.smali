@@ -34,7 +34,7 @@
         }
     .end annotation
 
-    .line 477
+    .line 479
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$input:Landroid/widget/EditText;
 
     iput-object p2, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$a:Landroid/app/Activity;
@@ -51,7 +51,7 @@
 .method public run()V
     .registers 4
 
-    .line 480
+    .line 482
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$input:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->getText()Landroid/text/Editable;
@@ -75,7 +75,7 @@
 
     move-result-object v0
 
-    .line 481
+    .line 483
     :goto_15
     iget-object v1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$a:Landroid/app/Activity;
 
@@ -85,7 +85,7 @@
 
     if-eqz v0, :cond_55
 
-    .line 482
+    .line 484
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$a:Landroid/app/Activity;
 
     iget-object v1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$a:Landroid/app/Activity;
@@ -104,17 +104,17 @@
 
     invoke-virtual {v0}, Landroid/widget/Toast;->show()V
 
-    .line 483
+    .line 485
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/mahaan/tokensupport/premium/PremiumUi;->updateGate(Landroid/app/Activity;)V
 
-    .line 484
+    .line 486
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$a:Landroid/app/Activity;
 
     invoke-static {v0}, Lcom/mahaan/tokensupport/premium/PremiumUi;->refreshHeaderBadge(Landroid/app/Activity;)V
 
-    .line 485
+    .line 487
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$a:Landroid/app/Activity;
 
     invoke-virtual {v0}, Landroid/app/Activity;->getWindow()Landroid/view/Window;
@@ -138,20 +138,20 @@
 
     move-result-object v0
 
-    .line 486
+    .line 488
     :goto_4d
     if-eqz v0, :cond_54
 
-    .line 487
+    .line 489
     iget-object v1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$a:Landroid/app/Activity;
 
     invoke-static {v1, v0}, Lcom/mahaan/tokensupport/premium/PremiumUi;->translateTree(Landroid/app/Activity;Landroid/view/View;)V
 
-    .line 489
+    .line 491
     :cond_54
     goto :goto_6d
 
-    .line 490
+    .line 492
     :cond_55
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$error:Landroid/widget/TextView;
 
@@ -165,19 +165,19 @@
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setText(Ljava/lang/CharSequence;)V
 
-    .line 491
+    .line 493
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$error:Landroid/widget/TextView;
 
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Landroid/widget/TextView;->setVisibility(I)V
 
-    .line 492
+    .line 494
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$5;->val$input:Landroid/widget/EditText;
 
     invoke-virtual {v0}, Landroid/widget/EditText;->requestFocus()Z
 
-    .line 494
+    .line 496
     :goto_6d
     return-void
 .end method

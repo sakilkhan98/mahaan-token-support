@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 496
+    .line 498
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$6;->val$tryUnlock:Ljava/lang/Runnable;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,11 +43,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 499
+    .line 501
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$6;->val$tryUnlock:Ljava/lang/Runnable;
 
     invoke-interface {p1}, Ljava/lang/Runnable;->run()V
 
-    .line 500
+    .line 502
     return-void
 .end method

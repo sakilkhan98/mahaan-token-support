@@ -26,21 +26,60 @@ public final class LicenseManager {
     public static final String KEY_ACTIVATED_KEY = "premium_key_masked";
     public static final String KEY_UNLOCKED_AT = "premium_unlocked_at";
 
+    private static volatile Context appContext;
+    private static volatile boolean activeCache = false;
+
     private LicenseManager() {
     }
 
     private static SharedPreferences prefs(Context ctx) {
+        rememberContext(ctx);
         return LanguageManager.prefs(ctx);
+    }
+
+    public static void rememberContext(Context ctx) {
+        if (ctx != null) {
+            Context app = ctx.getApplicationContext();
+            appContext = app != null ? app : ctx;
+        }
+    }
+
+    private static boolean readUnlocked(Context ctx) {
+        SharedPreferences sp = prefs(ctx);
+        return sp.getBoolean(KEY_UNLOCKED, false)
+                && !sp.getString(KEY_ACTIVATED_KEY, "").isEmpty();
     }
 
     public static boolean isUnlocked(Context ctx) {
         if (ctx == null) {
-            return false;
+            return isPremiumActive();
         }
         try {
-            return prefs(ctx).getBoolean(KEY_UNLOCKED, false) && !getMaskedKey(ctx).isEmpty();
+            boolean unlocked = readUnlocked(ctx);
+            activeCache = unlocked;
+            return unlocked;
         } catch (Throwable t) {
+            activeCache = false;
             return false;
+        }
+    }
+
+    /**
+     * No-context, thread-safe check used by the DEX patcher so premium modules
+     * (Dialogue Killer + Protection Compatibility) are injected automatically
+     * into every clone patch whenever a valid key is active.
+     */
+    public static boolean isPremiumActive() {
+        Context ctx = appContext;
+        if (ctx == null) {
+            return activeCache;
+        }
+        try {
+            boolean unlocked = readUnlocked(ctx);
+            activeCache = unlocked;
+            return unlocked;
+        } catch (Throwable t) {
+            return activeCache;
         }
     }
 
@@ -118,6 +157,7 @@ public final class LicenseManager {
                 .putString(KEY_ACTIVATED_KEY, mask)
                 .putLong(KEY_UNLOCKED_AT, System.currentTimeMillis())
                 .apply();
+        activeCache = true;
         return true;
     }
 
@@ -130,5 +170,6 @@ public final class LicenseManager {
                 .putString(KEY_ACTIVATED_KEY, "")
                 .putLong(KEY_UNLOCKED_AT, 0L)
                 .apply();
+        activeCache = false;
     }
 }

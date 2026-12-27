@@ -32,7 +32,7 @@
         }
     .end annotation
 
-    .line 553
+    .line 555
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$8;->val$activity:Landroid/app/Activity;
 
     iput-object p2, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$8;->val$root:Landroid/view/View;
@@ -47,7 +47,7 @@
 .method public onGlobalLayout()V
     .registers 3
 
-    .line 557
+    .line 559
     :try_start_0
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$8;->val$activity:Landroid/app/Activity;
 
@@ -57,14 +57,14 @@
     :try_end_7
     .catchall {:try_start_0 .. :try_end_7} :catchall_8
 
-    .line 559
+    .line 561
     goto :goto_9
 
-    .line 558
+    .line 560
     :catchall_8
     move-exception v0
 
-    .line 560
+    .line 562
     :goto_9
     return-void
 .end method

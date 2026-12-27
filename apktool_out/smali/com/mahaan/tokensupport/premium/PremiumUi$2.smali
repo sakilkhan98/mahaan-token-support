@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 197
+    .line 199
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$2;->val$activity:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,11 +43,11 @@
 .method public onClick(Landroid/view/View;)V
     .registers 2
 
-    .line 200
+    .line 202
     iget-object p1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$2;->val$activity:Landroid/app/Activity;
 
     invoke-static {p1}, Lcom/mahaan/tokensupport/premium/PremiumUi;->openSettings(Landroid/app/Activity;)V
 
-    .line 201
+    .line 203
     return-void
 .end method

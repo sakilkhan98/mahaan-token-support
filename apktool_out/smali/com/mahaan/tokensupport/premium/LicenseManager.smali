@@ -14,6 +14,10 @@
 
 .field private static final VALID_HASHES:[Ljava/lang/String;
 
+.field private static volatile activeCache:Z
+
+.field private static volatile appContext:Landroid/content/Context;
+
 
 # direct methods
 .method static constructor <clinit>()V
@@ -34,31 +38,36 @@
 
     sput-object v0, Lcom/mahaan/tokensupport/premium/LicenseManager;->VALID_HASHES:[Ljava/lang/String;
 
+    .line 30
+    const/4 v0, 0x0
+
+    sput-boolean v0, Lcom/mahaan/tokensupport/premium/LicenseManager;->activeCache:Z
+
     return-void
 .end method
 
 .method private constructor <init>()V
     .registers 1
 
-    .line 29
+    .line 32
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
-    .line 30
+    .line 33
     return-void
 .end method
 
 .method public static compact(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 71
+    .line 110
     const-string v0, ""
 
     if-nez p0, :cond_5
 
-    .line 72
+    .line 111
     return-object v0
 
-    .line 74
+    .line 113
     :cond_5
     invoke-virtual {p0}, Ljava/lang/String;->trim()Ljava/lang/String;
 
@@ -94,15 +103,15 @@
 .method public static getMaskedKey(Landroid/content/Context;)Ljava/lang/String;
     .registers 3
 
-    .line 48
+    .line 87
     const-string v0, ""
 
     if-nez p0, :cond_5
 
-    .line 49
+    .line 88
     return-object v0
 
-    .line 52
+    .line 91
     :cond_5
     :try_start_5
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -119,26 +128,26 @@
 
     return-object p0
 
-    .line 53
+    .line 92
     :catchall_10
     move-exception p0
 
-    .line 54
+    .line 93
     return-object v0
 .end method
 
 .method public static getUnlockedAt(Landroid/content/Context;)J
     .registers 4
 
-    .line 59
+    .line 98
     const-wide/16 v0, 0x0
 
     if-nez p0, :cond_5
 
-    .line 60
+    .line 99
     return-wide v0
 
-    .line 63
+    .line 102
     :cond_5
     :try_start_5
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -155,74 +164,103 @@
 
     return-wide v0
 
-    .line 64
+    .line 103
     :catchall_10
     move-exception p0
 
-    .line 65
+    .line 104
     return-wide v0
 .end method
 
-.method public static isUnlocked(Landroid/content/Context;)Z
-    .registers 4
+.method public static isPremiumActive()Z
+    .registers 1
 
-    .line 37
-    const/4 v0, 0x0
+    .line 73
+    sget-object v0, Lcom/mahaan/tokensupport/premium/LicenseManager;->appContext:Landroid/content/Context;
 
-    if-nez p0, :cond_4
+    .line 74
+    if-nez v0, :cond_7
 
-    .line 38
+    .line 75
+    sget-boolean v0, Lcom/mahaan/tokensupport/premium/LicenseManager;->activeCache:Z
+
     return v0
 
-    .line 41
-    :cond_4
-    :try_start_4
-    invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    .line 78
+    :cond_7
+    :try_start_7
+    invoke-static {v0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->readUnlocked(Landroid/content/Context;)Z
 
-    move-result-object v1
+    move-result v0
 
-    const-string v2, "premium_unlocked"
+    .line 79
+    sput-boolean v0, Lcom/mahaan/tokensupport/premium/LicenseManager;->activeCache:Z
+    :try_end_d
+    .catchall {:try_start_7 .. :try_end_d} :catchall_e
 
-    invoke-interface {v1, v2, v0}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+    .line 80
+    return v0
 
-    move-result v1
+    .line 81
+    :catchall_e
+    move-exception v0
 
-    if-eqz v1, :cond_1b
+    .line 82
+    sget-boolean v0, Lcom/mahaan/tokensupport/premium/LicenseManager;->activeCache:Z
 
-    invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->getMaskedKey(Landroid/content/Context;)Ljava/lang/String;
+    return v0
+.end method
 
-    move-result-object p0
+.method public static isUnlocked(Landroid/content/Context;)Z
+    .registers 1
 
-    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+    .line 54
+    if-nez p0, :cond_7
+
+    .line 55
+    invoke-static {}, Lcom/mahaan/tokensupport/premium/LicenseManager;->isPremiumActive()Z
 
     move-result p0
-    :try_end_18
-    .catchall {:try_start_4 .. :try_end_18} :catchall_1c
 
-    if-nez p0, :cond_1b
+    return p0
 
-    const/4 v0, 0x1
+    .line 58
+    :cond_7
+    :try_start_7
+    invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->readUnlocked(Landroid/content/Context;)Z
 
-    :cond_1b
-    return v0
+    move-result p0
 
-    .line 42
-    :catchall_1c
+    .line 59
+    sput-boolean p0, Lcom/mahaan/tokensupport/premium/LicenseManager;->activeCache:Z
+    :try_end_d
+    .catchall {:try_start_7 .. :try_end_d} :catchall_e
+
+    .line 60
+    return p0
+
+    .line 61
+    :catchall_e
     move-exception p0
 
-    .line 43
-    return v0
+    .line 62
+    const/4 p0, 0x0
+
+    sput-boolean p0, Lcom/mahaan/tokensupport/premium/LicenseManager;->activeCache:Z
+
+    .line 63
+    return p0
 .end method
 
 .method public static isValidKey(Ljava/lang/String;)Z
     .registers 6
 
-    .line 84
+    .line 123
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->compact(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 85
+    .line 124
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -233,10 +271,10 @@
 
     if-ge v0, v1, :cond_e
 
-    .line 86
+    .line 125
     return v2
 
-    .line 89
+    .line 128
     :cond_e
     :try_start_e
     const-string v0, "SHA-256"
@@ -245,7 +283,7 @@
 
     move-result-object v0
 
-    .line 90
+    .line 129
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -280,7 +318,7 @@
 
     move-result-object p0
 
-    .line 91
+    .line 130
     new-instance v0, Ljava/lang/StringBuilder;
 
     array-length v1, p0
@@ -289,7 +327,7 @@
 
     invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(I)V
 
-    .line 92
+    .line 131
     move v1, v2
 
     :goto_40
@@ -297,22 +335,22 @@
 
     if-ge v1, v3, :cond_5a
 
-    .line 93
+    .line 132
     aget-byte v3, p0, v1
 
     and-int/lit16 v3, v3, 0xff
 
-    .line 94
+    .line 133
     const/16 v4, 0x10
 
     if-ge v3, v4, :cond_50
 
-    .line 95
+    .line 134
     const/16 v4, 0x30
 
     invoke-virtual {v0, v4}, Ljava/lang/StringBuilder;->append(C)Ljava/lang/StringBuilder;
 
-    .line 97
+    .line 136
     :cond_50
     invoke-static {v3}, Ljava/lang/Integer;->toHexString(I)Ljava/lang/String;
 
@@ -320,18 +358,18 @@
 
     invoke-virtual {v0, v3}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    .line 92
+    .line 131
     add-int/lit8 v1, v1, 0x1
 
     goto :goto_40
 
-    .line 99
+    .line 138
     :cond_5a
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
     move-result-object p0
 
-    .line 100
+    .line 139
     move v0, v2
 
     :goto_5f
@@ -341,7 +379,7 @@
 
     if-ge v0, v1, :cond_73
 
-    .line 101
+    .line 140
     sget-object v1, Lcom/mahaan/tokensupport/premium/LicenseManager;->VALID_HASHES:[Ljava/lang/String;
 
     aget-object v1, v1, v0
@@ -354,40 +392,40 @@
 
     if-eqz v1, :cond_70
 
-    .line 102
+    .line 141
     const/4 p0, 0x1
 
     return p0
 
-    .line 100
+    .line 139
     :cond_70
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_5f
 
-    .line 106
+    .line 145
     :cond_73
     goto :goto_75
 
-    .line 105
+    .line 144
     :catchall_74
     move-exception p0
 
-    .line 107
+    .line 146
     :goto_75
     return v2
 .end method
 
 .method public static lock(Landroid/content/Context;)V
-    .registers 4
+    .registers 5
 
-    .line 125
+    .line 165
     if-nez p0, :cond_3
 
-    .line 126
+    .line 166
     return-void
 
-    .line 128
+    .line 168
     :cond_3
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
@@ -397,7 +435,7 @@
 
     move-result-object p0
 
-    .line 129
+    .line 169
     const-string v0, "premium_unlocked"
 
     const/4 v1, 0x0
@@ -406,40 +444,43 @@
 
     move-result-object p0
 
-    .line 130
+    .line 170
     const-string v0, "premium_key_masked"
 
-    const-string v1, ""
+    const-string v2, ""
 
-    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {p0, v0, v2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
-    .line 131
+    .line 171
     const-string v0, "premium_unlocked_at"
 
-    const-wide/16 v1, 0x0
+    const-wide/16 v2, 0x0
 
-    invoke-interface {p0, v0, v1, v2}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
+    invoke-interface {p0, v0, v2, v3}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
-    .line 132
+    .line 172
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 133
+    .line 173
+    sput-boolean v1, Lcom/mahaan/tokensupport/premium/LicenseManager;->activeCache:Z
+
+    .line 174
     return-void
 .end method
 
 .method public static mask(Ljava/lang/String;)Ljava/lang/String;
     .registers 3
 
-    .line 78
+    .line 117
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->compact(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p0
 
-    .line 79
+    .line 118
     invoke-virtual {p0}, Ljava/lang/String;->length()I
 
     move-result v0
@@ -463,7 +504,7 @@
 
     move-result-object p0
 
-    .line 80
+    .line 119
     :goto_17
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -489,7 +530,10 @@
 .method private static prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
     .registers 1
 
-    .line 33
+    .line 36
+    invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->rememberContext(Landroid/content/Context;)V
+
+    .line 37
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LanguageManager;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -497,11 +541,81 @@
     return-object p0
 .end method
 
+.method private static readUnlocked(Landroid/content/Context;)Z
+    .registers 4
+
+    .line 48
+    invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object p0
+
+    .line 49
+    const-string v0, "premium_unlocked"
+
+    const/4 v1, 0x0
+
+    invoke-interface {p0, v0, v1}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1d
+
+    .line 50
+    const-string v0, "premium_key_masked"
+
+    const-string v2, ""
+
+    invoke-interface {p0, v0, v2}, Landroid/content/SharedPreferences;->getString(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/String;->isEmpty()Z
+
+    move-result p0
+
+    if-nez p0, :cond_1d
+
+    const/4 v1, 0x1
+
+    goto :goto_1e
+
+    :cond_1d
+    nop
+
+    .line 49
+    :goto_1e
+    return v1
+.end method
+
+.method public static rememberContext(Landroid/content/Context;)V
+    .registers 2
+
+    .line 41
+    if-eqz p0, :cond_b
+
+    .line 42
+    invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    .line 43
+    if-eqz v0, :cond_9
+
+    move-object p0, v0
+
+    :cond_9
+    sput-object p0, Lcom/mahaan/tokensupport/premium/LicenseManager;->appContext:Landroid/content/Context;
+
+    .line 45
+    :cond_b
+    return-void
+.end method
+
 .method public static unlock(Landroid/content/Context;Ljava/lang/String;)Z
     .registers 6
 
-    .line 112
-    if-eqz p0, :cond_30
+    .line 151
+    if-eqz p0, :cond_32
 
     invoke-static {p1}, Lcom/mahaan/tokensupport/premium/LicenseManager;->isValidKey(Ljava/lang/String;)Z
 
@@ -509,15 +623,15 @@
 
     if-nez v0, :cond_9
 
-    goto :goto_30
+    goto :goto_32
 
-    .line 115
+    .line 154
     :cond_9
     invoke-static {p1}, Lcom/mahaan/tokensupport/premium/LicenseManager;->mask(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object p1
 
-    .line 116
+    .line 155
     invoke-static {p0}, Lcom/mahaan/tokensupport/premium/LicenseManager;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object p0
@@ -526,7 +640,7 @@
 
     move-result-object p0
 
-    .line 117
+    .line 156
     const-string v0, "premium_unlocked"
 
     const/4 v1, 0x1
@@ -535,14 +649,14 @@
 
     move-result-object p0
 
-    .line 118
+    .line 157
     const-string v0, "premium_key_masked"
 
     invoke-interface {p0, v0, p1}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
     move-result-object p0
 
-    .line 119
+    .line 158
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
@@ -553,15 +667,18 @@
 
     move-result-object p0
 
-    .line 120
+    .line 159
     invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 121
+    .line 160
+    sput-boolean v1, Lcom/mahaan/tokensupport/premium/LicenseManager;->activeCache:Z
+
+    .line 161
     return v1
 
-    .line 113
-    :cond_30
-    :goto_30
+    .line 152
+    :cond_32
+    :goto_32
     const/4 p0, 0x0
 
     return p0

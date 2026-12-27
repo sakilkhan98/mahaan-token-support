@@ -30,7 +30,7 @@
         }
     .end annotation
 
-    .line 517
+    .line 519
     iput-object p1, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$7;->val$a:Landroid/app/Activity;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -43,7 +43,7 @@
 .method public onClick(Landroid/view/View;)V
     .registers 4
 
-    .line 521
+    .line 523
     :try_start_0
     new-instance p1, Landroid/content/Intent;
 
@@ -57,26 +57,26 @@
 
     invoke-direct {p1, v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    .line 522
+    .line 524
     const/high16 v0, 0x10000000
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
-    .line 523
+    .line 525
     iget-object v0, p0, Lcom/mahaan/tokensupport/premium/PremiumUi$7;->val$a:Landroid/app/Activity;
 
     invoke-virtual {v0, p1}, Landroid/app/Activity;->startActivity(Landroid/content/Intent;)V
     :try_end_17
     .catchall {:try_start_0 .. :try_end_17} :catchall_18
 
-    .line 525
+    .line 527
     goto :goto_19
 
-    .line 524
+    .line 526
     :catchall_18
     move-exception p1
 
-    .line 526
+    .line 528
     :goto_19
     return-void
 .end method

@@ -76,11 +76,13 @@ public final class PremiumUi {
             return;
         }
         try {
+            LicenseManager.rememberContext(activity);
             if (root != null) {
                 enhanceHeader(activity, root);
                 attachTranslation(activity, root);
             }
-            updateGate(activity);
+            LicenseManager.isUnlocked(activity);
+            refreshHeaderBadge(activity);
         } catch (Throwable ignored) {
         }
     }
@@ -91,11 +93,11 @@ public final class PremiumUi {
             return;
         }
         try {
+            LicenseManager.rememberContext(activity);
             View decor = activity.getWindow() == null ? null : activity.getWindow().getDecorView();
             if (decor != null) {
                 translateTree(activity, decor);
             }
-            updateGate(activity);
             refreshHeaderBadge(activity);
             if (LicenseManager.isUnlocked(activity)) {
                 UpdateManager.autoPrompt(activity);
