@@ -37,7 +37,7 @@ import org.json.JSONObject;
 public final class StandaloneLogin {
     private static final String TAG = "MahaanStandalone";
     private static final int PORT = 43213;
-    private static final long TIMEOUT_MS = 300000L;
+    private static final long TIMEOUT_MS = 180000L;
     private static final long COOLDOWN_MS = 120000L;
 
     private static volatile boolean capturing;
@@ -49,19 +49,46 @@ public final class StandaloneLogin {
     private StandaloneLogin() {
     }
 
+    private static boolean isExplicitApi(String api) {
+        return "getSignInIntent".equals(api) || "OneTap".equals(api) || "CredMgr".equals(api)
+                || "MahaanHelper".equals(api) || "IntentContract".equals(api)
+                || "AuthUtil".equals(api) || "GoogleSignIn".equals(api);
+    }
+
+    private static void dbg(Context ctx, String msg) {
+        try {
+            if (ctx == null) {
+                return;
+            }
+            File dir = ctx.getExternalFilesDir(null);
+            if (dir == null) {
+                return;
+            }
+            File f = new File(dir, "mahaan_standalone.log");
+            FileOutputStream fos = new FileOutputStream(f, true);
+            String line = System.currentTimeMillis() + " " + msg + "\n";
+            fos.write(line.getBytes(StandardCharsets.UTF_8));
+            fos.close();
+        } catch (Throwable ignored) {
+        }
+    }
+
     public static String[] ensure(Context ctx, String clientId, String api) {
         try {
             if (ctx == null || clientId == null || clientId.trim().isEmpty()) {
-                return null;
-            }
-            if ("LastAccount".equals(api)) {
-                // Passive session check — never pop a browser for this.
                 return null;
             }
             clientId = clientId.trim();
             Context appCtx = ctx.getApplicationContext();
             if (appCtx == null) {
                 appCtx = ctx;
+            }
+            dbg(appCtx, "ensure api=" + api + " clientLen=" + clientId.length()
+                    + " capturing=" + capturing);
+            if (!isExplicitApi(api)) {
+                // Passive checks (last-account, silent sign-in, token
+                // fetch) must never pop a browser or claim the capture.
+                return null;
             }
             synchronized (StandaloneLogin.class) {
                 if (capToken != null) {
@@ -113,7 +140,9 @@ public final class StandaloneLogin {
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ctx.startActivity(intent);
+            dbg(ctx, "browser intent sent");
         } catch (Throwable e) {
+            dbg(ctx, "browser intent FAILED: " + e);
             Log.w(TAG, "could not open browser: " + e);
             stopServer();
             synchronized (StandaloneLogin.class) {
@@ -131,6 +160,7 @@ public final class StandaloneLogin {
             ss.bind(new InetSocketAddress("127.0.0.1", PORT));
             ss.setSoTimeout(3000);
             server = ss;
+            dbg(ctx, "capture server bound on " + PORT);
             long deadline = System.currentTimeMillis() + TIMEOUT_MS;
             while (System.currentTimeMillis() < deadline && capToken == null) {
                 Socket sock;
@@ -153,6 +183,7 @@ public final class StandaloneLogin {
                 }
             }
         } catch (Throwable e) {
+            dbg(ctx, "capture server stopped: " + e);
             Log.w(TAG, "capture server stopped: " + e);
         } finally {
             try {
@@ -237,6 +268,7 @@ public final class StandaloneLogin {
                 saveTokenFiles(ctx, token, email);
                 capToken = token;
                 capEmail = email;
+                dbg(ctx, "token captured email=" + email);
                 respond(out, "application/json", "{\"ok\":true,\"email\":" + jsonStr(email) + "}");
                 return;
             }
