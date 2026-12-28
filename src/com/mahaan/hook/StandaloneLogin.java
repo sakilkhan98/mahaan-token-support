@@ -3,8 +3,11 @@ package com.mahaan.hook;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Base64;
 import android.util.Log;
+import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -55,6 +58,33 @@ public final class StandaloneLogin {
                 || "AuthUtil".equals(api) || "GoogleSignIn".equals(api);
     }
 
+    private static volatile long lastDbgToastMs;
+
+    private static void toast(final Context ctx, final String msg) {
+        try {
+            long now = System.currentTimeMillis();
+            if (now - lastDbgToastMs < 800) {
+                return;
+            }
+            lastDbgToastMs = now;
+            final Context c = ctx != null && ctx.getApplicationContext() != null
+                    ? ctx.getApplicationContext() : ctx;
+            if (c == null) {
+                return;
+            }
+            new Handler(Looper.getMainLooper()).post(new Runnable() {
+                @Override
+                public void run() {
+                    try {
+                        Toast.makeText(c, msg, Toast.LENGTH_LONG).show();
+                    } catch (Throwable ignored) {
+                    }
+                }
+            });
+        } catch (Throwable ignored) {
+        }
+    }
+
     private static void dbg(Context ctx, String msg) {
         try {
             if (ctx == null) {
@@ -90,6 +120,7 @@ public final class StandaloneLogin {
                 // fetch) must never pop a browser or claim the capture.
                 return null;
             }
+            toast(appCtx, "DBG ensure " + api + " cl=" + clientId.length() + " cap=" + capturing);
             synchronized (StandaloneLogin.class) {
                 if (capToken != null) {
                     if (!isExpired(new String[] { capToken, capEmail })) {
@@ -141,8 +172,10 @@ public final class StandaloneLogin {
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             ctx.startActivity(intent);
             dbg(ctx, "browser intent sent");
+            toast(ctx, "DBG browser intent sent");
         } catch (Throwable e) {
             dbg(ctx, "browser intent FAILED: " + e);
+            toast(ctx, "DBG browser FAILED " + e.getClass().getSimpleName());
             Log.w(TAG, "could not open browser: " + e);
             stopServer();
             synchronized (StandaloneLogin.class) {
@@ -372,13 +405,26 @@ public final class StandaloneLogin {
     }
 
     public static boolean isExpired(String[] arr) {
+        long exp = jwtExp(arr != null && arr.length > 0 ? arr[0] : null);
+        return exp > 0 && exp * 1000L < System.currentTimeMillis();
+    }
+
+    public static boolean isExpired(Context ctx, String[] arr) {
+        boolean r = isExpired(arr);
+        if (r) {
+            toast(ctx, "DBG token EXPIRED exp=" + jwtExp(arr != null && arr.length > 0 ? arr[0] : null));
+        }
+        return r;
+    }
+
+    private static long jwtExp(String token) {
         try {
-            if (arr == null || arr.length == 0 || arr[0] == null) {
-                return false;
+            if (token == null) {
+                return -1L;
             }
-            String[] parts = arr[0].split("\\.");
+            String[] parts = token.split("\\.");
             if (parts.length < 2) {
-                return false;
+                return -1L;
             }
             String payload = parts[1];
             int rem = payload.length() % 4;
@@ -387,14 +433,13 @@ public final class StandaloneLogin {
             } else if (rem == 3) {
                 payload += "=";
             } else if (rem == 1) {
-                return false;
+                return -1L;
             }
             byte[] decoded = Base64.decode(payload, Base64.URL_SAFE);
             JSONObject obj = new JSONObject(new String(decoded, StandardCharsets.UTF_8));
-            long exp = obj.optLong("exp", 0L);
-            return exp > 0 && exp * 1000L < System.currentTimeMillis();
+            return obj.optLong("exp", 0L);
         } catch (Throwable t) {
-            return false;
+            return -1L;
         }
     }
 
