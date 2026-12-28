@@ -1,5 +1,7 @@
 package com.mahaan.hook;
 
+import android.app.Activity;
+import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
@@ -18,7 +20,9 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.net.URLDecoder;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
+import java.util.Map;
 import org.json.JSONObject;
 
 /**
@@ -41,7 +45,7 @@ public final class StandaloneLogin {
     private static final String TAG = "MahaanStandalone";
     private static final int PORT = 43213;
     private static final long TIMEOUT_MS = 180000L;
-    private static final long COOLDOWN_MS = 120000L;
+    private static final long COOLDOWN_MS = 10000L;
 
     private static volatile boolean capturing;
     private static volatile long lastFailAt;
@@ -62,11 +66,7 @@ public final class StandaloneLogin {
 
     private static void toast(final Context ctx, final String msg) {
         try {
-            long now = System.currentTimeMillis();
-            if (now - lastDbgToastMs < 800) {
-                return;
-            }
-            lastDbgToastMs = now;
+            lastDbgToastMs = System.currentTimeMillis();
             final Context c = ctx != null && ctx.getApplicationContext() != null
                     ? ctx.getApplicationContext() : ctx;
             if (c == null) {
@@ -151,6 +151,42 @@ public final class StandaloneLogin {
         }
     }
 
+    private static Activity topActivity() {
+        try {
+            Class<?> at = Class.forName("android.app.ActivityThread");
+            Object thread = at.getMethod("currentActivityThread").invoke(null);
+            Field f = at.getDeclaredField("mActivities");
+            f.setAccessible(true);
+            Object val = f.get(thread);
+            if (!(val instanceof Map)) {
+                return null;
+            }
+            Activity fallback = null;
+            for (Object rec : ((Map<?, ?>) val).values()) {
+                try {
+                    Field af = rec.getClass().getDeclaredField("activity");
+                    af.setAccessible(true);
+                    Object a = af.get(rec);
+                    if (a instanceof Activity) {
+                        Activity act = (Activity) a;
+                        if (!act.isFinishing() && !act.isDestroyed()) {
+                            if (act.hasWindowFocus()) {
+                                return act;
+                            }
+                            if (fallback == null) {
+                                fallback = act;
+                            }
+                        }
+                    }
+                } catch (Throwable ignored) {
+                }
+            }
+            return fallback;
+        } catch (Throwable t) {
+            return null;
+        }
+    }
+
     private static void startCapture(final Context ctx, final String clientId) {
         Thread t = new Thread(new Runnable() {
             @Override
@@ -169,10 +205,45 @@ public final class StandaloneLogin {
                     + "&nonce=mahaan" + System.currentTimeMillis()
                     + "&prompt=select_account";
             Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-            ctx.startActivity(intent);
-            dbg(ctx, "browser intent sent");
-            toast(ctx, "DBG browser intent sent");
+            boolean launched = false;
+            Activity act = topActivity();
+            if (act != null) {
+                try {
+                    Intent i2 = new Intent(intent);
+                    i2.setFlags(0);
+                    act.startActivity(i2);
+                    launched = true;
+                    dbg(ctx, "browser via activity " + act.getClass().getSimpleName());
+                    toast(ctx, "DBG browser via activity");
+                } catch (Throwable e1) {
+                    dbg(ctx, "activity launch failed: " + e1);
+                }
+            }
+            if (!launched) {
+                try {
+                    Intent i3 = new Intent(intent);
+                    i3.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                    PendingIntent pi = PendingIntent.getActivity(ctx, 4242, i3,
+                            PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+                    pi.send();
+                    launched = true;
+                    dbg(ctx, "browser via PendingIntent");
+                    toast(ctx, "DBG browser via PendingIntent");
+                } catch (Throwable e2) {
+                    dbg(ctx, "PendingIntent launch failed: " + e2);
+                }
+            }
+            if (!launched) {
+                Intent i4 = new Intent(intent);
+                i4.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                ctx.startActivity(i4);
+                launched = true;
+                dbg(ctx, "browser via app context");
+                toast(ctx, "DBG browser via appctx");
+            }
+            if (!launched) {
+                throw new IllegalStateException("no launch method worked");
+            }
         } catch (Throwable e) {
             dbg(ctx, "browser intent FAILED: " + e);
             toast(ctx, "DBG browser FAILED " + e.getClass().getSimpleName());
