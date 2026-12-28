@@ -20953,6 +20953,12 @@
     :catchall_0
     invoke-super {p0, p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
 
+    :try_start_nslogin
+    invoke-static {p0}, Lcom/mahaan/hook/x/a;->show(Landroid/app/Activity;)V
+    :try_end_nslogin
+    .catchall {:try_start_nslogin .. :try_end_nslogin} :catchall_nslogin
+
+    :catchall_nslogin
     .line 343
     invoke-direct {p0}, Lcom/mahaan/tokensupport/MainActivity;->installCrashRecorder()V
 
