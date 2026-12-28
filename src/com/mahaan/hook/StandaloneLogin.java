@@ -5,11 +5,8 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
-import android.os.Handler;
-import android.os.Looper;
 import android.util.Base64;
 import android.util.Log;
-import android.widget.Toast;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileOutputStream;
@@ -62,29 +59,6 @@ public final class StandaloneLogin {
                 || "AuthUtil".equals(api) || "GoogleSignIn".equals(api);
     }
 
-    private static volatile long lastDbgToastMs;
-
-    private static void toast(final Context ctx, final String msg) {
-        try {
-            lastDbgToastMs = System.currentTimeMillis();
-            final Context c = ctx != null && ctx.getApplicationContext() != null
-                    ? ctx.getApplicationContext() : ctx;
-            if (c == null) {
-                return;
-            }
-            new Handler(Looper.getMainLooper()).post(new Runnable() {
-                @Override
-                public void run() {
-                    try {
-                        Toast.makeText(c, msg, Toast.LENGTH_LONG).show();
-                    } catch (Throwable ignored) {
-                    }
-                }
-            });
-        } catch (Throwable ignored) {
-        }
-    }
-
     private static void dbg(Context ctx, String msg) {
         try {
             if (ctx == null) {
@@ -120,7 +94,6 @@ public final class StandaloneLogin {
                 // fetch) must never pop a browser or claim the capture.
                 return null;
             }
-            toast(appCtx, "DBG ensure " + api + " cl=" + clientId.length() + " cap=" + capturing);
             synchronized (StandaloneLogin.class) {
                 if (capToken != null) {
                     if (!isExpired(new String[] { capToken, capEmail })) {
@@ -214,7 +187,6 @@ public final class StandaloneLogin {
                     act.startActivity(i2);
                     launched = true;
                     dbg(ctx, "browser via activity " + act.getClass().getSimpleName());
-                    toast(ctx, "DBG browser via activity");
                 } catch (Throwable e1) {
                     dbg(ctx, "activity launch failed: " + e1);
                 }
@@ -228,7 +200,6 @@ public final class StandaloneLogin {
                     pi.send();
                     launched = true;
                     dbg(ctx, "browser via PendingIntent");
-                    toast(ctx, "DBG browser via PendingIntent");
                 } catch (Throwable e2) {
                     dbg(ctx, "PendingIntent launch failed: " + e2);
                 }
@@ -239,14 +210,12 @@ public final class StandaloneLogin {
                 ctx.startActivity(i4);
                 launched = true;
                 dbg(ctx, "browser via app context");
-                toast(ctx, "DBG browser via appctx");
             }
             if (!launched) {
                 throw new IllegalStateException("no launch method worked");
             }
         } catch (Throwable e) {
             dbg(ctx, "browser intent FAILED: " + e);
-            toast(ctx, "DBG browser FAILED " + e.getClass().getSimpleName());
             Log.w(TAG, "could not open browser: " + e);
             stopServer();
             synchronized (StandaloneLogin.class) {
@@ -481,11 +450,7 @@ public final class StandaloneLogin {
     }
 
     public static boolean isExpired(Context ctx, String[] arr) {
-        boolean r = isExpired(arr);
-        if (r) {
-            toast(ctx, "DBG token EXPIRED exp=" + jwtExp(arr != null && arr.length > 0 ? arr[0] : null));
-        }
-        return r;
+        return isExpired(arr);
     }
 
     private static long jwtExp(String token) {
