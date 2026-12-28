@@ -16,8 +16,6 @@ import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.net.URLDecoder;
 import java.nio.charset.StandardCharsets;
-import java.util.concurrent.CountDownLatch;
-import java.util.concurrent.TimeUnit;
 import org.json.JSONObject;
 
 /**
@@ -27,23 +25,23 @@ import org.json.JSONObject;
  * shared token provider is unavailable) and no saved token file exists,
  * this opens the Google OAuth page in the browser on that same phone.
  * Google redirects back to the same localhost address the patcher app
- * uses, a tiny local server inside the clone captures the id_token,
- * saves it as web_google_token.txt (the file MahaanHook already reads),
- * and the clone finishes sign-in with the user's own Gmail.
+ * uses, a tiny local server inside the clone captures the id_token and
+ * saves it as web_google_token.txt (the file MahaanHook already reads).
+ * The next sign-in attempt in the clone then logs in with that token.
  *
- * Fail-safe: every error path returns null quickly (or after a bounded
- * wait) and the caller falls back to the previous behaviour. Nothing
- * here can crash the clone app.
+ * Non-blocking and fail-safe by design: ensure() never waits, never
+ * throws and never freezes the clone's UI thread — it only kicks off
+ * the browser capture in the background and returns null. Every error
+ * path falls back to the previous behaviour (no token).
  */
 public final class StandaloneLogin {
     private static final String TAG = "MahaanStandalone";
     private static final int PORT = 43213;
-    private static final long TIMEOUT_MS = 150000L;
+    private static final long TIMEOUT_MS = 300000L;
     private static final long COOLDOWN_MS = 120000L;
 
     private static volatile boolean capturing;
     private static volatile long lastFailAt;
-    private static volatile CountDownLatch latch;
     private static volatile String capToken;
     private static volatile String capEmail;
     private static volatile ServerSocket server;
@@ -51,81 +49,59 @@ public final class StandaloneLogin {
     private StandaloneLogin() {
     }
 
-    public static String[] ensure(Context ctx, String clientId) {
-        boolean owner = false;
-        CountDownLatch myLatch;
-        Context appCtx;
+    public static String[] ensure(Context ctx, String clientId, String api) {
         try {
             if (ctx == null || clientId == null || clientId.trim().isEmpty()) {
                 return null;
             }
+            if ("LastAccount".equals(api)) {
+                // Passive session check — never pop a browser for this.
+                return null;
+            }
             clientId = clientId.trim();
-            appCtx = ctx.getApplicationContext();
+            Context appCtx = ctx.getApplicationContext();
             if (appCtx == null) {
                 appCtx = ctx;
             }
             synchronized (StandaloneLogin.class) {
                 if (capToken != null) {
-                    return new String[] { capToken, capEmail };
-                }
-                if (capturing) {
-                    myLatch = latch;
-                } else {
-                    long now = System.currentTimeMillis();
-                    if (lastFailAt > 0 && now - lastFailAt < COOLDOWN_MS) {
-                        return null;
+                    if (!isExpired(new String[] { capToken, capEmail })) {
+                        return new String[] { capToken, capEmail };
                     }
-                    capturing = true;
-                    owner = true;
                     capToken = null;
                     capEmail = null;
-                    latch = new CountDownLatch(1);
-                    myLatch = latch;
                 }
-            }
-            if (owner) {
-                startCapture(appCtx, clientId, myLatch);
-            }
-            try {
-                myLatch.await(TIMEOUT_MS + 20000L, TimeUnit.MILLISECONDS);
-            } catch (Throwable ignored) {
-            }
-            String[] result = capToken != null ? new String[] { capToken, capEmail } : null;
-            if (owner) {
-                stopServer();
-                synchronized (StandaloneLogin.class) {
-                    capturing = false;
-                    if (result == null) {
-                        lastFailAt = System.currentTimeMillis();
-                    }
+                if (capturing) {
+                    return null;
                 }
+                long now = System.currentTimeMillis();
+                if (lastFailAt > 0 && now - lastFailAt < COOLDOWN_MS) {
+                    return null;
+                }
+                capturing = true;
             }
-            return result;
+            startCapture(appCtx, clientId);
+            // Non-blocking: the token lands in web_google_token.txt, so
+            // the next sign-in tap in the clone logs in immediately.
+            return null;
         } catch (Throwable t) {
-            stopServer();
-            if (owner) {
-                synchronized (StandaloneLogin.class) {
-                    capturing = false;
-                    lastFailAt = System.currentTimeMillis();
-                }
+            synchronized (StandaloneLogin.class) {
+                capturing = false;
+                lastFailAt = System.currentTimeMillis();
             }
             return null;
         }
     }
 
-    private static void startCapture(final Context ctx, final String clientId, final CountDownLatch done) {
+    private static void startCapture(final Context ctx, final String clientId) {
         Thread t = new Thread(new Runnable() {
             @Override
             public void run() {
-                serve(ctx, done);
+                serve(ctx);
             }
         });
         t.setDaemon(true);
         t.start();
-        try {
-            Thread.sleep(250L);
-        } catch (Throwable ignored) {
-        }
         try {
             String url = "https://accounts.google.com/o/oauth2/v2/auth?client_id="
                     + Uri.encode(clientId)
@@ -140,11 +116,14 @@ public final class StandaloneLogin {
         } catch (Throwable e) {
             Log.w(TAG, "could not open browser: " + e);
             stopServer();
-            done.countDown();
+            synchronized (StandaloneLogin.class) {
+                capturing = false;
+                lastFailAt = System.currentTimeMillis();
+            }
         }
     }
 
-    private static void serve(Context ctx, CountDownLatch done) {
+    private static void serve(Context ctx) {
         ServerSocket ss = null;
         try {
             ss = new ServerSocket();
@@ -161,7 +140,7 @@ public final class StandaloneLogin {
                     continue;
                 }
                 try {
-                    handle(ctx, sock, done);
+                    handle(ctx, sock);
                 } catch (Throwable ignored) {
                 } finally {
                     try {
@@ -185,16 +164,21 @@ public final class StandaloneLogin {
             if (server == ss) {
                 server = null;
             }
-            done.countDown();
+            synchronized (StandaloneLogin.class) {
+                capturing = false;
+                if (capToken == null) {
+                    lastFailAt = System.currentTimeMillis();
+                }
+            }
         }
     }
 
-    private static void handle(Context ctx, Socket sock, CountDownLatch done) throws Exception {
+    private static void handle(Context ctx, Socket sock) throws Exception {
         InputStream in = sock.getInputStream();
         ByteArrayOutputStream headBuf = new ByteArrayOutputStream();
         int state = 0;
-        int b;
         byte[] one = new byte[1];
+        int b;
         while ((b = readOne(in, one)) != -1) {
             headBuf.write(one[0]);
             if (state == 0 && b == '\r') state = 1;
@@ -254,7 +238,6 @@ public final class StandaloneLogin {
                 capToken = token;
                 capEmail = email;
                 respond(out, "application/json", "{\"ok\":true,\"email\":" + jsonStr(email) + "}");
-                done.countDown();
                 return;
             }
             respond(out, "application/json", "{\"ok\":false,\"error\":\"No token in sign-in data\"}");
@@ -294,7 +277,7 @@ public final class StandaloneLogin {
                 + "if(!data){s.textContent='No sign-in data. Please go back and try again in the app.';return;}"
                 + "fetch('/capture',{method:'POST',headers:{'Content-Type':'text/plain'},body:data})"
                 + ".then(function(r){return r.json();})"
-                + ".then(function(j){if(j&&j.ok){s.textContent='Login successful. You can return to the app.';}"
+                + ".then(function(j){if(j&&j.ok){s.textContent='Login successful! Return to the app and tap Gmail login again.';}"
                 + "else{s.textContent='Login failed: '+((j&&j.error)||'unknown');}})"
                 + ".catch(function(e){s.textContent='Capture failed: '+e;});"
                 + "})();</script></body></html>";
